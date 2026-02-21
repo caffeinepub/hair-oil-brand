@@ -2,10 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-create-a-new-frontend-route-admin-in-frontend-src-app-tsx-for-the-admin-dashboard-page",
-      "featureTitle": "Create a new frontend route /admin in frontend/src/App.tsx for the admin dashboard page",
+      "featureId": "feature-add-html-meta-tags-to-frontend-index-html-including-title-description-keywords-open-graph-tags-og-title-og-description-og-image-og-url-and-twitter-card-tags-for-social-media-sharing",
+      "featureTitle": "Add HTML meta tags to frontend/index.html including title, description, keywords, Open Graph tags (og:title, og:description, og:image, og:url), and Twitter Card tags for social media sharing",
       "files": [
-        "frontend/src/App.tsx"
+        "frontend/index.html"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -17,15 +17,22 @@
         "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-72"
+        "REQ-80"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-create-frontend-src-pages-admindashboard-tsx-component-that-displays-a-login-interface-requiring-internet-identity-authentication-before-showing-the-admin-panel",
-      "featureTitle": "Create frontend/src/pages/AdminDashboard.tsx component that displays a login interface requiring Internet Identity authentication before showing the admin panel",
+      "featureId": "feature-add-semantic-html-structure-throughout-the-frontend-using-proper-heading-hierarchy-h1-h2-h3-article-tags-and-section-tags-with-descriptive-aria-labels",
+      "featureTitle": "Add semantic HTML structure throughout the frontend using proper heading hierarchy (h1, h2, h3), article tags, and section tags with descriptive aria-labels",
       "files": [
-        "frontend/src/pages/AdminDashboard.tsx"
+        "frontend/src/components/AboutSection.tsx",
+        "frontend/src/components/ContactSection.tsx",
+        "frontend/src/components/DirectionsSection.tsx",
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/ProductsSection.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/OrderPage.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -37,15 +44,21 @@
         "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-73"
+        "REQ-81"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-create-frontend-src-components-orderstable-tsx-component-that-fetches-all-orders-via-usegetallorders-hook-and-displays-them-in-a-sortable-table-with-columns-for-order-id-customer-name-email-phone-items-sizes-quantities-total-amount-order-date-and-delivery-address",
-      "featureTitle": "Create frontend/src/components/OrdersTable.tsx component that fetches all orders via useGetAllOrders hook and displays them in a sortable table with columns for order ID, customer name, email, phone, items/sizes/quantities, total amount, order date, and delivery address",
+      "featureId": "feature-add-alt-text-descriptions-to-all-images-throughout-the-website-logo-product-photos-decorative-elements-describing-their-content-with-relevant-keywords",
+      "featureTitle": "Add alt text descriptions to all images throughout the website (logo, product photos, decorative elements) describing their content with relevant keywords",
       "files": [
-        "frontend/src/components/OrdersTable.tsx"
+        "frontend/src/components/AboutSection.tsx",
+        "frontend/src/components/CartDisplay.tsx",
+        "frontend/src/components/DirectionsSection.tsx",
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/OrderConfirmation.tsx",
+        "frontend/src/components/ProductsSection.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -57,15 +70,15 @@
         "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-74"
+        "REQ-82"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-create-frontend-src-hooks-usegetallorders-ts-hook-that-calls-the-backend-getallorders-query-function-and-returns-order-data-with-proper-error-handling-and-loading-states",
-      "featureTitle": "Create frontend/src/hooks/useGetAllOrders.ts hook that calls the backend getAllOrders query function and returns order data with proper error handling and loading states",
+      "featureId": "feature-create-a-robots-txt-file-in-frontend-public-directory-allowing-all-search-engine-crawlers-to-index-the-site-and-referencing-the-sitemap-location",
+      "featureTitle": "Create a robots.txt file in frontend/public directory allowing all search engine crawlers to index the site and referencing the sitemap location",
       "files": [
-        "frontend/src/hooks/useGetAllOrders.ts"
+        "frontend/public/robots.txt"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -77,15 +90,15 @@
         "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-75"
+        "REQ-83"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-add-statistics-summary-section-to-admindashboard-tsx-displaying-total-orders-count-total-revenue-number-of-bogo-orders-used-and-remaining-bogo-slots",
-      "featureTitle": "Add statistics summary section to AdminDashboard.tsx displaying total orders count, total revenue, number of BOGO orders used, and remaining BOGO slots",
+      "featureId": "feature-create-a-sitemap-xml-file-in-frontend-public-directory-listing-all-public-pages-home-order-contact-about-sections-with-priority-and-change-frequency-metadata",
+      "featureTitle": "Create a sitemap.xml file in frontend/public directory listing all public pages (home, order, contact, about sections) with priority and change frequency metadata",
       "files": [
-        "frontend/src/pages/AdminDashboard.tsx"
+        "frontend/public/sitemap.xml"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -97,16 +110,15 @@
         "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-76"
+        "REQ-84"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-style-the-admindashboard-component-to-match-the-existing-kesh-amrit-website-aesthetic-with-decorative-borders-lotus-elements-warm-gold-and-brown-tones-while-maintaining-a-clean-professional-admin-interface-layout",
-      "featureTitle": "Style the AdminDashboard component to match the existing Kesh Amrit website aesthetic with decorative borders, lotus elements, warm gold and brown tones, while maintaining a clean professional admin interface layout",
+      "featureId": "feature-add-structured-data-json-ld-schema-to-frontend-index-html-for-product-schema-including-kesh-amrit-hair-oil-product-details-name-description-brand-offers-with-pricing-for-100ml-350ml-500ml-sizes",
+      "featureTitle": "Add structured data (JSON-LD schema) to frontend/index.html for Product schema including Kesh Amrit hair oil product details (name, description, brand, offers with pricing for 100ml/350ml/500ml sizes)",
       "files": [
-        "frontend/src/components/OrdersTable.tsx",
-        "frontend/src/pages/AdminDashboard.tsx"
+        "frontend/index.html"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -118,15 +130,17 @@
         "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-77"
+        "REQ-85"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-add-export-to-csv-functionality-in-orderstable-component-allowing-admin-to-download-all-order-data-as-a-csv-file",
-      "featureTitle": "Add export to CSV functionality in OrdersTable component allowing admin to download all order data as a CSV file",
+      "featureId": "feature-add-canonical-url-meta-tags-to-each-page-component-herosection-orderpage-contactpage-to-prevent-duplicate-content-issues",
+      "featureTitle": "Add canonical URL meta tags to each page component (HeroSection, OrderPage, ContactPage) to prevent duplicate content issues",
       "files": [
-        "frontend/src/components/OrdersTable.tsx"
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/OrderPage.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -138,15 +152,18 @@
         "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-78"
+        "REQ-86"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-display-admin-login-instructions-in-the-admindashboard-component-explaining-that-the-admin-must-log-in-with-internet-identity-using-the-principal-id-gvvca-zqaaa-aaaag-akk4q-cai-and-provide-a-clear-message-showing-the-required-principal-for-access",
-      "featureTitle": "Display admin login instructions in the AdminDashboard component explaining that the admin must log in with Internet Identity using the principal ID 'gvvca-zqaaa-aaaag-akk4q-cai' and provide a clear message showing the required principal for access",
+      "featureId": "feature-optimize-page-titles-throughout-the-frontend-to-include-primary-keywords-and-brand-name-following-the-pattern-page-purpose-kesh-amrit-ayurvedic-hair-oil",
+      "featureTitle": "Optimize page titles throughout the frontend to include primary keywords and brand name following the pattern '[Page Purpose] | Kesh Amrit - Ayurvedic Hair Oil'",
       "files": [
-        "frontend/src/pages/AdminDashboard.tsx"
+        "frontend/index.html",
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/OrderPage.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -158,7 +175,30 @@
         "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-79"
+        "REQ-87"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-keyword-rich-content-headings-and-descriptions-throughout-aboutsection-productssection-and-directionssection-components-using-relevant-ayurvedic-hair-care-terminology",
+      "featureTitle": "Add keyword-rich content headings and descriptions throughout AboutSection, ProductsSection, and DirectionsSection components using relevant Ayurvedic hair care terminology",
+      "files": [
+        "frontend/src/components/AboutSection.tsx",
+        "frontend/src/components/DirectionsSection.tsx",
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/components/ProductsSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-88"
       ],
       "confidence": "high"
     }

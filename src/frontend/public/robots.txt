@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://keshamrit.com/sitemap.xml

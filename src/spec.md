@@ -1,16 +1,17 @@
 # Specification
 
 ## Summary
-**Goal:** Create a secure admin dashboard with Internet Identity authentication to view and manage all customer orders.
+**Goal:** Add comprehensive SEO optimization to improve search engine visibility and social media sharing for the Kesh Amrit website.
 
 **Planned changes:**
-- Add backend query function `getAllOrders()` to retrieve all stored orders with complete details
-- Implement admin authentication system using hardcoded principal ID 'gvvca-zqaaa-aaaag-akk4q-cai'
-- Create `/admin` route and AdminDashboard component with Internet Identity login requirement
-- Build OrdersTable component displaying all order information in sortable columns
-- Add statistics summary showing total orders, revenue, BOGO usage, and remaining slots
-- Implement CSV export functionality for order data
-- Style admin interface to match existing Kesh Amrit aesthetic with decorative elements
-- Display login instructions showing required admin principal ID
+- Add HTML meta tags (title, description, keywords, Open Graph, Twitter Card) to frontend/index.html
+- Implement semantic HTML structure with proper heading hierarchy (h1, h2, h3) and ARIA labels throughout components
+- Add descriptive alt text to all images (logo, product photos, decorative elements)
+- Create robots.txt file in frontend/public to allow search engine crawlers
+- Create sitemap.xml file in frontend/public listing all public pages with metadata
+- Add JSON-LD structured data for Product schema with Kesh Amrit details and pricing
+- Add canonical URL meta tags to prevent duplicate content
+- Optimize page titles with keywords following pattern '[Page Purpose] | Kesh Amrit - Ayurvedic Hair Oil'
+- Enhance content headings and descriptions with relevant Ayurvedic hair care keywords
 
-**User-visible outcome:** Admin can log in via Internet Identity at /admin route, view all customer orders in a sortable table with statistics summary, and export order data to CSV. Non-admin users see access denied message.
+**User-visible outcome:** The website will have improved search engine rankings and professional social media link previews, making it easier for customers to discover Kesh Amrit products online.

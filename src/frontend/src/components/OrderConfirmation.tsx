@@ -117,7 +117,7 @@ export function OrderConfirmation({
                     >
                       <div>
                         <span className="font-medium text-brown-dark">
-                          Kesh Amrit {SIZE_LABELS[product.productSize]}
+                          Kesh Amrit ayurvedic hair oil {SIZE_LABELS[product.productSize]}
                         </span>
                         <span className="text-brown-dark/60 ml-2">
                           × {Number(product.quantity)}

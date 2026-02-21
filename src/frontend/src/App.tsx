@@ -7,8 +7,8 @@ import { DirectionsSection } from './components/DirectionsSection';
 import { ProductsSection } from './components/ProductsSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { Toaster } from '@/components/ui/sonner';
-import OrderPageRoute from './pages/OrderPage';
-import ContactPageRoute from './pages/ContactPage';
+import { OrderPage } from './pages/OrderPage';
+import { ContactPage } from './pages/ContactPage';
 import AdminDashboard from './pages/AdminDashboard';
 
 const queryClient = new QueryClient();
@@ -39,14 +39,14 @@ const indexRoute = createRoute({
 const orderRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/order',
-  component: OrderPageRoute,
+  component: OrderPage,
 });
 
 // Contact route
 const contactRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/contact',
-  component: ContactPageRoute,
+  component: ContactPage,
 });
 
 // Admin route

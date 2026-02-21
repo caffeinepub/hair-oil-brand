@@ -1,10 +1,38 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
+import { useEffect } from 'react';
 
 export function HeroSection() {
+  useEffect(() => {
+    // Set page title for homepage
+    document.title = 'Kesh Amrit - Pure Ayurvedic Hair Oil | Nectar for Healthy Hair';
+    
+    // Set canonical URL
+    const existingCanonical = document.querySelector('link[rel="canonical"]');
+    if (existingCanonical) {
+      existingCanonical.setAttribute('href', 'https://keshamrit.com/');
+    } else {
+      const canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      canonical.href = 'https://keshamrit.com/';
+      document.head.appendChild(canonical);
+    }
+    
+    return () => {
+      // Cleanup canonical on unmount
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) {
+        canonical.remove();
+      }
+    };
+  }, []);
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center bg-gradient-to-b from-cream via-cream-dark/30 to-cream overflow-hidden">
+    <section 
+      className="relative min-h-[90vh] flex items-center justify-center bg-gradient-to-b from-cream via-cream-dark/30 to-cream overflow-hidden"
+      aria-label="Hero banner introducing Kesh Amrit Ayurvedic hair oil product"
+    >
       {/* Decorative corner ornaments */}
       <div className="absolute top-8 left-8 w-24 h-24 opacity-30">
         <img 
@@ -58,7 +86,7 @@ export function HeroSection() {
             <div className="relative p-4 rounded-full bg-gold/20 border-2 border-gold-dark shadow-vintage">
               <img 
                 src="/assets/IMG-20260221-WA0003(1)-1.jpg" 
-                alt="Kesh Amrit Logo - Golden oil droplet with hair silhouette, lotus base, radiant crown, and bilingual text" 
+                alt="Kesh Amrit - Nectar for Healthy Hair" 
                 className="h-24 w-24 object-contain"
               />
             </div>
@@ -67,11 +95,11 @@ export function HeroSection() {
           {/* Main Heading */}
           <div className="space-y-4">
             <h1 className="font-display text-5xl md:text-7xl font-bold tracking-tight text-brown-dark">
-              Kesh Amrit
+              Kesh Amrit - Pure Ayurvedic Hair Oil
             </h1>
-            <p className="font-serif text-2xl md:text-3xl text-brown">
+            <h2 className="font-serif text-2xl md:text-3xl text-brown">
               केश अमृत
-            </p>
+            </h2>
             <p className="text-xl md:text-2xl text-gold-dark font-medium">
               Nectar for Healthy Hair
             </p>
@@ -79,8 +107,8 @@ export function HeroSection() {
 
           {/* Description */}
           <p className="text-lg md:text-xl text-brown-dark/80 max-w-2xl mx-auto leading-relaxed">
-            Experience the ancient wisdom of Ayurveda with our premium hair oil, 
-            crafted from 100% natural ingredients to nourish, strengthen, and revitalize your hair.
+            Experience the ancient wisdom of Ayurveda with our premium natural hair oil, 
+            crafted from 100% pure ingredients including coconut oil, castor oil, and traditional herbal extracts to nourish, strengthen, and revitalize your hair naturally.
           </p>
 
           {/* CTA Button */}

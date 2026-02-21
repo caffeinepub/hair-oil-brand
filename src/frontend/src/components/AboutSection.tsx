@@ -25,7 +25,11 @@ export function AboutSection() {
   ];
 
   return (
-    <section id="about" className="py-24 md:py-32 bg-cream relative">
+    <section 
+      id="about" 
+      className="py-24 md:py-32 bg-cream relative"
+      aria-label="About Kesh Amrit hair oil benefits and ingredients"
+    >
       {/* Decorative Elements */}
       <div className="absolute top-12 left-12 w-20 h-20 opacity-15">
         <img 
@@ -49,14 +53,14 @@ export function AboutSection() {
             <div className="relative rounded-2xl overflow-hidden shadow-vintage vintage-frame-thick">
               <img 
                 src="/assets/IMG-20260221-WA0004(1)(1)(1)-2.jpg" 
-                alt="Kesh Amrit authentic product bottle with amber glass, golden cap, complete label showing logo, benefits, and natural ingredients" 
+                alt="Kesh Amrit ayurvedic hair oil bottle made with coconut oil, castor oil, and natural herbs" 
                 className="w-full h-auto object-cover"
               />
             </div>
           </div>
 
           {/* Content */}
-          <div className="order-1 lg:order-2 space-y-8">
+          <article className="order-1 lg:order-2 space-y-8">
             <div className="space-y-4">
               <div className="flex justify-start lg:justify-center mb-6">
                 <img 
@@ -66,18 +70,18 @@ export function AboutSection() {
                 />
               </div>
               <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-brown-dark">
-                Ancient Wisdom, Modern Care
+                Premium Ayurvedic Hair Oil Benefits
               </h2>
               <p className="text-lg text-brown-dark/80 leading-relaxed">
-                Kesh Amrit is a premium Ayurvedic hair oil crafted with 100% Virgin Coconut Oil, 
-                Castor Oil, Vitamin E, and a blend of essential Ayurvedic herbs. Our authentic 
-                formula is free from mineral oil, parabens, and artificial colors.
+                Kesh Amrit is a premium ayurvedic hair oil crafted with 100% Virgin Coconut Oil, 
+                Castor Oil, Vitamin E, and a blend of essential ayurvedic herbs. Our authentic 
+                herbal formula is free from mineral oil, parabens, and artificial colors.
               </p>
             </div>
 
             {/* Key Ingredients */}
             <div className="space-y-4">
-              <h3 className="font-display text-2xl font-semibold text-brown-dark">Key Ingredients</h3>
+              <h3 className="font-display text-2xl font-semibold text-brown-dark">Natural Hair Care Ingredients</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex items-center gap-2">
                   <img 
@@ -132,7 +136,7 @@ export function AboutSection() {
 
             {/* Benefits Grid */}
             <div className="space-y-4">
-              <h3 className="font-display text-2xl font-semibold text-brown-dark">Benefits</h3>
+              <h3 className="font-display text-2xl font-semibold text-brown-dark">Hair Growth & Strengthening Benefits</h3>
               <div className="grid gap-4">
                 {benefits.map((benefit, index) => (
                   <Card key={index} className="border-2 border-gold-dark/30 bg-cream-dark/50 vintage-frame">
@@ -153,7 +157,7 @@ export function AboutSection() {
                 ))}
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>

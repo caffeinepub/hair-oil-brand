@@ -7,7 +7,11 @@ export function ProductsSection() {
   const { data: products, isLoading, error } = useProducts();
 
   return (
-    <section id="products" className="py-24 md:py-32 bg-cream-dark relative">
+    <section 
+      id="products" 
+      className="py-24 md:py-32 bg-cream-dark relative"
+      aria-label="Kesh Amrit hair oil product catalog"
+    >
       {/* Decorative Elements */}
       <div className="absolute top-12 right-12 w-20 h-20 opacity-15">
         <img 
@@ -34,11 +38,11 @@ export function ProductsSection() {
             />
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-brown-dark">
-            Our Premium Collection
+            Pure Ayurvedic Hair Oil Products
           </h2>
           <p className="text-lg text-brown-dark/80 leading-relaxed">
-            Discover our carefully curated selection of authentic Ayurvedic hair oils, 
-            each formulated with traditional wisdom and natural ingredients.
+            Discover our carefully curated selection of authentic ayurvedic hair oils, 
+            each formulated with traditional wisdom and natural ingredients for healthy hair growth.
           </p>
         </div>
 
@@ -58,30 +62,30 @@ export function ProductsSection() {
           <div className="text-center py-20 space-y-6">
             <div className="max-w-2xl mx-auto space-y-4">
               <h3 className="font-display text-3xl font-semibold text-brown-dark">
-                Premium Ayurvedic Hair Oil
+                Natural Hair Growth Oil Range
               </h3>
               <p className="text-lg text-brown-dark/80">
-                Experience the authentic Kesh Amrit formula crafted with 100% Virgin Coconut Oil, 
-                Castor Oil, Vitamin E & Essential Ayurvedic Herbs.
+                Experience the authentic Kesh Amrit ayurvedic formula crafted with 100% Virgin Coconut Oil, 
+                Castor Oil, Vitamin E & Essential Ayurvedic Herbs for natural hair care and hair strengthening.
               </p>
             </div>
             
             {/* Featured Product Images */}
             <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto pt-8">
-              <div className="rounded-2xl overflow-hidden shadow-vintage vintage-frame-thick">
+              <article className="rounded-2xl overflow-hidden shadow-vintage vintage-frame-thick">
                 <img 
                   src="/assets/IMG-20260221-WA0004(1)(1)(1)-2.jpg" 
-                  alt="Kesh Amrit authentic product bottle with amber glass, golden cap, complete label showing logo, benefits, and natural ingredients" 
+                  alt="Kesh Amrit ayurvedic hair oil bottle - 100ml, 350ml, 500ml sizes for natural hair growth and strengthening" 
                   className="w-full h-auto object-cover"
                 />
-              </div>
-              <div className="rounded-2xl overflow-hidden shadow-vintage vintage-frame-thick">
+              </article>
+              <article className="rounded-2xl overflow-hidden shadow-vintage vintage-frame-thick">
                 <img 
                   src="/assets/generated/lifestyle-hair.dim_1200x800.png" 
-                  alt="Beautiful healthy hair with Kesh Amrit" 
+                  alt="Beautiful healthy hair with Kesh Amrit herbal hair oil" 
                   className="w-full h-auto object-cover"
                 />
-              </div>
+              </article>
             </div>
           </div>
         )}
@@ -93,7 +97,7 @@ export function ProductsSection() {
                 <div className="aspect-square overflow-hidden bg-cream-dark/30">
                   <img 
                     src={product.imageUrl || '/assets/IMG-20260221-WA0004(1)(1)(1)-2.jpg'} 
-                    alt={product.name}
+                    alt={`Kesh Amrit ayurvedic hair oil - ${product.name}`}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>

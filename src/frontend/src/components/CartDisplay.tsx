@@ -65,7 +65,7 @@ export function CartDisplay({ cartItems, onRemoveItem }: CartDisplayProps) {
                     className="h-4 w-4 object-contain"
                   />
                   <span className="font-semibold text-brown-dark">
-                    Kesh Amrit {SIZE_LABELS[item.productSize]}
+                    Kesh Amrit ayurvedic hair oil {SIZE_LABELS[item.productSize]}
                   </span>
                 </div>
                 <div className="text-sm text-brown-dark/70">
@@ -79,6 +79,7 @@ export function CartDisplay({ cartItems, onRemoveItem }: CartDisplayProps) {
                   size="icon"
                   onClick={() => onRemoveItem(index)}
                   className="h-8 w-8 text-brown-dark/60 hover:text-brown-dark hover:bg-brown-dark/10"
+                  aria-label={`Remove Kesh Amrit ${SIZE_LABELS[item.productSize]} from cart`}
                 >
                   <X className="h-4 w-4" />
                 </Button>

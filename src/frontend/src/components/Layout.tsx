@@ -1,223 +1,202 @@
-import { ReactNode, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useState } from 'react';
 import { Link, Outlet } from '@tanstack/react-router';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SiInstagram } from 'react-icons/si';
+import { Heart } from 'lucide-react';
 
-interface LayoutProps {
-  children?: ReactNode;
-}
-
-export function Layout({ children }: LayoutProps) {
+export function Layout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const currentYear = new Date().getFullYear();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-cream">
       {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b-2 border-gold-dark bg-cream/95 backdrop-blur supports-[backdrop-filter]:bg-cream/90 ornate-border-top">
-        <div className="absolute top-0 left-4 w-12 h-12 opacity-40">
-          <img 
-            src="/assets/generated/corner-ornament.dim_200x200.png" 
-            alt="" 
-            className="w-full h-full object-contain"
-          />
-        </div>
-        <div className="absolute top-0 right-4 w-12 h-12 opacity-40 transform scale-x-[-1]">
-          <img 
-            src="/assets/generated/corner-ornament.dim_200x200.png" 
-            alt="" 
-            className="w-full h-full object-contain"
-          />
-        </div>
-        <div className="container flex h-24 items-center justify-between relative">
-          <Link to="/" className="flex items-center gap-4" onClick={closeMenu}>
-            <img 
-              src="/assets/IMG-20260221-WA0003(1)-1.jpg" 
-              alt="Kesh Amrit Logo - Golden oil droplet with hair silhouette, lotus base, radiant crown, and bilingual text" 
-              className="h-16 w-16 object-contain"
-            />
-            <div>
-              <h1 className="font-display text-3xl font-bold tracking-tight text-brown-dark">
-                Kesh Amrit
-              </h1>
-              <p className="text-sm text-brown font-serif">केश अमृत</p>
-            </div>
-          </Link>
+      <header 
+        className="sticky top-0 z-50 bg-cream/95 backdrop-blur-sm border-b-2 border-gold-dark/30 shadow-sm"
+        aria-label="Main navigation"
+      >
+        <div className="container">
+          <div className="flex items-center justify-between h-20">
+            {/* Logo */}
+            <Link to="/" className="flex items-center gap-3 group">
+              <div className="relative w-12 h-12 rounded-full bg-gold/20 border-2 border-gold-dark p-1 group-hover:scale-105 transition-transform">
+                <img 
+                  src="/assets/IMG-20260221-WA0003(1)-1.jpg" 
+                  alt="Kesh Amrit - Nectar for Healthy Hair" 
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="hidden sm:block">
+                <div className="font-display text-2xl font-bold text-brown-dark">Kesh Amrit</div>
+                <div className="text-xs text-brown-dark/70">केश अमृत</div>
+              </div>
+            </Link>
 
-          {/* Hamburger Menu Button */}
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 px-4 py-2 bg-green-light/20 rounded-full border border-green-dark/30">
-              <img 
-                src="/assets/generated/lotus-icon.dim_150x150.png" 
-                alt="" 
-                className="h-5 w-5 object-contain"
-              />
-              <span className="text-sm font-medium text-green-dark hidden sm:inline">100% Ayurvedic</span>
-            </div>
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center gap-8" aria-label="Primary navigation menu">
+              <Link 
+                to="/" 
+                className="text-brown-dark hover:text-gold-dark transition-colors font-medium"
+              >
+                Home
+              </Link>
+              <Link 
+                to="/order" 
+                className="text-brown-dark hover:text-gold-dark transition-colors font-medium"
+              >
+                Order
+              </Link>
+              <Link 
+                to="/contact" 
+                className="text-brown-dark hover:text-gold-dark transition-colors font-medium"
+              >
+                Contact
+              </Link>
+            </nav>
+
+            {/* Mobile Menu Button */}
             <Button
               variant="ghost"
               size="icon"
+              className="md:hidden text-brown-dark"
               onClick={toggleMenu}
-              className="text-brown-dark hover:text-gold-dark hover:bg-gold/10"
               aria-label="Toggle menu"
             >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
           </div>
-        </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <>
-            {/* Backdrop */}
-            <div 
-              className="fixed inset-0 bg-brown-dark/20 backdrop-blur-sm z-40"
-              onClick={closeMenu}
-            />
-            
-            {/* Menu Panel */}
-            <nav className="absolute top-full right-0 w-full sm:w-80 bg-cream border-b-2 border-l-2 border-gold-dark shadow-vintage z-50 vintage-frame">
-              <div className="p-6 space-y-2">
+          {/* Mobile Navigation */}
+          {isMenuOpen && (
+            <nav className="md:hidden py-4 border-t-2 border-gold-dark/30" aria-label="Mobile navigation menu">
+              <div className="flex flex-col gap-4">
                 <Link 
                   to="/" 
-                  className="block px-4 py-3 text-lg font-medium text-brown-dark hover:text-gold-dark hover:bg-gold/10 rounded-lg transition-colors"
-                  onClick={closeMenu}
+                  className="text-brown-dark hover:text-gold-dark transition-colors font-medium py-2"
+                  onClick={toggleMenu}
                 >
                   Home
                 </Link>
                 <Link 
-                  to="/" 
-                  hash="about"
-                  className="block px-4 py-3 text-lg font-medium text-brown-dark hover:text-gold-dark hover:bg-gold/10 rounded-lg transition-colors"
-                  onClick={closeMenu}
-                >
-                  About
-                </Link>
-                <Link 
-                  to="/" 
-                  hash="products"
-                  className="block px-4 py-3 text-lg font-medium text-brown-dark hover:text-gold-dark hover:bg-gold/10 rounded-lg transition-colors"
-                  onClick={closeMenu}
-                >
-                  Products
-                </Link>
-                <Link 
                   to="/order" 
-                  className="block px-4 py-3 text-lg font-medium text-brown-dark hover:text-gold-dark hover:bg-gold/10 rounded-lg transition-colors"
-                  onClick={closeMenu}
+                  className="text-brown-dark hover:text-gold-dark transition-colors font-medium py-2"
+                  onClick={toggleMenu}
                 >
                   Order
                 </Link>
                 <Link 
                   to="/contact" 
-                  className="block px-4 py-3 text-lg font-medium text-brown-dark hover:text-gold-dark hover:bg-gold/10 rounded-lg transition-colors"
-                  onClick={closeMenu}
+                  className="text-brown-dark hover:text-gold-dark transition-colors font-medium py-2"
+                  onClick={toggleMenu}
                 >
                   Contact
                 </Link>
               </div>
             </nav>
-          </>
-        )}
+          )}
+        </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">
-        {children || <Outlet />}
+      <main aria-label="Main content">
+        <Outlet />
       </main>
 
       {/* Footer */}
-      <footer className="border-t-2 border-gold-dark bg-brown-light/10 ornate-border-bottom relative">
-        <div className="absolute bottom-0 left-4 w-12 h-12 opacity-40 transform scale-y-[-1]">
+      <footer 
+        className="mt-auto bg-brown-dark text-cream py-12 border-t-4 border-gold-dark relative overflow-hidden"
+        aria-label="Footer information"
+      >
+        {/* Decorative corner ornaments */}
+        <div className="absolute top-4 left-4 w-16 h-16 opacity-10">
           <img 
             src="/assets/generated/corner-ornament.dim_200x200.png" 
             alt="" 
             className="w-full h-full object-contain"
           />
         </div>
-        <div className="absolute bottom-0 right-4 w-12 h-12 opacity-40 transform scale-x-[-1] scale-y-[-1]">
+        <div className="absolute bottom-4 right-4 w-16 h-16 opacity-10 transform scale-x-[-1] scale-y-[-1]">
           <img 
             src="/assets/generated/corner-ornament.dim_200x200.png" 
             alt="" 
             className="w-full h-full object-contain"
           />
         </div>
-        <div className="container py-12 relative">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <img 
-                  src="/assets/IMG-20260221-WA0003(1)-1.jpg" 
-                  alt="Kesh Amrit Logo - Golden oil droplet with hair silhouette, lotus base, radiant crown, and bilingual text" 
-                  className="h-12 w-12 object-contain"
-                />
+
+        <div className="container relative">
+          <div className="grid md:grid-cols-3 gap-8 mb-8">
+            {/* Brand */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-gold/20 border-2 border-gold p-1">
+                  <img 
+                    src="/assets/IMG-20260221-WA0003(1)-1.jpg" 
+                    alt="" 
+                    className="w-full h-full object-contain"
+                  />
+                </div>
                 <div>
-                  <span className="font-display text-2xl font-bold text-brown-dark">Kesh Amrit</span>
-                  <p className="text-sm text-brown font-serif">केश अमृत</p>
+                  <div className="font-display text-xl font-bold">Kesh Amrit</div>
+                  <div className="text-sm text-cream/80">केश अमृत</div>
                 </div>
               </div>
-              <p className="text-sm text-brown-dark/80 mb-4">
-                Authentic Ayurvedic hair oil crafted with nature's finest ingredients for healthy, beautiful hair.
+              <p className="text-cream/80 text-sm leading-relaxed">
+                Premium Ayurvedic hair oil crafted with 100% natural ingredients for healthy, beautiful hair.
               </p>
-              <div className="flex items-center gap-4">
+            </div>
+
+            {/* Quick Links */}
+            <div className="space-y-4">
+              <h3 className="font-display text-lg font-semibold text-gold">Quick Links</h3>
+              <nav className="flex flex-col gap-2">
+                <Link to="/" className="text-cream/80 hover:text-gold transition-colors text-sm">
+                  Home
+                </Link>
+                <Link to="/order" className="text-cream/80 hover:text-gold transition-colors text-sm">
+                  Order Now
+                </Link>
+                <Link to="/contact" className="text-cream/80 hover:text-gold transition-colors text-sm">
+                  Contact Us
+                </Link>
+              </nav>
+            </div>
+
+            {/* Contact */}
+            <div className="space-y-4">
+              <h3 className="font-display text-lg font-semibold text-gold">Connect With Us</h3>
+              <div className="space-y-3">
+                <p className="text-cream/80 text-sm">
+                  Email: Keshamrit26@gmail.com
+                </p>
                 <a 
-                  href="https://www.instagram.com/keshamrit26?utm_source=qr&igsh=MTl1ODM4MW44cTZsbA=="
-                  target="_blank"
+                  href="https://www.instagram.com/keshamrit26/" 
+                  target="_blank" 
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold/20 hover:bg-gold/40 text-brown-dark hover:text-gold-dark transition-all duration-300 border border-gold-dark/30 hover:border-gold-dark"
-                  aria-label="Visit our Instagram page"
+                  className="flex items-center gap-2 text-cream/80 hover:text-gold transition-colors text-sm"
                 >
-                  <SiInstagram className="w-5 h-5" />
+                  <SiInstagram className="h-5 w-5" />
+                  Follow us on Instagram
                 </a>
               </div>
             </div>
-            <div>
-              <h3 className="font-semibold text-brown-dark mb-4">Quick Links</h3>
-              <ul className="space-y-2 text-sm text-brown-dark/80">
-                <li><Link to="/" hash="about" className="hover:text-gold-dark transition-colors">About Us</Link></li>
-                <li><Link to="/" hash="directions" className="hover:text-gold-dark transition-colors">How to Use</Link></li>
-                <li><Link to="/" hash="products" className="hover:text-gold-dark transition-colors">Our Products</Link></li>
-                <li><Link to="/order" className="hover:text-gold-dark transition-colors">Order Now</Link></li>
-                <li><Link to="/" hash="testimonials" className="hover:text-gold-dark transition-colors">Testimonials</Link></li>
-                <li><Link to="/contact" className="hover:text-gold-dark transition-colors">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold text-brown-dark mb-4">Our Promise</h3>
-              <ul className="space-y-2 text-sm text-brown-dark/80">
-                <li className="flex items-center gap-2">
-                  <img 
-                    src="/assets/generated/lotus-icon.dim_150x150.png" 
-                    alt="" 
-                    className="h-4 w-4 object-contain"
-                  />
-                  100% Virgin Coconut Oil
-                </li>
-                <li className="flex items-center gap-2">
-                  <img 
-                    src="/assets/generated/lotus-icon.dim_150x150.png" 
-                    alt="" 
-                    className="h-4 w-4 object-contain"
-                  />
-                  Free from Mineral Oil
-                </li>
-                <li className="flex items-center gap-2">
-                  <img 
-                    src="/assets/generated/lotus-icon.dim_150x150.png" 
-                    alt="" 
-                    className="h-4 w-4 object-contain"
-                  />
-                  No Parabens or Artificial Colours
-                </li>
-              </ul>
-            </div>
           </div>
-          <div className="pt-8 border-t border-gold-dark/30 text-center text-sm text-brown-dark/80">
-            <p>© {currentYear} Kesh Amrit. All rights reserved.</p>
+
+          {/* Bottom Bar */}
+          <div className="pt-8 border-t border-cream/20 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-cream/70">
+            <p>© {new Date().getFullYear()} Kesh Amrit. All rights reserved.</p>
+            <p className="flex items-center gap-1">
+              Built with <Heart className="h-4 w-4 text-gold fill-gold" /> using{' '}
+              <a 
+                href={`https://caffeine.ai/?utm_source=Caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(typeof window !== 'undefined' ? window.location.hostname : 'keshamrit')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold hover:underline"
+              >
+                caffeine.ai
+              </a>
+            </p>
           </div>
         </div>
       </footer>

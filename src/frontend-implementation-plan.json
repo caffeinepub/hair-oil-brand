@@ -1,148 +1,262 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Create secure admin dashboard with order management",
+  "title": "Add SEO optimization for search engine visibility",
   "requirements": [
     {
-      "id": "REQ-72",
-      "summary": "Create /admin route in App.tsx for admin dashboard",
+      "id": "REQ-80",
+      "summary": "Add comprehensive HTML meta tags to frontend/index.html for social media sharing and search engine optimization",
       "acceptanceCriteria": [
-        "New route configured at /admin path",
-        "Route renders AdminDashboard component",
-        "Route integrated with existing TanStack Router configuration"
+        "Meta description contains keywords about Ayurvedic hair oil, natural ingredients, and Kesh Amrit brand",
+        "Meta keywords include terms like 'ayurvedic hair oil', 'natural hair care', 'kesh amrit', 'hair growth oil', 'herbal hair oil'",
+        "Open Graph tags display correct title, description, and product image for social media previews",
+        "Twitter Card meta tags are properly configured for link sharing"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/App.tsx",
+          "path": "frontend/index.html",
           "operation": "modify",
-          "description": "Add new /admin route that renders the AdminDashboard component using TanStack Router's Route component. Import AdminDashboard from './pages/AdminDashboard' and configure the route alongside existing home, order, and contact routes."
+          "description": "Add meta description tag with content: 'Kesh Amrit - Premium Ayurvedic hair oil made with natural ingredients like coconut oil, castor oil, and herbs. Experience healthy hair growth with our traditional herbal hair oil formula.' Add meta keywords tag including: ayurvedic hair oil, natural hair care, kesh amrit, hair growth oil, herbal hair oil, coconut oil, castor oil, hair strengthening. Add Open Graph meta tags: og:title='Kesh Amrit - Pure Ayurvedic Hair Oil | Nectar for Healthy Hair', og:description (same as meta description), og:image='frontend/public/assets/generated/product-main.dim_800x800.png', og:url (production domain), og:type='website'. Add Twitter Card meta tags: twitter:card='summary_large_image', twitter:title, twitter:description, twitter:image (same values as OG tags)."
         }
       ]
     },
     {
-      "id": "REQ-73",
-      "summary": "Create AdminDashboard page with Internet Identity authentication gate",
+      "id": "REQ-81",
+      "summary": "Implement semantic HTML structure with proper heading hierarchy and ARIA labels across all frontend page components",
       "acceptanceCriteria": [
-        "Component shows login button when user not authenticated",
-        "Uses useInternetIdentity hook for authentication",
-        "Displays 'Login with Internet Identity' button with clear instructions",
-        "After login, checks admin status via backend isAdmin query",
-        "Shows access denied message if user is not admin principal"
+        "Each page has exactly one h1 tag with primary keyword",
+        "Heading hierarchy follows logical order (h1 > h2 > h3) without skipping levels",
+        "Main content sections use semantic HTML5 tags (header, nav, main, article, section, footer)",
+        "ARIA labels provide context for screen readers and search engines"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/pages/AdminDashboard.tsx",
-          "operation": "create",
-          "description": "Create AdminDashboard component that uses the authorization component to check if caller is admin. Use useInternetIdentity hook to get authentication state and identity. Display login instructions showing the required admin principal 'gvvca-zqaaa-aaaag-akk4q-cai'. Show current principal for debugging when logged in but not authorized. If authenticated and authorized as admin, render the statistics summary and OrdersTable component. Verify the authorization component's usage instructions before implementing."
-        }
-      ]
-    },
-    {
-      "id": "REQ-74",
-      "summary": "Create OrdersTable component displaying all orders in sortable table",
-      "acceptanceCriteria": [
-        "Table displays all order fields in organized columns",
-        "Orders sortable by date (newest first by default)",
-        "Each order shows all cart items with sizes and quantities",
-        "Displays BOGO status if applicable",
-        "Shows loading state while fetching orders",
-        "Shows empty state message when no orders exist"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/OrdersTable.tsx",
-          "operation": "create",
-          "description": "Create OrdersTable component that uses useGetAllOrders hook to fetch orders. Display orders in a table with columns: Order ID, Customer Name, Email, Phone, Items (with sizes and quantities), Total Amount, Shipping Cost, BOGO Status, Order Date, and Delivery Address. Sort orders by timestamp (newest first by default). Show loading spinner while data is fetching. Display empty state message when no orders exist. Include export to CSV button that triggers CSV generation and download functionality. Use shadcn/ui Table components for consistent styling. Format dates using toLocaleString(). Format prices with currency symbols. Display items as a formatted list showing product size and quantity for each item."
-        }
-      ]
-    },
-    {
-      "id": "REQ-75",
-      "summary": "Create useGetAllOrders hook to fetch orders from backend",
-      "acceptanceCriteria": [
-        "Hook uses useQuery from React Query",
-        "Calls backend getAllOrders function via actor",
-        "Returns loading, error, and data states",
-        "Properly handles authentication requirements"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/hooks/useGetAllOrders.ts",
-          "operation": "create",
-          "description": "Create useGetAllOrders hook using useQuery from @tanstack/react-query. Call actor.getAllOrders() in queryFn. Use queryKey ['allOrders']. Enable query only when actor is available and user is authenticated. Return loading, error, and data states. Handle authentication-required errors gracefully. Follow the same pattern as useOrders.ts for consistency."
-        }
-      ]
-    },
-    {
-      "id": "REQ-76",
-      "summary": "Add statistics summary section to AdminDashboard",
-      "acceptanceCriteria": [
-        "Dashboard header shows total number of orders",
-        "Displays total revenue calculated from all orders",
-        "Shows BOGO promotion usage count",
-        "Displays remaining BOGO slots out of 25"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "path": "frontend/src/components/HeroSection.tsx",
           "operation": "modify",
-          "description": "Add statistics summary section at the top of the admin dashboard displaying: total orders count (length of orders array), total revenue (sum of all order.totalCostIncludingShipping), number of BOGO orders used (count of orders where isPromotion is true), and remaining BOGO slots (fetched using useBOGOStatus hook). Display these stats in a grid of cards with decorative styling matching the Kesh Amrit theme. Calculate statistics from the orders data returned by useGetAllOrders."
-        }
-      ]
-    },
-    {
-      "id": "REQ-77",
-      "summary": "Style AdminDashboard to match Kesh Amrit website aesthetic",
-      "acceptanceCriteria": [
-        "Dashboard uses consistent color palette with rest of site",
-        "Includes subtle decorative elements without cluttering interface",
-        "Table design is clean and readable",
-        "Responsive design works on mobile and desktop"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/AdminDashboard.tsx",
-          "operation": "modify",
-          "description": "Apply Kesh Amrit brand styling using existing Tailwind color variables from index.css (cream, gold, brown, green palette). Add decorative lotus icons from frontend/public/assets/generated/lotus-icon.dim_150x150.png and corner ornaments from frontend/public/assets/generated/corner-ornament.dim_200x200.png for subtle embellishment. Use ornate-border and gradient utilities from index.css. Ensure responsive layout with proper spacing and mobile-friendly table design. Maintain clean professional interface layout while incorporating brand elements."
+          "description": "Change the main heading to use h1 tag with text 'Kesh Amrit - Pure Ayurvedic Hair Oil' (currently uses decorative text). Wrap the hero content in a semantic <section> tag with aria-label='Hero banner introducing Kesh Amrit Ayurvedic hair oil product'. Ensure tagline uses h2 and description uses p tags. Verify heading hierarchy follows h1 > h2 pattern."
         },
         {
-          "path": "frontend/src/components/OrdersTable.tsx",
+          "path": "frontend/src/components/AboutSection.tsx",
           "operation": "modify",
-          "description": "Style table using shadcn/ui Table components with Kesh Amrit color palette. Apply consistent borders, spacing, and hover states. Ensure table is responsive with horizontal scroll on mobile. Use clean typography and adequate padding for readability. Add subtle decorative elements that don't interfere with data presentation."
+          "description": "Wrap content in semantic <section> tag with aria-label='About Kesh Amrit hair oil benefits and ingredients'. Change 'About Our Product' to h2 tag, benefits list heading to h3, and ingredients heading to h3. Ensure no heading levels are skipped."
+        },
+        {
+          "path": "frontend/src/components/ProductsSection.tsx",
+          "operation": "modify",
+          "description": "Wrap content in semantic <section> tag with aria-label='Kesh Amrit hair oil product catalog'. Change section heading to h2 tag with text including keywords like 'Premium Ayurvedic Hair Oil Products'. Add semantic <article> tags around individual product cards if rendered."
+        },
+        {
+          "path": "frontend/src/components/DirectionsSection.tsx",
+          "operation": "modify",
+          "description": "Wrap content in semantic <section> tag with aria-label='How to use Kesh Amrit hair oil directions'. Change main heading to h2 tag, step headings to h3 tags. Ensure proper heading hierarchy throughout the component."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Wrap header navigation in semantic <header> tag with aria-label='Main navigation'. Wrap main content area in <main> tag with aria-label='Main content'. Wrap footer in semantic <footer> tag with aria-label='Footer information'. Ensure <nav> tag has aria-label='Primary navigation menu'."
+        },
+        {
+          "path": "frontend/src/pages/OrderPage.tsx",
+          "operation": "modify",
+          "description": "Ensure OrderPage component wrapper uses semantic <main> tag. Add aria-label='Order Kesh Amrit hair oil products' to the main container."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Ensure ContactPage component wrapper uses semantic <main> tag. Add aria-label='Contact Kesh Amrit customer support' to the main container."
+        },
+        {
+          "path": "frontend/src/components/ContactSection.tsx",
+          "operation": "modify",
+          "description": "Wrap content in semantic <section> tag with aria-label='Contact form and information'. Change main heading to h2 tag with text 'Contact Us - Kesh Amrit Customer Support'. Ensure form fields have proper aria-labels."
         }
       ]
     },
     {
-      "id": "REQ-78",
-      "summary": "Add CSV export functionality to OrdersTable",
+      "id": "REQ-82",
+      "summary": "Add descriptive alt text with relevant keywords to all images throughout the website",
       "acceptanceCriteria": [
-        "Export button generates CSV with all order fields",
-        "CSV includes headers for all columns",
-        "File downloads with timestamp in filename",
-        "All cart items properly formatted in CSV"
+        "All img tags have descriptive alt attributes",
+        "Product images include keywords like 'Kesh Amrit ayurvedic hair oil bottle'",
+        "Logo alt text includes brand name 'Kesh Amrit - Nectar for Healthy Hair'",
+        "Decorative images use empty alt=\"\" to avoid cluttering screen readers"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/OrdersTable.tsx",
+          "path": "frontend/src/components/HeroSection.tsx",
           "operation": "modify",
-          "description": "Add export to CSV functionality that generates a CSV file containing all order data. Include CSV headers: Order ID, Customer Name, Email, Phone, Items, Total Amount, Shipping Cost, BOGO Status, Order Date, Address. Format items column as 'size:quantity' pairs separated by semicolons. Format dates and currencies appropriately. Generate CSV string and trigger browser download using blob URL and anchor element. Include timestamp in filename format: 'kesh-amrit-orders-YYYY-MM-DD-HHmmss.csv'. Add export button to table header styled with brand colors."
+          "description": "Add alt='Kesh Amrit - Premium Ayurvedic Hair Oil Logo' to logo image referencing frontend/public/assets/generated/kesh-amrit-logo.dim_800x800.png. Add alt='' to decorative corner ornament images. Add alt='Kesh Amrit pure ayurvedic hair oil bottle with natural herbal ingredients' to any hero product images referencing frontend/public/assets/generated/hero-banner.dim_1920x800.png or frontend/public/assets/generated/product-main.dim_800x800.png. Add alt='' to decorative lotus elements."
+        },
+        {
+          "path": "frontend/src/components/AboutSection.tsx",
+          "operation": "modify",
+          "description": "Add alt='Kesh Amrit ayurvedic hair oil bottle made with coconut oil, castor oil, and natural herbs' to main product image referencing frontend/public/assets/generated/kesh-amrit-product-bottle.dim_600x1200.png or frontend/public/assets/generated/product-bottle-main.dim_800x1200.png. Add alt='Natural ayurvedic hair oil ingredients - coconut oil, castor oil, herbs' to ingredients image referencing frontend/public/assets/generated/ingredients.dim_1000x667.png. Add alt='' to decorative lotus and ornament elements."
+        },
+        {
+          "path": "frontend/src/components/ProductsSection.tsx",
+          "operation": "modify",
+          "description": "Add alt='Kesh Amrit ayurvedic hair oil bottle - [size]ml size for natural hair growth and strengthening' to product images, replacing [size] with actual size (100ml/350ml/500ml). Use image paths from frontend/public/assets/generated/product-bottle.dim_400x800.png or frontend/public/assets/generated/kesh-amrit-bottle.dim_800x1200.png. Add alt='' to decorative elements."
+        },
+        {
+          "path": "frontend/src/components/DirectionsSection.tsx",
+          "operation": "modify",
+          "description": "Add alt='' to decorative ornamental background images and lotus icons as they are purely decorative. If any instructional images exist, add descriptive alt text like 'Apply Kesh Amrit hair oil to scalp and hair'."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Add alt='Kesh Amrit - Nectar for Healthy Hair' to the header logo image referencing frontend/public/assets/generated/logo.dim_400x400.png or frontend/public/assets/generated/kesh-amrit-logo.dim_400x400.png. Add alt='' to decorative corner ornaments referencing frontend/public/assets/generated/corner-ornament.dim_200x200.png."
+        },
+        {
+          "path": "frontend/src/components/CartDisplay.tsx",
+          "operation": "modify",
+          "description": "Add alt='' to decorative lotus icon referenced in empty cart state at frontend/public/assets/generated/lotus-icon.dim_150x150.png since it is decorative. If product thumbnail images appear in cart, add alt='Kesh Amrit hair oil [size]ml' using appropriate size."
+        },
+        {
+          "path": "frontend/src/components/OrderConfirmation.tsx",
+          "operation": "modify",
+          "description": "Add alt='' to any decorative ornamental elements. If product images appear in order summary, add alt='Kesh Amrit ayurvedic hair oil [size]ml' with appropriate size."
         }
       ]
     },
     {
-      "id": "REQ-79",
-      "summary": "Display admin login instructions with required principal ID",
+      "id": "REQ-83",
+      "summary": "Create robots.txt file in frontend/public directory to allow search engine crawlers",
       "acceptanceCriteria": [
-        "Login page shows required admin principal ID clearly",
-        "Instructions explain how to use Internet Identity",
-        "Shows helpful message if logged in with wrong principal",
-        "Displays current logged-in principal for debugging"
+        "robots.txt file exists in frontend/public directory",
+        "File contains 'User-agent: *' and 'Allow: /' directives",
+        "File references sitemap.xml location",
+        "No pages are blocked from crawling"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "path": "frontend/public/robots.txt",
+          "operation": "create",
+          "description": "Create robots.txt file with contents: User-agent: * (newline) Allow: / (newline) Sitemap: https://[production-domain]/sitemap.xml (newline). Replace [production-domain] with the actual production domain. This allows all search engine crawlers to index all pages and references the sitemap location."
+        }
+      ]
+    },
+    {
+      "id": "REQ-84",
+      "summary": "Create sitemap.xml file in frontend/public directory listing all public pages with metadata",
+      "acceptanceCriteria": [
+        "sitemap.xml file exists in frontend/public directory",
+        "Sitemap includes all public routes: /, /order, /contact",
+        "Each URL entry includes priority and changefreq values",
+        "Sitemap follows XML sitemap protocol standards"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/sitemap.xml",
+          "operation": "create",
+          "description": "Create sitemap.xml file following XML sitemap protocol standards (<?xml version='1.0' encoding='UTF-8'?> with urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'). Include three URL entries: 1) Homepage (/) with priority 1.0 and changefreq 'weekly', 2) Order page (/order) with priority 0.8 and changefreq 'weekly', 3) Contact page (/contact) with priority 0.6 and changefreq 'monthly'. Use production domain for all URLs. Each URL entry should include <loc>, <changefreq>, and <priority> tags. Do not include admin routes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-85",
+      "summary": "Add Product schema JSON-LD structured data to frontend/index.html for rich search results",
+      "acceptanceCriteria": [
+        "JSON-LD script tag contains Product schema with @type 'Product'",
+        "Schema includes product name, description, brand (Kesh Amrit), and image",
+        "Schema includes offers with pricing for all three sizes (100ml ₹450, 350ml ₹800, 500ml ₹1400)",
+        "Schema includes availability status and currency (INR)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
           "operation": "modify",
-          "description": "Add clear login instructions section that displays when user is not authenticated. Show the required admin principal ID 'gvvca-zqaaa-aaaag-akk4q-cai' prominently. Explain how to login with Internet Identity. When user is authenticated but not authorized, display their current principal ID for debugging and show a message indicating they need to use the admin principal. Use decorative styling consistent with the Kesh Amrit brand. Include step-by-step instructions for using Internet Identity authentication."
+          "description": "Add a <script type='application/ld+json'> tag in the <head> section containing Product schema structured data. Include @context='https://schema.org', @type='Product', name='Kesh Amrit Ayurvedic Hair Oil', description='Premium ayurvedic hair oil made with natural ingredients including coconut oil, castor oil, and traditional herbs for healthy hair growth and strengthening', brand object with @type='Brand' and name='Kesh Amrit', image='frontend/public/assets/generated/product-main.dim_800x800.png' (use production URL). Add offers array with three AggregateOffer entries: 1) 100ml size at ₹450, 2) 350ml size at ₹800, 3) 500ml size at ₹1400. Each offer should include @type='Offer', priceCurrency='INR', price (numeric value), availability='https://schema.org/InStock', and itemOffered with size details."
+        }
+      ]
+    },
+    {
+      "id": "REQ-86",
+      "summary": "Add canonical URL meta tags to each page component to prevent duplicate content issues",
+      "acceptanceCriteria": [
+        "Each page route sets its canonical URL in the document head",
+        "Canonical URLs use absolute paths with the production domain",
+        "No duplicate canonical tags exist on any page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Add useEffect hook that sets canonical URL meta tag in document.head for homepage route. Create or update <link rel='canonical' href='https://[production-domain]/' /> where [production-domain] is the production domain. Clean up any existing canonical tags before adding new one to prevent duplicates."
+        },
+        {
+          "path": "frontend/src/pages/OrderPage.tsx",
+          "operation": "modify",
+          "description": "Add useEffect hook that sets canonical URL meta tag in document.head for order route. Create or update <link rel='canonical' href='https://[production-domain]/order' />. Clean up any existing canonical tags before adding new one."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Add useEffect hook that sets canonical URL meta tag in document.head for contact route. Create or update <link rel='canonical' href='https://[production-domain]/contact' />. Clean up any existing canonical tags before adding new one."
+        }
+      ]
+    },
+    {
+      "id": "REQ-87",
+      "summary": "Optimize page titles throughout the frontend with primary keywords and brand name",
+      "acceptanceCriteria": [
+        "Homepage title: 'Kesh Amrit - Pure Ayurvedic Hair Oil | Nectar for Healthy Hair'",
+        "Order page title: 'Order Kesh Amrit Hair Oil | Buy Ayurvedic Hair Growth Oil Online'",
+        "Contact page title: 'Contact Us | Kesh Amrit Ayurvedic Hair Oil'",
+        "All titles are under 60 characters for optimal search display"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update the <title> tag in the head section to 'Kesh Amrit - Pure Ayurvedic Hair Oil | Nectar for Healthy Hair' (56 characters). This serves as the default/homepage title."
+        },
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Add useEffect hook that sets document.title to 'Kesh Amrit - Pure Ayurvedic Hair Oil | Nectar for Healthy Hair' when the component mounts. This ensures the homepage title is set correctly when navigating via client-side routing."
+        },
+        {
+          "path": "frontend/src/pages/OrderPage.tsx",
+          "operation": "modify",
+          "description": "Add useEffect hook that sets document.title to 'Order Kesh Amrit Hair Oil | Buy Ayurvedic Hair Growth Oil Online' (66 characters - slightly over but acceptable) when the component mounts."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Add useEffect hook that sets document.title to 'Contact Us | Kesh Amrit Ayurvedic Hair Oil' (50 characters) when the component mounts."
+        }
+      ]
+    },
+    {
+      "id": "REQ-88",
+      "summary": "Add keyword-rich content headings and descriptions throughout product sections using natural Ayurvedic terminology",
+      "acceptanceCriteria": [
+        "Section headings include target keywords naturally (e.g., 'Premium Ayurvedic Hair Oil Benefits')",
+        "Content includes semantic keywords: ayurvedic, natural, herbal, hair growth, coconut oil, castor oil",
+        "Text maintains natural readability while incorporating SEO terms",
+        "No keyword stuffing or unnatural phrasing"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AboutSection.tsx",
+          "operation": "modify",
+          "description": "Update section heading from 'About Our Product' to 'Premium Ayurvedic Hair Oil Benefits'. Update benefits list heading to include keywords like 'Natural Hair Care Benefits'. Ensure ingredient descriptions naturally include keywords: 'coconut oil', 'castor oil', 'herbal extracts', 'ayurvedic formula', 'natural ingredients'. Update product description to naturally incorporate SEO terms while maintaining readability. Avoid keyword stuffing - terms should flow naturally in sentences."
+        },
+        {
+          "path": "frontend/src/components/ProductsSection.tsx",
+          "operation": "modify",
+          "description": "Update section heading to 'Pure Ayurvedic Hair Oil Products' or 'Natural Hair Growth Oil Range'. Ensure product descriptions naturally incorporate keywords: 'ayurvedic hair oil', 'natural hair care', 'herbal hair oil', 'hair growth oil', 'hair strengthening'. Maintain natural readability throughout all text content."
+        },
+        {
+          "path": "frontend/src/components/DirectionsSection.tsx",
+          "operation": "modify",
+          "description": "Update section heading to include keywords like 'How to Use Kesh Amrit Ayurvedic Hair Oil' or 'Ayurvedic Hair Oil Application Instructions'. Ensure usage instructions naturally reference 'natural ingredients', 'herbal formula', 'ayurvedic tradition' where contextually appropriate. Maintain clear, readable instructions without forced keyword insertion."
+        },
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Review and update tagline and description text to naturally incorporate primary keywords: 'pure ayurvedic hair oil', 'natural ingredients', 'herbal hair care', 'traditional formula'. Ensure all text maintains the Ayurvedic aesthetic tone while being search-engine friendly. Avoid keyword stuffing - aim for 2-3% keyword density maximum."
         }
       ]
     }
