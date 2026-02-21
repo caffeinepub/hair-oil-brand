@@ -1,53 +1,47 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Remove pricing from product photos and implement payment app redirect flow",
+  "title": "Remove Caffeine.ai branding and add custom domain",
   "requirements": [
     {
-      "id": "REQ-45",
-      "summary": "Remove pricing text from product photo and update all components to use the edited version",
+      "id": "REQ-57",
+      "summary": "Remove 'Made with Caffeine.ai' text and branding from Layout component footer",
       "acceptanceCriteria": [
-        "The edited product photo no longer displays '200ml - ₹350' pricing text",
-        "All other visual elements of the product photo remain intact (bottle, cap, logo, benefits, background)",
-        "The edited photo is used consistently across all components that display product imagery"
+        "The Layout component footer no longer displays 'Made with Caffeine.ai' or similar branding",
+        "The footer maintains its visual design and structure without the Caffeine.ai reference",
+        "All Caffeine.ai links and attribution are removed from the footer"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/AboutSection.tsx",
+          "path": "frontend/src/components/Layout.tsx",
           "operation": "modify",
-          "description": "Update the product photo import and img src to reference the edited image file frontend/public/assets/generated/IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg instead of IMG-20260221-WA0003(2)-1.jpg. Maintain all existing styling, alt text, and component structure."
-        },
-        {
-          "path": "frontend/src/components/ProductsSection.tsx",
-          "operation": "modify",
-          "description": "Update the static featured product image references to use the edited image file frontend/public/assets/generated/IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg instead of IMG-20260221-WA0003(2)-1.jpg in the fallback product showcase. Preserve all existing layout and styling."
-        },
-        {
-          "path": "frontend/src/components/HeroSection.tsx",
-          "operation": "modify",
-          "description": "If the component displays the product photo (review current implementation), update any product image references to use the edited image file frontend/public/assets/generated/IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg. Maintain existing hero section structure and decorative elements."
-        },
-        {
-          "path": "frontend/src/components/OrderPage.tsx",
-          "operation": "modify",
-          "description": "If the order page displays product photos (review current implementation), update any product image references to use the edited image file frontend/public/assets/generated/IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg. Preserve all existing form functionality and layout."
+          "description": "Remove the 'Made with Caffeine.ai' text and any Caffeine.ai links from the footer section. Preserve the footer's visual design including social links and copyright text. Ensure the footer container, decorative elements, and responsive layout remain intact."
         }
       ]
     },
     {
-      "id": "REQ-46",
-      "summary": "Implement UPI payment app redirect flow with user confirmation before order submission",
+      "id": "REQ-58",
+      "summary": "Configure custom domain with .net, .com, or .in extension",
       "acceptanceCriteria": [
-        "OrderPage provides buttons or links to open Paytm and Google Pay with pre-filled UPI payment details (keshamir@ptaxis and calculated amount)",
-        "Clear instructions are displayed guiding the user to complete payment in their chosen payment app",
-        "After returning from the payment app, the user must confirm they completed the payment before the order is submitted to the backend",
-        "Order is only confirmed and submitted after user confirms payment completion"
+        "The website is accessible via a custom domain with .net, .com, or .in extension",
+        "Domain configuration is set up correctly to route to the deployed application",
+        "All internal links and routing continue to function correctly with the custom domain"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/OrderPage.tsx",
+          "path": "frontend/index.html",
           "operation": "modify",
-          "description": "Replace the current UPI payment instructions section with: (1) Interactive payment buttons that construct UPI deep links for Paytm (paytmmp://pay?...) and Google Pay (gpay://upi/pay?...) with pa=keshamir@ptaxis, pn=Kesh Amrit, and calculated am (total amount), (2) Clear step-by-step instructions guiding users to select a payment app, complete payment, and return to confirm, (3) Add a new state variable to track payment app redirection, (4) After redirect, show a confirmation prompt asking if payment was completed successfully, (5) Only call the useOrders mutation to submit the order after user confirms payment completion via a confirmation button/checkbox, (6) Maintain existing BOGO logic, shipping calculation, phone validation, and order confirmation redirect. Preserve the UPI payment ID 'keshamir@ptaxis' throughout."
+          "description": "Update the base URL configuration and any hardcoded domain references to support custom domain routing. Ensure all relative paths and asset references remain functional with the new domain."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Verify and update any absolute URL references or domain-specific routing configurations to work correctly with the custom domain. Ensure TanStack Router base path configuration supports the custom domain."
+        },
+        {
+          "path": "dfx.json",
+          "operation": "modify",
+          "description": "Add custom domain configuration to the dfx.json file under the frontend canister settings. Include the domain name and necessary DNS configuration parameters to enable custom domain routing for the deployed application."
         }
       ]
     }

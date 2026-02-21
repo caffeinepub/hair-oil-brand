@@ -1,60 +1,59 @@
 {
   "kind": "build_request",
-  "title": "Remove pricing from product photos and implement payment app redirect flow",
+  "title": "Remove Caffeine.ai branding and add custom domain",
+  "projectName": "Kesh Amrit",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-45",
-      "text": "Remove the pricing text '200ml - ₹350' from all product photos throughout the website (AboutSection, ProductsSection, HeroSection, OrderPage) by editing the existing product photo IMG-20260221-WA0003(2)-1.jpg to remove the pricing label while preserving all other visual elements including the amber glass bottle, golden cap, Kesh Amrit logo, benefits list, and natural background elements (coconut, herbs)",
+      "id": "REQ-57",
+      "text": "Remove the 'Made with Caffeine.ai' text and any Caffeine.ai branding from the website footer in the Layout component",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-user-latest"
+          "msg-final"
         ],
         "quotes": [
-          "please remove 200ml - 350rs from product photos"
+          "I don't want made with caffeine.ai in the website"
         ]
       },
       "acceptanceCriteria": [
-        "The edited product photo no longer displays '200ml - ₹350' pricing text",
-        "All other visual elements of the product photo remain intact (bottle, cap, logo, benefits, background)",
-        "The edited photo is used consistently across all components that display product imagery"
+        "The Layout component footer no longer displays 'Made with Caffeine.ai' or similar branding",
+        "The footer maintains its visual design and structure without the Caffeine.ai reference",
+        "All Caffeine.ai links and attribution are removed from the footer"
       ]
     },
     {
-      "id": "REQ-46",
-      "text": "Update the OrderPage payment flow to redirect customers to Paytm or Google Pay using UPI deep links with the payment ID 'keshamir@ptaxis', display clear instructions for completing payment in the payment app, and only confirm the order after the user indicates they have completed the payment",
-      "target": "frontend",
+      "id": "REQ-58",
+      "text": "Configure the project to use a custom free domain with .net, .com, or .in extension instead of the default platform domain",
+      "target": "both",
       "source": {
         "messageIds": [
-          "msg-user-latest"
+          "msg-final"
         ],
         "quotes": [
-          "in order please redirect customer to paytm or Google pay for payment confirm they made the payment and then confirm the order"
+          "can you add a free domain please",
+          "Changing the url with .net or .com or .in anything works"
         ]
       },
       "acceptanceCriteria": [
-        "OrderPage provides buttons or links to open Paytm and Google Pay with pre-filled UPI payment details (keshamir@ptaxis and calculated amount)",
-        "Clear instructions are displayed guiding the user to complete payment in their chosen payment app",
-        "After returning from the payment app, the user must confirm they completed the payment before the order is submitted to the backend",
-        "Order is only confirmed and submitted after user confirms payment completion"
+        "The website is accessible via a custom domain with .net, .com, or .in extension",
+        "Domain configuration is set up correctly to route to the deployed application",
+        "All internal links and routing continue to function correctly with the custom domain"
       ]
     }
   ],
   "constraints": [
-    "Preserve the UPI payment ID 'keshamir@ptaxis' throughout the payment flow",
-    "Maintain existing order data model and backend order submission logic",
-    "Keep existing BOGO promotion and shipping calculation logic intact"
+    "Maintain all existing functionality and visual design while removing Caffeine.ai branding",
+    "Do not modify the frontend/src/components/ui directory or other immutable paths",
+    "Preserve the single-actor backend architecture"
   ],
   "nonGoals": [
-    "Implementing automated payment verification or payment gateway integration",
-    "Changing product pricing or size options",
-    "Modifying the order confirmation page display"
+    "Changing the overall footer design or layout beyond removing Caffeine.ai branding",
+    "Adding new footer content to replace the removed branding",
+    "Modifying domain configuration for email or other services"
   ],
   "imageRequirements": {
     "required": [],
-    "edits": [
-      "Remove the pricing text '200ml - ₹350' from the product label while preserving all other elements (IMG-20260221-WA0003(2)-1.jpg > IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg)"
-    ]
+    "edits": []
   }
 }

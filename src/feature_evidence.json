@@ -2,12 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-remove-the-pricing-text-200ml-350-from-all-product-photos-throughout-the-website-aboutsection-productssection-herosection-orderpage-by-editing-the-existing-product-photo-img-20260221-wa0003-2-1-jpg-to-remove-the-pricing-label-while-preserving-all-other-visual-elements-including-the-amber-glass-bottle-golden-cap-kesh-amrit-logo-benefits-list-and-natural-background-elements-coconut-herbs",
-      "featureTitle": "Remove the pricing text '200ml - ₹350' from all product photos throughout the website (AboutSection, ProductsSection, HeroSection, OrderPage) by editing the existing product photo IMG-20260221-WA0003(2)-1.jpg to remove the pricing label while preserving all other visual elements including the amber glass bottle, golden cap, Kesh Amrit logo, benefits list, and natural background elements (coconut, herbs)",
+      "featureId": "feature-remove-the-made-with-caffeine-ai-text-and-any-caffeine-ai-branding-from-the-website-footer-in-the-layout-component",
+      "featureTitle": "Remove the 'Made with Caffeine.ai' text and any Caffeine.ai branding from the website footer in the Layout component",
       "files": [
-        "frontend/src/components/AboutSection.tsx",
-        "frontend/src/components/OrderPage.tsx",
-        "frontend/src/components/ProductsSection.tsx"
+        "frontend/src/components/Layout.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -18,26 +16,7 @@
         "blob-storage@4.0.0"
       ],
       "testIds": [
-        "REQ-45"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-update-the-orderpage-payment-flow-to-redirect-customers-to-paytm-or-google-pay-using-upi-deep-links-with-the-payment-id-keshamir-ptaxis-display-clear-instructions-for-completing-payment-in-the-payment-app-and-only-confirm-the-order-after-the-user-indicates-they-have-completed-the-payment",
-      "featureTitle": "Update the OrderPage payment flow to redirect customers to Paytm or Google Pay using UPI deep links with the payment ID 'keshamir@ptaxis', display clear instructions for completing payment in the payment app, and only confirm the order after the user indicates they have completed the payment",
-      "files": [
-        "frontend/src/components/OrderPage.tsx"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0",
-        "blob-storage@4.0.0"
-      ],
-      "testIds": [
-        "REQ-46"
+        "REQ-57"
       ],
       "confidence": "high"
     }

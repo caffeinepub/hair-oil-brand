@@ -1,21 +1,20 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 21,
+  "projectStateVersion": 31,
   "summary": "Website for a hair oil brand",
   "architectural_notes": [
-    "E-commerce ordering system with promotional tracking (first 25 orders BOGO)",
     "Product variants: 100ml, 350ml, 500ml with tax-inclusive pricing",
     "Prepaid ordering system with UPI payment integration",
     "Order confirmation flow with details display and thank you message",
     "Delivery timeframe: 1-3 days",
     "Mobile-first navigation with hamburger menu",
-    "UPI payment ID: keshamir@ptaxis",
-    "Free shipping threshold: orders above ₹1000",
-    "Payment flow: redirect to Paytm/Google Pay UPI apps, await user confirmation of payment completion before order confirmation"
+    "Payment flow: redirect to Paytm UPI app only (Google Pay removed), await user confirmation of payment completion before order confirmation",
+    "UPI payment ID: Keshamit@ptaxis (corrected)",
+    "Buy-2-get-1-free promotion for first 25 orders",
+    "Flat ₹100 shipping cost on all orders"
   ],
   "known_issues": [],
   "isFixRequest": false,
-  "imageRequirements": "## Edit Images\n- Remove the pricing text '200ml - ₹350' from the product label while preserving all other elements (IMG-20260221-WA0003(2)-1.jpg > IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg)",
   "existing_features": [
     {
       "id": "feature-create-a-homepage-with-a-hero-section-showcasing-the-hair-oil-product-with-an-engaging-tagline-and-call-to-action-button",
@@ -344,6 +343,70 @@
         "REQ-46"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-replace-all-product-imagery-throughout-the-website-aboutsection-productssection-herosection-orderpage-with-the-exact-uploaded-product-photo-from-img-20260221-wa0004-1-1-1-jpg-showing-the-amber-glass-bottle-with-golden-cap-complete-kesh-amrit-label-with-logo-benefits-list-natural-background-elements-leaves-coconut-and-decorative-corner-flourishes-without-using-any-other-product-images",
+      "title": "Replace all product imagery throughout the website (AboutSection, ProductsSection, HeroSection, OrderPage) with the exact uploaded product photo from IMG-20260221-WA0004(1)(1)(1).jpg showing the amber glass bottle with golden cap, complete Kesh Amrit label with logo, benefits list, natural background elements (leaves, coconut), and decorative corner flourishes, without using any other product images",
+      "reqIds": [
+        "REQ-47"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-google-pay-as-a-payment-option-from-the-orderpage-component-keeping-only-paytm-for-upi-payments-with-the-payment-id-keshamir-ptaxis",
+      "title": "Remove Google Pay as a payment option from the OrderPage component, keeping only Paytm for UPI payments with the payment ID 'keshamir@ptaxis'",
+      "reqIds": [
+        "REQ-48"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-all-product-bottle-imagery-throughout-the-website-aboutsection-productssection-herosection-orderpage-with-the-exact-uploaded-product-photo-from-img-20260221-wa0004-1-1-1-1-jpg-showing-the-amber-glass-bottle-with-golden-cap-complete-kesh-amrit-label-featuring-logo-nectar-for-healthy-hair-tagline-benefits-list-natural-background-elements-green-leaves-coconut-and-ornate-decorative-corner-flourishes-without-using-any-other-product-images-or-ai-generated-alternatives",
+      "title": "Replace all product bottle imagery throughout the website (AboutSection, ProductsSection, HeroSection, OrderPage) with the exact uploaded product photo from IMG-20260221-WA0004(1)(1)(1)-1.jpg showing the amber glass bottle with golden cap, complete Kesh Amrit label featuring logo, 'Nectar for Healthy Hair' tagline, benefits list, natural background elements (green leaves, coconut), and ornate decorative corner flourishes, without using any other product images or AI-generated alternatives",
+      "reqIds": [
+        "REQ-50"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-upi-payment-id-from-keshamir-ptaxis-to-keshamit-ptaxis-in-the-orderpage-component-ensuring-the-paytm-deep-link-uses-the-corrected-upi-id",
+      "title": "Update the UPI payment ID from 'keshamir@ptaxis' to 'Keshamit@ptaxis' in the OrderPage component, ensuring the Paytm deep link uses the corrected UPI ID",
+      "reqIds": [
+        "REQ-51"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-orderpage-component-to-display-the-buy-2-get-1-free-promotion-clearly-explaining-that-customers-who-order-2-bottles-get-1-free-applicable-to-first-25-orders-only",
+      "title": "Update the OrderPage component to display the buy-2-get-1-free promotion clearly, explaining that customers who order 2 bottles get 1 free (applicable to first 25 orders only)",
+      "reqIds": [
+        "REQ-53"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-100-flat-shipping-cost-to-all-orders-in-the-orderpage-component-removing-the-current-free-shipping-policy-and-the-1000-free-shipping-threshold",
+      "title": "Add ₹100 flat shipping cost to all orders in the OrderPage component, removing the current free shipping policy and the ₹1000 free shipping threshold",
+      "reqIds": [
+        "REQ-54"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-orderconfirmation-component-to-display-the-100-shipping-cost-as-a-separate-line-item-in-the-order-details-breakdown",
+      "title": "Update the OrderConfirmation component to display the ₹100 shipping cost as a separate line item in the order details breakdown",
+      "reqIds": [
+        "REQ-56"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-made-with-caffeine-ai-text-and-any-caffeine-ai-branding-from-the-website-footer-in-the-layout-component",
+      "title": "Remove the 'Made with Caffeine.ai' text and any Caffeine.ai branding from the website footer in the Layout component",
+      "reqIds": [
+        "REQ-57"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -442,12 +505,6 @@
       "status": "pending"
     },
     {
-      "id": "AR-25",
-      "summary": "Change free shipping policy to apply only for orders above ₹1000",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
       "id": "AR-26",
       "summary": "Set UPI ID to keshamir@ptaxis and improve payment and ordering user experience",
       "reqIds": [],
@@ -463,6 +520,86 @@
       "id": "AR-28",
       "summary": "Redirect customers to Paytm or Google Pay for UPI payment, confirm payment completion, then confirm order",
       "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-29",
+      "summary": "Use only exact uploaded product photo for all product images throughout website",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Remove Google Pay payment option and keep only Paytm for UPI payments",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-31",
+      "summary": "Reset BOGO promotion counter to restock first 25 orders eligibility",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-34",
+      "summary": "Reset the BOGO (buy-one-get-one-free) promotion counter in the backend to restock eligibility for the first 25 orders, allowing the next 25 orders to receive the BOGO promotion",
+      "reqIds": [
+        "REQ-49"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-35",
+      "summary": "Correct UPI payment ID from keshamir@ptaxis to Keshamit@ptaxis",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-36",
+      "summary": "Change BOGO promotion from buy-one-get-one-free to buy-2-get-1-free for first 25 orders",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-37",
+      "summary": "Add ₹100 shipping cost to all orders (replacing free shipping policy)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-38",
+      "summary": "Update the BOGO promotion logic in backend/main.mo from buy-one-get-one-free (doubling quantity) to buy-2-get-1-free (adding one bonus unit when quantity is 2 or more) for the first 25 orders",
+      "reqIds": [
+        "REQ-52"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-41",
+      "summary": "Update the Order type in backend/main.mo to store the shipping cost (₹100) as part of the order record for accurate order history and total calculation",
+      "reqIds": [
+        "REQ-55"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-42",
+      "summary": "Remove 'Made with Caffeine.ai' branding from the website footer",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-43",
+      "summary": "Add a custom free domain (.net, .com, or .in) for the website",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-45",
+      "summary": "Configure the project to use a custom free domain with .net, .com, or .in extension instead of the default platform domain",
+      "reqIds": [
+        "REQ-58"
+      ],
       "status": "pending"
     }
   ],

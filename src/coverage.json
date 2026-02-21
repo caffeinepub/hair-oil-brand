@@ -1,52 +1,46 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-21T05:20:05.204Z",
+  "generatedAt": "2026-02-21T06:27:22.029Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
     "total": 2,
-    "implemented": 2,
+    "implemented": 1,
     "items": [
       {
-        "id": "REQ-45",
-        "summary": "Remove the pricing text '200ml - ₹350' from all product photos throughout the website (AboutSection, ProductsSection, HeroSection, OrderPage) by editing the existing product photo IMG-20260221-WA0003(2)-1.jpg to remove the pricing label while preserving all other visual elements including the amber glass bottle, golden cap, Kesh Amrit logo, benefits list, and natural background elements (coconut, herbs)",
+        "id": "REQ-57",
+        "summary": "Remove the 'Made with Caffeine.ai' text and any Caffeine.ai branding from the website footer in the Layout component",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/components/AboutSection.tsx",
-          "frontend/src/components/ProductsSection.tsx",
-          "frontend/src/components/HeroSection.tsx",
-          "frontend/src/components/OrderPage.tsx"
+          "frontend/src/components/Layout.tsx"
         ],
         "matchedFiles": [
-          "frontend/src/components/AboutSection.tsx",
-          "frontend/src/components/ProductsSection.tsx",
-          "frontend/src/components/OrderPage.tsx"
+          "frontend/src/components/Layout.tsx"
         ]
       },
       {
-        "id": "REQ-46",
-        "summary": "Update the OrderPage payment flow to redirect customers to Paytm or Google Pay using UPI deep links with the payment ID 'keshamir@ptaxis', display clear instructions for completing payment in the payment app, and only confirm the order after the user indicates they have completed the payment",
-        "status": "implemented",
+        "id": "REQ-58",
+        "summary": "Configure the project to use a custom free domain with .net, .com, or .in extension instead of the default platform domain",
+        "status": "missing",
         "plannedFiles": [
-          "frontend/src/components/OrderPage.tsx"
+          "frontend/index.html",
+          "frontend/src/App.tsx",
+          "dfx.json"
         ],
-        "matchedFiles": [
-          "frontend/src/components/OrderPage.tsx"
-        ]
+        "matchedFiles": []
       }
     ]
   },
   "changedFiles": [
+    "backend/main.mo",
     "build-request.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/src/components/AboutSection.tsx",
-    "frontend/src/components/OrderPage.tsx",
-    "frontend/src/components/ProductsSection.tsx",
+    "frontend/src/components/Layout.tsx",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

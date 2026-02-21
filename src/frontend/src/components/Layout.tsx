@@ -1,5 +1,5 @@
 import { ReactNode, useState } from 'react';
-import { Heart, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link, Outlet } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 
@@ -10,9 +10,6 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const currentYear = new Date().getFullYear();
-  const appIdentifier = typeof window !== 'undefined' 
-    ? encodeURIComponent(window.location.hostname) 
-    : 'kesh-amrit';
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const closeMenu = () => setIsMenuOpen(false);
@@ -207,19 +204,8 @@ export function Layout({ children }: LayoutProps) {
               </ul>
             </div>
           </div>
-          <div className="pt-8 border-t border-gold-dark/30 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-brown-dark/80">
+          <div className="pt-8 border-t border-gold-dark/30 text-center text-sm text-brown-dark/80">
             <p>© {currentYear} Kesh Amrit. All rights reserved.</p>
-            <p className="flex items-center gap-1">
-              Built with <Heart className="h-4 w-4 text-destructive fill-destructive" /> using{' '}
-              <a 
-                href={`https://caffeine.ai/?utm_source=Caffeine-footer&utm_medium=referral&utm_content=${appIdentifier}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium hover:text-gold-dark transition-colors"
-              >
-                caffeine.ai
-              </a>
-            </p>
           </div>
         </div>
       </footer>

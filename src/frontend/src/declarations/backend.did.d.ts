@@ -12,10 +12,13 @@ import type { Principal } from '@icp-sdk/core/principal';
 
 export interface Order {
   'customerName' : string,
-  'isBOGO' : boolean,
+  'discountAmount' : bigint,
   'productSize' : ProductSize,
+  'totalCostIncludingShipping' : bigint,
   'orderId' : bigint,
+  'isPromotion' : boolean,
   'customerAddress' : string,
+  'shippingCost' : bigint,
   'timestamp' : Time,
   'quantity' : bigint,
   'contactNumber' : string,
@@ -57,14 +60,19 @@ export interface _SERVICE {
     bigint
   >,
   'getAllOrders' : ActorMethod<[], Array<Order>>,
-  'getBOGOStatus' : ActorMethod<
-    [],
-    { 'bogoLimit' : bigint, 'remaining' : bigint }
-  >,
   'getOrder' : ActorMethod<[bigint], [] | [Order]>,
   'getProductPrices' : ActorMethod<
     [],
-    { 'large' : bigint, 'small' : bigint, 'medium' : bigint }
+    {
+      'shipping' : bigint,
+      'large' : bigint,
+      'small' : bigint,
+      'medium' : bigint,
+    }
+  >,
+  'getPromotionStatus' : ActorMethod<
+    [],
+    { 'promotionLimit' : bigint, 'remaining' : bigint }
   >,
 }
 export declare const idlService: IDL.ServiceClass;

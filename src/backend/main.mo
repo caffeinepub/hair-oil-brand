@@ -6,6 +6,7 @@ import Array "mo:core/Array";
 import MixinStorage "blob-storage/Mixin";
 
 
+
 actor {
   public type ProductSize = {
     #small;
@@ -22,15 +23,19 @@ actor {
     quantity : Nat;
     totalPrice : Nat;
     timestamp : Time.Time;
-    isBOGO : Bool;
+    isPromotion : Bool;
+    totalCostIncludingShipping : Nat;
+    shippingCost : Nat;
+    discountAmount : Nat;
   };
 
   let priceSmall = 450;
   let priceMedium = 800;
   let priceLarge = 1400;
 
-  let bogoLimit = 25;
-  var bogoCount = 0;
+  let shippingCost = 100;
+  let promotionLimit = 25;
+  var promotionCount = 0;
 
   let orders = Map.empty<Nat, Order>();
   var orderCounter = 0;
@@ -50,9 +55,17 @@ actor {
       case (#large) { priceLarge };
     };
 
-    let isBOGO = bogoCount < bogoLimit;
-    let finalQuantity = if (isBOGO) { quantity * 2 } else { quantity };
+    let isPromotion = promotionCount < promotionLimit;
+    let promotionQuantity = if (isPromotion) {
+      if (quantity >= 2) { quantity + 1 } else { quantity };
+    } else { quantity };
+
+    let discountAmount = if (isPromotion and quantity >= 2) {
+      price;
+    } else { 0 };
+
     let totalPrice = price * quantity;
+    let totalCostIncludingShipping = totalPrice + shippingCost;
 
     let order : Order = {
       orderId = orderCounter;
@@ -60,17 +73,20 @@ actor {
       customerAddress;
       contactNumber;
       productSize;
-      quantity = finalQuantity;
+      quantity = promotionQuantity;
       totalPrice;
       timestamp = Time.now();
-      isBOGO;
+      isPromotion;
+      totalCostIncludingShipping;
+      shippingCost;
+      discountAmount;
     };
 
     orders.add(orderCounter, order);
     orderCounter += 1;
 
-    if (isBOGO) {
-      bogoCount += 1;
+    if (isPromotion) {
+      promotionCount += 1;
     };
 
     order.orderId;
@@ -84,13 +100,13 @@ actor {
     orders.values().toArray();
   };
 
-  public query ({ caller }) func getBOGOStatus() : async {
+  public query ({ caller }) func getPromotionStatus() : async {
     remaining : Nat;
-    bogoLimit : Nat;
+    promotionLimit : Nat;
   } {
     {
-      remaining = bogoLimit - bogoCount;
-      bogoLimit;
+      remaining = promotionLimit - promotionCount;
+      promotionLimit;
     };
   };
 
@@ -98,11 +114,14 @@ actor {
     small : Nat;
     medium : Nat;
     large : Nat;
+    shipping : Nat;
   } {
     {
       small = priceSmall;
       medium = priceMedium;
       large = priceLarge;
+      shipping = shippingCost;
     };
   };
 };
+

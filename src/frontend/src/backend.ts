@@ -96,10 +96,13 @@ export interface _CaffeineStorageCreateCertificateResult {
 export type Time = bigint;
 export interface Order {
     customerName: string;
-    isBOGO: boolean;
+    discountAmount: bigint;
     productSize: ProductSize;
+    totalCostIncludingShipping: bigint;
     orderId: bigint;
+    isPromotion: boolean;
     customerAddress: string;
+    shippingCost: bigint;
     timestamp: Time;
     quantity: bigint;
     contactNumber: string;
@@ -126,15 +129,16 @@ export interface backendInterface {
     _caffeineStorageUpdateGatewayPrincipals(): Promise<void>;
     addOrder(customerName: string, customerAddress: string, contactNumber: string, productSize: ProductSize, quantity: bigint): Promise<bigint>;
     getAllOrders(): Promise<Array<Order>>;
-    getBOGOStatus(): Promise<{
-        bogoLimit: bigint;
-        remaining: bigint;
-    }>;
     getOrder(orderId: bigint): Promise<Order | null>;
     getProductPrices(): Promise<{
+        shipping: bigint;
         large: bigint;
         small: bigint;
         medium: bigint;
+    }>;
+    getPromotionStatus(): Promise<{
+        promotionLimit: bigint;
+        remaining: bigint;
     }>;
 }
 import type { Order as _Order, ProductSize as _ProductSize, Time as _Time, _CaffeineStorageRefillInformation as __CaffeineStorageRefillInformation, _CaffeineStorageRefillResult as __CaffeineStorageRefillResult } from "./declarations/backend.did.d.ts";
@@ -252,23 +256,6 @@ export class Backend implements backendInterface {
             return from_candid_vec_n10(this._uploadFile, this._downloadFile, result);
         }
     }
-    async getBOGOStatus(): Promise<{
-        bogoLimit: bigint;
-        remaining: bigint;
-    }> {
-        if (this.processError) {
-            try {
-                const result = await this.actor.getBOGOStatus();
-                return result;
-            } catch (e) {
-                this.processError(e);
-                throw new Error("unreachable");
-            }
-        } else {
-            const result = await this.actor.getBOGOStatus();
-            return result;
-        }
-    }
     async getOrder(arg0: bigint): Promise<Order | null> {
         if (this.processError) {
             try {
@@ -284,6 +271,7 @@ export class Backend implements backendInterface {
         }
     }
     async getProductPrices(): Promise<{
+        shipping: bigint;
         large: bigint;
         small: bigint;
         medium: bigint;
@@ -298,6 +286,23 @@ export class Backend implements backendInterface {
             }
         } else {
             const result = await this.actor.getProductPrices();
+            return result;
+        }
+    }
+    async getPromotionStatus(): Promise<{
+        promotionLimit: bigint;
+        remaining: bigint;
+    }> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getPromotionStatus();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getPromotionStatus();
             return result;
         }
     }
@@ -322,20 +327,26 @@ function from_candid_opt_n7(_uploadFile: (file: ExternalBlob) => Promise<Uint8Ar
 }
 function from_candid_record_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     customerName: string;
-    isBOGO: boolean;
+    discountAmount: bigint;
     productSize: _ProductSize;
+    totalCostIncludingShipping: bigint;
     orderId: bigint;
+    isPromotion: boolean;
     customerAddress: string;
+    shippingCost: bigint;
     timestamp: _Time;
     quantity: bigint;
     contactNumber: string;
     totalPrice: bigint;
 }): {
     customerName: string;
-    isBOGO: boolean;
+    discountAmount: bigint;
     productSize: ProductSize;
+    totalCostIncludingShipping: bigint;
     orderId: bigint;
+    isPromotion: boolean;
     customerAddress: string;
+    shippingCost: bigint;
     timestamp: Time;
     quantity: bigint;
     contactNumber: string;
@@ -343,10 +354,13 @@ function from_candid_record_n12(_uploadFile: (file: ExternalBlob) => Promise<Uin
 } {
     return {
         customerName: value.customerName,
-        isBOGO: value.isBOGO,
+        discountAmount: value.discountAmount,
         productSize: from_candid_ProductSize_n13(_uploadFile, _downloadFile, value.productSize),
+        totalCostIncludingShipping: value.totalCostIncludingShipping,
         orderId: value.orderId,
+        isPromotion: value.isPromotion,
         customerAddress: value.customerAddress,
+        shippingCost: value.shippingCost,
         timestamp: value.timestamp,
         quantity: value.quantity,
         contactNumber: value.contactNumber,

@@ -27,10 +27,13 @@ export const ProductSize = IDL.Variant({
 export const Time = IDL.Int;
 export const Order = IDL.Record({
   'customerName' : IDL.Text,
-  'isBOGO' : IDL.Bool,
+  'discountAmount' : IDL.Nat,
   'productSize' : ProductSize,
+  'totalCostIncludingShipping' : IDL.Nat,
   'orderId' : IDL.Nat,
+  'isPromotion' : IDL.Bool,
   'customerAddress' : IDL.Text,
+  'shippingCost' : IDL.Nat,
   'timestamp' : Time,
   'quantity' : IDL.Nat,
   'contactNumber' : IDL.Text,
@@ -70,21 +73,22 @@ export const idlService = IDL.Service({
       [],
     ),
   'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
-  'getBOGOStatus' : IDL.Func(
-      [],
-      [IDL.Record({ 'bogoLimit' : IDL.Nat, 'remaining' : IDL.Nat })],
-      ['query'],
-    ),
   'getOrder' : IDL.Func([IDL.Nat], [IDL.Opt(Order)], ['query']),
   'getProductPrices' : IDL.Func(
       [],
       [
         IDL.Record({
+          'shipping' : IDL.Nat,
           'large' : IDL.Nat,
           'small' : IDL.Nat,
           'medium' : IDL.Nat,
         }),
       ],
+      ['query'],
+    ),
+  'getPromotionStatus' : IDL.Func(
+      [],
+      [IDL.Record({ 'promotionLimit' : IDL.Nat, 'remaining' : IDL.Nat })],
       ['query'],
     ),
 });
@@ -111,10 +115,13 @@ export const idlFactory = ({ IDL }) => {
   const Time = IDL.Int;
   const Order = IDL.Record({
     'customerName' : IDL.Text,
-    'isBOGO' : IDL.Bool,
+    'discountAmount' : IDL.Nat,
     'productSize' : ProductSize,
+    'totalCostIncludingShipping' : IDL.Nat,
     'orderId' : IDL.Nat,
+    'isPromotion' : IDL.Bool,
     'customerAddress' : IDL.Text,
+    'shippingCost' : IDL.Nat,
     'timestamp' : Time,
     'quantity' : IDL.Nat,
     'contactNumber' : IDL.Text,
@@ -154,21 +161,22 @@ export const idlFactory = ({ IDL }) => {
         [],
       ),
     'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
-    'getBOGOStatus' : IDL.Func(
-        [],
-        [IDL.Record({ 'bogoLimit' : IDL.Nat, 'remaining' : IDL.Nat })],
-        ['query'],
-      ),
     'getOrder' : IDL.Func([IDL.Nat], [IDL.Opt(Order)], ['query']),
     'getProductPrices' : IDL.Func(
         [],
         [
           IDL.Record({
+            'shipping' : IDL.Nat,
             'large' : IDL.Nat,
             'small' : IDL.Nat,
             'medium' : IDL.Nat,
           }),
         ],
+        ['query'],
+      ),
+    'getPromotionStatus' : IDL.Func(
+        [],
+        [IDL.Record({ 'promotionLimit' : IDL.Nat, 'remaining' : IDL.Nat })],
         ['query'],
       ),
   });

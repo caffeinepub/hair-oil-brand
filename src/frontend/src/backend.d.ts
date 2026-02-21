@@ -10,10 +10,13 @@ export type Option<T> = Some<T> | None;
 export type Time = bigint;
 export interface Order {
     customerName: string;
-    isBOGO: boolean;
+    discountAmount: bigint;
     productSize: ProductSize;
+    totalCostIncludingShipping: bigint;
     orderId: bigint;
+    isPromotion: boolean;
     customerAddress: string;
+    shippingCost: bigint;
     timestamp: Time;
     quantity: bigint;
     contactNumber: string;
@@ -27,14 +30,15 @@ export enum ProductSize {
 export interface backendInterface {
     addOrder(customerName: string, customerAddress: string, contactNumber: string, productSize: ProductSize, quantity: bigint): Promise<bigint>;
     getAllOrders(): Promise<Array<Order>>;
-    getBOGOStatus(): Promise<{
-        bogoLimit: bigint;
-        remaining: bigint;
-    }>;
     getOrder(orderId: bigint): Promise<Order | null>;
     getProductPrices(): Promise<{
+        shipping: bigint;
         large: bigint;
         small: bigint;
         medium: bigint;
+    }>;
+    getPromotionStatus(): Promise<{
+        promotionLimit: bigint;
+        remaining: bigint;
     }>;
 }

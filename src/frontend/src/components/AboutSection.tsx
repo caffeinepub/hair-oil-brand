@@ -48,8 +48,8 @@ export function AboutSection() {
           <div className="order-2 lg:order-1">
             <div className="relative rounded-2xl overflow-hidden shadow-vintage vintage-frame-thick">
               <img 
-                src="/assets/generated/IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg" 
-                alt="Kesh Amrit authentic product bottle" 
+                src="/assets/IMG-20260221-WA0004(1)(1)(1)-1.jpg" 
+                alt="Kesh Amrit authentic product bottle with amber glass, golden cap, complete label showing logo, benefits, and natural ingredients" 
                 className="w-full h-auto object-cover"
               />
             </div>

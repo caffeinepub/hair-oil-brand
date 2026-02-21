@@ -7,14 +7,14 @@ export function useBOGOStatus() {
   return useQuery({
     queryKey: ['bogoStatus'],
     queryFn: async () => {
-      if (!actor) {
-        throw new Error('Backend actor not initialized');
-      }
-
-      const status = await actor.getBOGOStatus();
-      return status;
+      if (!actor) return null;
+      const status = await actor.getPromotionStatus();
+      return {
+        remaining: status.remaining,
+        bogoLimit: status.promotionLimit,
+      };
     },
     enabled: !!actor && !isFetching,
-    refetchInterval: 30000, // Refetch every 30 seconds to keep count updated
+    refetchInterval: 5000,
   });
 }

@@ -11,7 +11,9 @@ interface OrderConfirmationProps {
   productSize: string;
   quantity: number;
   totalPrice: number;
-  isBOGO: boolean;
+  shippingCost: number;
+  totalCostIncludingShipping: number;
+  isPromotion: boolean;
 }
 
 export function OrderConfirmation({
@@ -22,7 +24,9 @@ export function OrderConfirmation({
   productSize,
   quantity,
   totalPrice,
-  isBOGO,
+  shippingCost,
+  totalCostIncludingShipping,
+  isPromotion,
 }: OrderConfirmationProps) {
   return (
     <section className="py-24 md:py-32 bg-cream relative min-h-screen">
@@ -99,19 +103,47 @@ export function OrderConfirmation({
                     <span className="text-brown-dark/80">Quantity:</span>
                     <span className="font-medium text-brown-dark">{quantity} bottle{quantity > 1 ? 's' : ''}</span>
                   </div>
-                  {isBOGO && (
+                  {isPromotion && (
                     <div className="flex items-center gap-2 p-3 bg-green-light/20 rounded-lg border border-green-dark/30">
                       <Gift className="h-5 w-5 text-green-dark" />
                       <span className="font-medium text-green-dark">
-                        BOGO Offer Applied - You're getting {quantity} bottles FREE!
+                        Buy 2 Get 1 Free Offer Applied - You're getting 1 extra bottle FREE!
                       </span>
                     </div>
                   )}
+                </div>
+              </div>
+
+              {/* Price Breakdown */}
+              <div className="space-y-3">
+                <h3 className="font-semibold text-brown-dark flex items-center gap-2">
+                  <img 
+                    src="/assets/generated/lotus-icon.dim_150x150.png" 
+                    alt="" 
+                    className="h-5 w-5 object-contain"
+                  />
+                  Payment Summary
+                </h3>
+                <div className="grid gap-2">
+                  <div className="flex justify-between items-center p-3 bg-cream rounded-lg border border-gold-dark/30">
+                    <span className="text-brown-dark/80">Product Cost:</span>
+                    <div className="flex items-center gap-1 font-medium text-brown-dark">
+                      <IndianRupee className="h-4 w-4" />
+                      {totalPrice}
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-cream rounded-lg border border-gold-dark/30">
+                    <span className="text-brown-dark/80">Shipping Charges:</span>
+                    <div className="flex items-center gap-1 font-medium text-brown-dark">
+                      <IndianRupee className="h-4 w-4" />
+                      {shippingCost}
+                    </div>
+                  </div>
                   <div className="flex justify-between items-center p-3 bg-gold/20 rounded-lg border-2 border-gold-dark/40">
                     <span className="text-lg font-semibold text-brown-dark">Total Paid:</span>
                     <div className="flex items-center gap-1 text-2xl font-bold text-gold-dark">
                       <IndianRupee className="h-5 w-5" />
-                      {totalPrice}
+                      {totalCostIncludingShipping}
                     </div>
                   </div>
                 </div>
