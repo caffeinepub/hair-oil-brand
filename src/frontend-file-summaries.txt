@@ -1,6 +1,6 @@
 {
   "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining routes for home (/), order (/order), contact (/contact), and admin (/admin) pages, wrapped with QueryClientProvider and toast notifications, using named imports for OrderPage and ContactPage.",
-  "frontend/src/components/Layout.tsx": "Layout wrapper with semantic HTML5 tags (header, nav, main, footer), ARIA labels for navigation and content areas, proper alt text for logo, and footer with attribution link including UTM tracking.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper with semantic HTML5 structure including header with navigation, main content area with Outlet, and footer with brand information, quick links, contact details, and copyright notice without external attribution.",
   "frontend/src/components/HeroSection.tsx": "Hero section with semantic HTML structure, h1 tag with primary keywords, ARIA labels, proper alt text for images, and useEffect hook to set page title and canonical URL for homepage.",
   "frontend/src/components/AboutSection.tsx": "About section with semantic HTML structure using section and article tags, h2/h3 heading hierarchy, ARIA labels, keyword-rich headings, and descriptive alt text for product images.",
   "frontend/src/components/ProductsSection.tsx": "Products showcase section with semantic HTML structure, ARIA labels, h2/h3 heading hierarchy, keyword-rich content including \"ayurvedic hair oil\" and \"natural hair growth oil\", and descriptive alt text for all product images.",

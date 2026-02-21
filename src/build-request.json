@@ -1,194 +1,37 @@
 {
   "kind": "build_request",
-  "title": "Add SEO optimization for search engine visibility",
-  "projectName": "Kesh Amrit",
+  "title": "Remove Caffeine.ai branding from website footer",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-80",
-      "text": "Add HTML meta tags to frontend/index.html including title, description, keywords, Open Graph tags (og:title, og:description, og:image, og:url), and Twitter Card tags for social media sharing",
+      "id": "REQ-89",
+      "text": "Remove any remaining 'Built with Caffeine.ai' text, Caffeine.ai branding, or attribution from the website footer in the Layout component (frontend/src/components/Layout.tsx)",
       "target": "frontend",
       "source": {
         "messageIds": [
           "msg-recent"
         ],
         "quotes": [
-          "Yes please add seo"
+          "Yes please also remove built with caffeine.ai from bottom"
         ]
       },
       "acceptanceCriteria": [
-        "Meta description contains keywords about Ayurvedic hair oil, natural ingredients, and Kesh Amrit brand",
-        "Meta keywords include terms like 'ayurvedic hair oil', 'natural hair care', 'kesh amrit', 'hair growth oil', 'herbal hair oil'",
-        "Open Graph tags display correct title, description, and product image for social media previews",
-        "Twitter Card meta tags are properly configured for link sharing"
-      ]
-    },
-    {
-      "id": "REQ-81",
-      "text": "Add semantic HTML structure throughout the frontend using proper heading hierarchy (h1, h2, h3), article tags, and section tags with descriptive aria-labels",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-recent"
-        ],
-        "quotes": [
-          "Yes please add seo"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Each page has exactly one h1 tag with primary keyword",
-        "Heading hierarchy follows logical order (h1 > h2 > h3) without skipping levels",
-        "Main content sections use semantic HTML5 tags (header, nav, main, article, section, footer)",
-        "ARIA labels provide context for screen readers and search engines"
-      ]
-    },
-    {
-      "id": "REQ-82",
-      "text": "Add alt text descriptions to all images throughout the website (logo, product photos, decorative elements) describing their content with relevant keywords",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-recent"
-        ],
-        "quotes": [
-          "Yes please add seo"
-        ]
-      },
-      "acceptanceCriteria": [
-        "All img tags have descriptive alt attributes",
-        "Product images include keywords like 'Kesh Amrit ayurvedic hair oil bottle'",
-        "Logo alt text includes brand name 'Kesh Amrit - Nectar for Healthy Hair'",
-        "Decorative images use empty alt=\"\" to avoid cluttering screen readers"
-      ]
-    },
-    {
-      "id": "REQ-83",
-      "text": "Create a robots.txt file in frontend/public directory allowing all search engine crawlers to index the site and referencing the sitemap location",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-recent"
-        ],
-        "quotes": [
-          "Yes please add seo"
-        ]
-      },
-      "acceptanceCriteria": [
-        "robots.txt file exists in frontend/public directory",
-        "File contains 'User-agent: *' and 'Allow: /' directives",
-        "File references sitemap.xml location",
-        "No pages are blocked from crawling"
-      ]
-    },
-    {
-      "id": "REQ-84",
-      "text": "Create a sitemap.xml file in frontend/public directory listing all public pages (home, order, contact, about sections) with priority and change frequency metadata",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-recent"
-        ],
-        "quotes": [
-          "Yes please add seo"
-        ]
-      },
-      "acceptanceCriteria": [
-        "sitemap.xml file exists in frontend/public directory",
-        "Sitemap includes all public routes: /, /order, /contact",
-        "Each URL entry includes priority and changefreq values",
-        "Sitemap follows XML sitemap protocol standards"
-      ]
-    },
-    {
-      "id": "REQ-85",
-      "text": "Add structured data (JSON-LD schema) to frontend/index.html for Product schema including Kesh Amrit hair oil product details (name, description, brand, offers with pricing for 100ml/350ml/500ml sizes)",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-recent"
-        ],
-        "quotes": [
-          "Yes please add seo"
-        ]
-      },
-      "acceptanceCriteria": [
-        "JSON-LD script tag contains Product schema with @type 'Product'",
-        "Schema includes product name, description, brand (Kesh Amrit), and image",
-        "Schema includes offers with pricing for all three sizes (100ml ₹450, 350ml ₹800, 500ml ₹1400)",
-        "Schema includes availability status and currency (INR)"
-      ]
-    },
-    {
-      "id": "REQ-86",
-      "text": "Add canonical URL meta tags to each page component (HeroSection, OrderPage, ContactPage) to prevent duplicate content issues",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-recent"
-        ],
-        "quotes": [
-          "Yes please add seo"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Each page route sets its canonical URL in the document head",
-        "Canonical URLs use absolute paths with the production domain",
-        "No duplicate canonical tags exist on any page"
-      ]
-    },
-    {
-      "id": "REQ-87",
-      "text": "Optimize page titles throughout the frontend to include primary keywords and brand name following the pattern '[Page Purpose] | Kesh Amrit - Ayurvedic Hair Oil'",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-recent"
-        ],
-        "quotes": [
-          "Yes please add seo"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Homepage title: 'Kesh Amrit - Pure Ayurvedic Hair Oil | Nectar for Healthy Hair'",
-        "Order page title: 'Order Kesh Amrit Hair Oil | Buy Ayurvedic Hair Growth Oil Online'",
-        "Contact page title: 'Contact Us | Kesh Amrit Ayurvedic Hair Oil'",
-        "All titles are under 60 characters for optimal search display"
-      ]
-    },
-    {
-      "id": "REQ-88",
-      "text": "Add keyword-rich content headings and descriptions throughout AboutSection, ProductsSection, and DirectionsSection components using relevant Ayurvedic hair care terminology",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-recent"
-        ],
-        "quotes": [
-          "Yes please add seo"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Section headings include target keywords naturally (e.g., 'Premium Ayurvedic Hair Oil Benefits')",
-        "Content includes semantic keywords: ayurvedic, natural, herbal, hair growth, coconut oil, castor oil",
-        "Text maintains natural readability while incorporating SEO terms",
-        "No keyword stuffing or unnatural phrasing"
+        "The footer in Layout.tsx contains no references to 'Caffeine.ai', 'Built with Caffeine.ai', or similar branding",
+        "The footer maintains the existing copyright notice and social media links",
+        "The footer visual styling and layout remain consistent with the Kesh Amrit brand aesthetic"
       ]
     }
   ],
   "constraints": [
-    "Do not modify backend/main.mo - all SEO changes are frontend-only",
-    "Do not change existing file paths listed in frontend.immutablePaths",
-    "Maintain existing visual design and Ayurvedic aesthetic",
-    "All meta tags and structured data must use accurate product information from existing content"
+    "Do not modify frontend/src/hooks/useInternetIdentity.ts or frontend/src/hooks/useInternetIdentity.tsx",
+    "Do not modify frontend/src/hooks/useActor.ts",
+    "Do not modify frontend/src/main.tsx",
+    "Do not modify any files in frontend/src/components/ui"
   ],
   "nonGoals": [
-    "Paid advertising or Google Ads integration",
-    "Third-party SEO tools or analytics platforms beyond basic meta tags",
-    "Backlink building or external link management",
-    "Google Search Console registration or verification (done externally)",
-    "Social media API integrations",
-    "A/B testing or conversion tracking",
-    "Multilingual SEO or internationalization"
+    "Adding new footer content beyond removing the Caffeine.ai attribution",
+    "Changing footer styling or color scheme",
+    "Modifying any other page components"
   ],
   "imageRequirements": {
     "required": [],

@@ -1,154 +1,24 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-21T11:33:13.192Z",
+  "generatedAt": "2026-02-21T12:03:04.748Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 9,
-    "implemented": 9,
+    "total": 1,
+    "implemented": 1,
     "items": [
       {
-        "id": "REQ-80",
-        "summary": "Add HTML meta tags to frontend/index.html including title, description, keywords, Open Graph tags (og:title, og:description, og:image, og:url), and Twitter Card tags for social media sharing",
+        "id": "REQ-89",
+        "summary": "Remove any remaining 'Built with Caffeine.ai' text, Caffeine.ai branding, or attribution from the website footer in the Layout component (frontend/src/components/Layout.tsx)",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/index.html"
+          "frontend/src/components/Layout.tsx"
         ],
         "matchedFiles": [
-          "frontend/index.html"
-        ]
-      },
-      {
-        "id": "REQ-81",
-        "summary": "Add semantic HTML structure throughout the frontend using proper heading hierarchy (h1, h2, h3), article tags, and section tags with descriptive aria-labels",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/HeroSection.tsx",
-          "frontend/src/components/AboutSection.tsx",
-          "frontend/src/components/ProductsSection.tsx",
-          "frontend/src/components/DirectionsSection.tsx",
-          "frontend/src/components/Layout.tsx",
-          "frontend/src/pages/OrderPage.tsx",
-          "frontend/src/pages/ContactPage.tsx",
-          "frontend/src/components/ContactSection.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/HeroSection.tsx",
-          "frontend/src/components/AboutSection.tsx",
-          "frontend/src/components/ProductsSection.tsx",
-          "frontend/src/components/DirectionsSection.tsx",
-          "frontend/src/components/Layout.tsx",
-          "frontend/src/pages/OrderPage.tsx",
-          "frontend/src/pages/ContactPage.tsx",
-          "frontend/src/components/ContactSection.tsx"
-        ]
-      },
-      {
-        "id": "REQ-82",
-        "summary": "Add alt text descriptions to all images throughout the website (logo, product photos, decorative elements) describing their content with relevant keywords",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/HeroSection.tsx",
-          "frontend/src/components/AboutSection.tsx",
-          "frontend/src/components/ProductsSection.tsx",
-          "frontend/src/components/DirectionsSection.tsx",
-          "frontend/src/components/Layout.tsx",
-          "frontend/src/components/CartDisplay.tsx",
-          "frontend/src/components/OrderConfirmation.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/HeroSection.tsx",
-          "frontend/src/components/AboutSection.tsx",
-          "frontend/src/components/ProductsSection.tsx",
-          "frontend/src/components/DirectionsSection.tsx",
-          "frontend/src/components/Layout.tsx",
-          "frontend/src/components/CartDisplay.tsx",
-          "frontend/src/components/OrderConfirmation.tsx"
-        ]
-      },
-      {
-        "id": "REQ-83",
-        "summary": "Create a robots.txt file in frontend/public directory allowing all search engine crawlers to index the site and referencing the sitemap location",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/public/robots.txt"
-        ],
-        "matchedFiles": [
-          "frontend/public/robots.txt"
-        ]
-      },
-      {
-        "id": "REQ-84",
-        "summary": "Create a sitemap.xml file in frontend/public directory listing all public pages (home, order, contact, about sections) with priority and change frequency metadata",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/public/sitemap.xml"
-        ],
-        "matchedFiles": [
-          "frontend/public/sitemap.xml"
-        ]
-      },
-      {
-        "id": "REQ-85",
-        "summary": "Add structured data (JSON-LD schema) to frontend/index.html for Product schema including Kesh Amrit hair oil product details (name, description, brand, offers with pricing for 100ml/350ml/500ml sizes)",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/index.html"
-        ],
-        "matchedFiles": [
-          "frontend/index.html"
-        ]
-      },
-      {
-        "id": "REQ-86",
-        "summary": "Add canonical URL meta tags to each page component (HeroSection, OrderPage, ContactPage) to prevent duplicate content issues",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/HeroSection.tsx",
-          "frontend/src/pages/OrderPage.tsx",
-          "frontend/src/pages/ContactPage.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/HeroSection.tsx",
-          "frontend/src/pages/OrderPage.tsx",
-          "frontend/src/pages/ContactPage.tsx"
-        ]
-      },
-      {
-        "id": "REQ-87",
-        "summary": "Optimize page titles throughout the frontend to include primary keywords and brand name following the pattern '[Page Purpose] | Kesh Amrit - Ayurvedic Hair Oil'",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/index.html",
-          "frontend/src/components/HeroSection.tsx",
-          "frontend/src/pages/OrderPage.tsx",
-          "frontend/src/pages/ContactPage.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/index.html",
-          "frontend/src/components/HeroSection.tsx",
-          "frontend/src/pages/OrderPage.tsx",
-          "frontend/src/pages/ContactPage.tsx"
-        ]
-      },
-      {
-        "id": "REQ-88",
-        "summary": "Add keyword-rich content headings and descriptions throughout AboutSection, ProductsSection, and DirectionsSection components using relevant Ayurvedic hair care terminology",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/AboutSection.tsx",
-          "frontend/src/components/ProductsSection.tsx",
-          "frontend/src/components/DirectionsSection.tsx",
-          "frontend/src/components/HeroSection.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/AboutSection.tsx",
-          "frontend/src/components/ProductsSection.tsx",
-          "frontend/src/components/DirectionsSection.tsx",
-          "frontend/src/components/HeroSection.tsx"
+          "frontend/src/components/Layout.tsx"
         ]
       }
     ]
@@ -158,20 +28,7 @@
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/index.html",
-    "frontend/public/robots.txt",
-    "frontend/public/sitemap.xml",
-    "frontend/src/App.tsx",
-    "frontend/src/components/AboutSection.tsx",
-    "frontend/src/components/CartDisplay.tsx",
-    "frontend/src/components/ContactSection.tsx",
-    "frontend/src/components/DirectionsSection.tsx",
-    "frontend/src/components/HeroSection.tsx",
     "frontend/src/components/Layout.tsx",
-    "frontend/src/components/OrderConfirmation.tsx",
-    "frontend/src/components/ProductsSection.tsx",
-    "frontend/src/pages/ContactPage.tsx",
-    "frontend/src/pages/OrderPage.tsx",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

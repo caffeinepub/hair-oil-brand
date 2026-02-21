@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 43,
+  "projectStateVersion": 45,
   "summary": "Website for a hair oil brand",
   "architectural_notes": [
     "Product variants: 100ml, 350ml, 500ml with tax-inclusive pricing",
@@ -624,6 +624,14 @@
         "REQ-88"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-remove-any-remaining-built-with-caffeine-ai-text-caffeine-ai-branding-or-attribution-from-the-website-footer-in-the-layout-component-frontend-src-components-layout-tsx",
+      "title": "Remove any remaining 'Built with Caffeine.ai' text, Caffeine.ai branding, or attribution from the website footer in the Layout component (frontend/src/components/Layout.tsx)",
+      "reqIds": [
+        "REQ-89"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -800,12 +808,6 @@
       "status": "pending"
     },
     {
-      "id": "AR-42",
-      "summary": "Remove 'Made with Caffeine.ai' branding from the website footer",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
       "id": "AR-43",
       "summary": "Add a custom free domain (.net, .com, or .in) for the website",
       "reqIds": [],
@@ -888,6 +890,18 @@
     {
       "id": "AR-61",
       "summary": "Add SEO optimization to help website appear in Google search results",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-62",
+      "summary": "Add blog section to improve SEO and search rankings for hair oil terms",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-63",
+      "summary": "Add customer reviews section to the website",
       "reqIds": [],
       "status": "pending"
     }

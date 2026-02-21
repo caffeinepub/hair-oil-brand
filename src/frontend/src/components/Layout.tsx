@@ -3,7 +3,6 @@ import { Link, Outlet } from '@tanstack/react-router';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SiInstagram } from 'react-icons/si';
-import { Heart } from 'lucide-react';
 
 export function Layout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -184,19 +183,8 @@ export function Layout() {
           </div>
 
           {/* Bottom Bar */}
-          <div className="pt-8 border-t border-cream/20 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-cream/70">
+          <div className="pt-8 border-t border-cream/20 flex justify-center items-center text-sm text-cream/70">
             <p>© {new Date().getFullYear()} Kesh Amrit. All rights reserved.</p>
-            <p className="flex items-center gap-1">
-              Built with <Heart className="h-4 w-4 text-gold fill-gold" /> using{' '}
-              <a 
-                href={`https://caffeine.ai/?utm_source=Caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(typeof window !== 'undefined' ? window.location.hostname : 'keshamrit')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gold hover:underline"
-              >
-                caffeine.ai
-              </a>
-            </p>
           </div>
         </div>
       </footer>
