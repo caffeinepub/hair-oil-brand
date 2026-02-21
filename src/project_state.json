@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 31,
+  "projectStateVersion": 41,
   "summary": "Website for a hair oil brand",
   "architectural_notes": [
     "Product variants: 100ml, 350ml, 500ml with tax-inclusive pricing",
@@ -11,7 +11,8 @@
     "Payment flow: redirect to Paytm UPI app only (Google Pay removed), await user confirmation of payment completion before order confirmation",
     "UPI payment ID: Keshamit@ptaxis (corrected)",
     "Buy-2-get-1-free promotion for first 25 orders",
-    "Flat ₹100 shipping cost on all orders"
+    "Flat ₹100 shipping cost on all orders",
+    "Use only user-uploaded product images; do not generate or use AI product imagery"
   ],
   "known_issues": [],
   "isFixRequest": false,
@@ -407,6 +408,150 @@
         "REQ-57"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-replace-all-product-bottle-imagery-throughout-the-website-aboutsection-productssection-herosection-orderpage-with-the-exact-uploaded-product-photo-from-img-20260221-wa0004-1-1-1-2-jpg-showing-the-amber-glass-bottle-with-golden-cap-complete-kesh-amrit-label-featuring-logo-nectar-for-healthy-hair-tagline-benefits-list-strengthens-roots-promotes-scalp-prevents-early-greying-promotes-hair-growth-controls-dryness-enhances-shine-natural-background-elements-green-leaves-coconut-and-ornate-decorative-corner-flourishes-without-using-any-other-product-images-or-ai-generated-alternatives",
+      "title": "Replace all product bottle imagery throughout the website (AboutSection, ProductsSection, HeroSection, OrderPage) with the exact uploaded product photo from IMG-20260221-WA0004(1)(1)(1)-2.jpg showing the amber glass bottle with golden cap, complete Kesh Amrit label featuring logo, 'Nectar for Healthy Hair' tagline, benefits list (strengthens roots/promotes scalp, prevents early greying, promotes hair growth, controls dryness & enhances shine), natural background elements (green leaves, coconut), and ornate decorative corner flourishes, without using any other product images or AI-generated alternatives",
+      "reqIds": [
+        "REQ-59"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-phone-number-input-field-from-the-contactsection-component-contact-form",
+      "title": "Remove the phone number input field from the ContactSection component contact form",
+      "reqIds": [
+        "REQ-60"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-keshamrit26-gmail-com-as-the-contact-email-prominently-in-the-contactsection-component",
+      "title": "Display Keshamrit26@gmail.com as the contact email prominently in the ContactSection component",
+      "reqIds": [
+        "REQ-61"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-shopping-cart-state-management-to-the-orderpage-component-allowing-customers-to-add-multiple-product-sizes-100ml-350ml-500ml-with-different-quantities-to-a-cart-before-checkout",
+      "title": "Add shopping cart state management to the OrderPage component allowing customers to add multiple product sizes (100ml, 350ml, 500ml) with different quantities to a cart before checkout",
+      "reqIds": [
+        "REQ-62"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-single-item-size-selection-dropdown-in-orderpage-with-an-add-to-cart-button-that-adds-the-selected-size-and-quantity-to-the-shopping-cart",
+      "title": "Replace the current single-item size selection dropdown in OrderPage with an 'Add to Cart' button that adds the selected size and quantity to the shopping cart",
+      "reqIds": [
+        "REQ-63"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-cart-display-section-in-the-orderpage-showing-all-cart-items-with-size-quantity-individual-price-and-a-remove-button-for-each-item",
+      "title": "Create a cart display section in the OrderPage showing all cart items with size, quantity, individual price, and a remove button for each item",
+      "reqIds": [
+        "REQ-64"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-pricing-calculation-in-orderpage-to-sum-all-cart-items-apply-bogo-promotion-logic-across-total-cart-quantity-and-include-the-100-shipping-cost",
+      "title": "Update the pricing calculation in OrderPage to sum all cart items, apply BOGO promotion logic across total cart quantity, and include the ₹100 shipping cost",
+      "reqIds": [
+        "REQ-65"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-order-submission-flow-in-orderpage-to-submit-all-cart-items-as-a-single-order-when-the-user-completes-payment-including-customer-details-and-all-selected-products",
+      "title": "Update the order submission flow in OrderPage to submit all cart items as a single order when the user completes payment, including customer details and all selected products",
+      "reqIds": [
+        "REQ-66"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-orderconfirmation-component-to-display-all-purchased-items-from-the-cart-with-their-individual-sizes-quantities-and-prices-in-the-order-details-breakdown",
+      "title": "Update the OrderConfirmation component to display all purchased items from the cart with their individual sizes, quantities, and prices in the order details breakdown",
+      "reqIds": [
+        "REQ-68"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clickable-instagram-icon-link-in-the-website-footer-or-social-media-section-that-directs-to-https-www-instagram-com-keshamrit26-utm-source-qr-igsh-mtl1odm4mw44ctzsba",
+      "title": "Add a clickable Instagram icon/link in the website footer or social media section that directs to https://www.instagram.com/keshamrit26?utm_source=qr&igsh=MTl1ODM4MW44cTZsbA==",
+      "reqIds": [
+        "REQ-69"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-new-frontend-route-admin-in-frontend-src-app-tsx-for-the-admin-dashboard-page",
+      "title": "Create a new frontend route /admin in frontend/src/App.tsx for the admin dashboard page",
+      "reqIds": [
+        "REQ-72"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-frontend-src-pages-admindashboard-tsx-component-that-displays-a-login-interface-requiring-internet-identity-authentication-before-showing-the-admin-panel",
+      "title": "Create frontend/src/pages/AdminDashboard.tsx component that displays a login interface requiring Internet Identity authentication before showing the admin panel",
+      "reqIds": [
+        "REQ-73"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-frontend-src-components-orderstable-tsx-component-that-fetches-all-orders-via-usegetallorders-hook-and-displays-them-in-a-sortable-table-with-columns-for-order-id-customer-name-email-phone-items-sizes-quantities-total-amount-order-date-and-delivery-address",
+      "title": "Create frontend/src/components/OrdersTable.tsx component that fetches all orders via useGetAllOrders hook and displays them in a sortable table with columns for order ID, customer name, email, phone, items/sizes/quantities, total amount, order date, and delivery address",
+      "reqIds": [
+        "REQ-74"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-frontend-src-hooks-usegetallorders-ts-hook-that-calls-the-backend-getallorders-query-function-and-returns-order-data-with-proper-error-handling-and-loading-states",
+      "title": "Create frontend/src/hooks/useGetAllOrders.ts hook that calls the backend getAllOrders query function and returns order data with proper error handling and loading states",
+      "reqIds": [
+        "REQ-75"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-statistics-summary-section-to-admindashboard-tsx-displaying-total-orders-count-total-revenue-number-of-bogo-orders-used-and-remaining-bogo-slots",
+      "title": "Add statistics summary section to AdminDashboard.tsx displaying total orders count, total revenue, number of BOGO orders used, and remaining BOGO slots",
+      "reqIds": [
+        "REQ-76"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-style-the-admindashboard-component-to-match-the-existing-kesh-amrit-website-aesthetic-with-decorative-borders-lotus-elements-warm-gold-and-brown-tones-while-maintaining-a-clean-professional-admin-interface-layout",
+      "title": "Style the AdminDashboard component to match the existing Kesh Amrit website aesthetic with decorative borders, lotus elements, warm gold and brown tones, while maintaining a clean professional admin interface layout",
+      "reqIds": [
+        "REQ-77"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-export-to-csv-functionality-in-orderstable-component-allowing-admin-to-download-all-order-data-as-a-csv-file",
+      "title": "Add export to CSV functionality in OrdersTable component allowing admin to download all order data as a CSV file",
+      "reqIds": [
+        "REQ-78"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-admin-login-instructions-in-the-admindashboard-component-explaining-that-the-admin-must-log-in-with-internet-identity-using-the-principal-id-gvvca-zqaaa-aaaag-akk4q-cai-and-provide-a-clear-message-showing-the-required-principal-for-access",
+      "title": "Display admin login instructions in the AdminDashboard component explaining that the admin must log in with Internet Identity using the principal ID 'gvvca-zqaaa-aaaag-akk4q-cai' and provide a clear message showing the required principal for access",
+      "reqIds": [
+        "REQ-79"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -599,6 +744,72 @@
       "summary": "Configure the project to use a custom free domain with .net, .com, or .in extension instead of the default platform domain",
       "reqIds": [
         "REQ-58"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-46",
+      "summary": "Replace all product images with the user-uploaded image instead of any AI-generated alternatives",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-47",
+      "summary": "Remove phone number field from contact form",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-48",
+      "summary": "Add Keshamrit26@gmail.com as displayed contact email on Contact page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-49",
+      "summary": "Add shopping cart to OrderPage so customers can add multiple sizes to cart",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-55",
+      "summary": "Update the backend Order type and addOrder function in backend/main.mo to support multiple product items with different sizes in a single order record",
+      "reqIds": [
+        "REQ-67"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-56",
+      "summary": "Add Instagram link (https://www.instagram.com/keshamrit26?utm_source=qr&igsh=MTl1ODM4MW44cTZsbA==) as a clickable icon in the website footer or social media section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-57",
+      "summary": "Create admin dashboard to view and manage orders",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-58",
+      "summary": "Add authentication to secure admin dashboard",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-59",
+      "summary": "Create a new backend query function getAllOrders in backend/main.mo that returns all stored orders with complete details including order ID, customer information, product items, sizes, quantities, prices, BOGO status, shipping cost, delivery address, and timestamp",
+      "reqIds": [
+        "REQ-70"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-60",
+      "summary": "Add admin authentication system in backend/main.mo with a hardcoded admin principal ID that grants access to order management functions, storing the admin principal as 'gvvca-zqaaa-aaaag-akk4q-cai' and implementing an isAdmin query function",
+      "reqIds": [
+        "REQ-71"
       ],
       "status": "pending"
     }

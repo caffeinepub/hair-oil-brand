@@ -70,7 +70,7 @@ export function ProductsSection() {
             <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto pt-8">
               <div className="rounded-2xl overflow-hidden shadow-vintage vintage-frame-thick">
                 <img 
-                  src="/assets/IMG-20260221-WA0004(1)(1)(1)-1.jpg" 
+                  src="/assets/IMG-20260221-WA0004(1)(1)(1)-2.jpg" 
                   alt="Kesh Amrit authentic product bottle with amber glass, golden cap, complete label showing logo, benefits, and natural ingredients" 
                   className="w-full h-auto object-cover"
                 />
@@ -92,7 +92,7 @@ export function ProductsSection() {
               <Card key={Number(product.id)} className="overflow-hidden border-2 border-gold-dark/40 bg-cream/80 backdrop-blur-sm hover:shadow-vintage transition-shadow vintage-frame">
                 <div className="aspect-square overflow-hidden bg-cream-dark/30">
                   <img 
-                    src={product.imageUrl || '/assets/IMG-20260221-WA0004(1)(1)(1)-1.jpg'} 
+                    src={product.imageUrl || '/assets/IMG-20260221-WA0004(1)(1)(1)-2.jpg'} 
                     alt={product.name}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />

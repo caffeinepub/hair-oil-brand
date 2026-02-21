@@ -9,6 +9,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { Toaster } from '@/components/ui/sonner';
 import OrderPageRoute from './pages/OrderPage';
 import ContactPageRoute from './pages/ContactPage';
+import AdminDashboard from './pages/AdminDashboard';
 
 const queryClient = new QueryClient();
 
@@ -48,8 +49,15 @@ const contactRoute = createRoute({
   component: ContactPageRoute,
 });
 
+// Admin route
+const adminRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/admin',
+  component: AdminDashboard,
+});
+
 // Create router
-const routeTree = rootRoute.addChildren([indexRoute, orderRoute, contactRoute]);
+const routeTree = rootRoute.addChildren([indexRoute, orderRoute, contactRoute, adminRoute]);
 const router = createRouter({ routeTree });
 
 function App() {

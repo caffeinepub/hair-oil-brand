@@ -2,32 +2,47 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { CheckCircle2, Package, MapPin, Phone, IndianRupee, Truck, Gift, Home } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
+import { useGetOrder } from '../hooks/useOrders';
+import { ProductSize } from '../backend';
+import { Loader2 } from 'lucide-react';
 
 interface OrderConfirmationProps {
   orderId: bigint;
   customerName: string;
   contactNumber: string;
   customerAddress: string;
-  productSize: string;
-  quantity: number;
-  totalPrice: number;
-  shippingCost: number;
-  totalCostIncludingShipping: number;
-  isPromotion: boolean;
 }
+
+const SIZE_LABELS = {
+  [ProductSize.small]: '100ml',
+  [ProductSize.medium]: '350ml',
+  [ProductSize.large]: '500ml',
+};
 
 export function OrderConfirmation({
   orderId,
   customerName,
   contactNumber,
   customerAddress,
-  productSize,
-  quantity,
-  totalPrice,
-  shippingCost,
-  totalCostIncludingShipping,
-  isPromotion,
 }: OrderConfirmationProps) {
+  const { data: order, isLoading } = useGetOrder(orderId);
+
+  if (isLoading || !order) {
+    return (
+      <section className="py-24 md:py-32 bg-cream relative min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="h-12 w-12 animate-spin text-gold-dark mx-auto mb-4" />
+          <p className="text-brown-dark/80">Loading order details...</p>
+        </div>
+      </section>
+    );
+  }
+
+  const totalQuantityOrdered = order.orderedProducts.reduce(
+    (sum, product) => sum + Number(product.quantity),
+    0
+  );
+
   return (
     <section className="py-24 md:py-32 bg-cream relative min-h-screen">
       {/* Decorative Elements */}
@@ -95,15 +110,28 @@ export function OrderConfirmation({
                   Product Information
                 </h3>
                 <div className="grid gap-3">
-                  <div className="flex justify-between items-center p-3 bg-cream rounded-lg border border-gold-dark/30">
-                    <span className="text-brown-dark/80">Product:</span>
-                    <span className="font-medium text-brown-dark">Kesh Amrit {productSize}</span>
-                  </div>
-                  <div className="flex justify-between items-center p-3 bg-cream rounded-lg border border-gold-dark/30">
-                    <span className="text-brown-dark/80">Quantity:</span>
-                    <span className="font-medium text-brown-dark">{quantity} bottle{quantity > 1 ? 's' : ''}</span>
-                  </div>
-                  {isPromotion && (
+                  {order.orderedProducts.map((product, index) => (
+                    <div
+                      key={index}
+                      className="flex justify-between items-center p-3 bg-cream rounded-lg border border-gold-dark/30"
+                    >
+                      <div>
+                        <span className="font-medium text-brown-dark">
+                          Kesh Amrit {SIZE_LABELS[product.productSize]}
+                        </span>
+                        <span className="text-brown-dark/60 ml-2">
+                          × {Number(product.quantity)}
+                        </span>
+                      </div>
+                      <span className="font-semibold text-gold-dark">
+                        ₹{Number(product.quantity) * (
+                          product.productSize === ProductSize.small ? 450 :
+                          product.productSize === ProductSize.medium ? 800 : 1400
+                        )}
+                      </span>
+                    </div>
+                  ))}
+                  {order.isPromotion && (
                     <div className="flex items-center gap-2 p-3 bg-green-light/20 rounded-lg border border-green-dark/30">
                       <Gift className="h-5 w-5 text-green-dark" />
                       <span className="font-medium text-green-dark">
@@ -129,21 +157,21 @@ export function OrderConfirmation({
                     <span className="text-brown-dark/80">Product Cost:</span>
                     <div className="flex items-center gap-1 font-medium text-brown-dark">
                       <IndianRupee className="h-4 w-4" />
-                      {totalPrice}
+                      {Number(order.totalPrice)}
                     </div>
                   </div>
                   <div className="flex justify-between items-center p-3 bg-cream rounded-lg border border-gold-dark/30">
                     <span className="text-brown-dark/80">Shipping Charges:</span>
                     <div className="flex items-center gap-1 font-medium text-brown-dark">
                       <IndianRupee className="h-4 w-4" />
-                      {shippingCost}
+                      {Number(order.shippingCost)}
                     </div>
                   </div>
                   <div className="flex justify-between items-center p-3 bg-gold/20 rounded-lg border-2 border-gold-dark/40">
                     <span className="text-lg font-semibold text-brown-dark">Total Paid:</span>
                     <div className="flex items-center gap-1 text-2xl font-bold text-gold-dark">
                       <IndianRupee className="h-5 w-5" />
-                      {totalCostIncludingShipping}
+                      {Number(order.totalCostIncludingShipping)}
                     </div>
                   </div>
                 </div>
@@ -189,6 +217,11 @@ export function OrderConfirmation({
                     <p className="text-sm text-brown-dark/70 mt-2">
                       We'll contact you on {contactNumber} for delivery coordination.
                     </p>
+                    {order.isPromotion && (
+                      <p className="text-sm text-green-dark font-semibold mt-2">
+                        Total bottles you'll receive: {totalQuantityOrdered + 1}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

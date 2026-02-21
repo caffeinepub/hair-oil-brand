@@ -1,47 +1,148 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Remove Caffeine.ai branding and add custom domain",
+  "title": "Create secure admin dashboard with order management",
   "requirements": [
     {
-      "id": "REQ-57",
-      "summary": "Remove 'Made with Caffeine.ai' text and branding from Layout component footer",
+      "id": "REQ-72",
+      "summary": "Create /admin route in App.tsx for admin dashboard",
       "acceptanceCriteria": [
-        "The Layout component footer no longer displays 'Made with Caffeine.ai' or similar branding",
-        "The footer maintains its visual design and structure without the Caffeine.ai reference",
-        "All Caffeine.ai links and attribution are removed from the footer"
+        "New route configured at /admin path",
+        "Route renders AdminDashboard component",
+        "Route integrated with existing TanStack Router configuration"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/Layout.tsx",
+          "path": "frontend/src/App.tsx",
           "operation": "modify",
-          "description": "Remove the 'Made with Caffeine.ai' text and any Caffeine.ai links from the footer section. Preserve the footer's visual design including social links and copyright text. Ensure the footer container, decorative elements, and responsive layout remain intact."
+          "description": "Add new /admin route that renders the AdminDashboard component using TanStack Router's Route component. Import AdminDashboard from './pages/AdminDashboard' and configure the route alongside existing home, order, and contact routes."
         }
       ]
     },
     {
-      "id": "REQ-58",
-      "summary": "Configure custom domain with .net, .com, or .in extension",
+      "id": "REQ-73",
+      "summary": "Create AdminDashboard page with Internet Identity authentication gate",
       "acceptanceCriteria": [
-        "The website is accessible via a custom domain with .net, .com, or .in extension",
-        "Domain configuration is set up correctly to route to the deployed application",
-        "All internal links and routing continue to function correctly with the custom domain"
+        "Component shows login button when user not authenticated",
+        "Uses useInternetIdentity hook for authentication",
+        "Displays 'Login with Internet Identity' button with clear instructions",
+        "After login, checks admin status via backend isAdmin query",
+        "Shows access denied message if user is not admin principal"
       ],
       "file_operations": [
         {
-          "path": "frontend/index.html",
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create AdminDashboard component that uses the authorization component to check if caller is admin. Use useInternetIdentity hook to get authentication state and identity. Display login instructions showing the required admin principal 'gvvca-zqaaa-aaaag-akk4q-cai'. Show current principal for debugging when logged in but not authorized. If authenticated and authorized as admin, render the statistics summary and OrdersTable component. Verify the authorization component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-74",
+      "summary": "Create OrdersTable component displaying all orders in sortable table",
+      "acceptanceCriteria": [
+        "Table displays all order fields in organized columns",
+        "Orders sortable by date (newest first by default)",
+        "Each order shows all cart items with sizes and quantities",
+        "Displays BOGO status if applicable",
+        "Shows loading state while fetching orders",
+        "Shows empty state message when no orders exist"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/OrdersTable.tsx",
+          "operation": "create",
+          "description": "Create OrdersTable component that uses useGetAllOrders hook to fetch orders. Display orders in a table with columns: Order ID, Customer Name, Email, Phone, Items (with sizes and quantities), Total Amount, Shipping Cost, BOGO Status, Order Date, and Delivery Address. Sort orders by timestamp (newest first by default). Show loading spinner while data is fetching. Display empty state message when no orders exist. Include export to CSV button that triggers CSV generation and download functionality. Use shadcn/ui Table components for consistent styling. Format dates using toLocaleString(). Format prices with currency symbols. Display items as a formatted list showing product size and quantity for each item."
+        }
+      ]
+    },
+    {
+      "id": "REQ-75",
+      "summary": "Create useGetAllOrders hook to fetch orders from backend",
+      "acceptanceCriteria": [
+        "Hook uses useQuery from React Query",
+        "Calls backend getAllOrders function via actor",
+        "Returns loading, error, and data states",
+        "Properly handles authentication requirements"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGetAllOrders.ts",
+          "operation": "create",
+          "description": "Create useGetAllOrders hook using useQuery from @tanstack/react-query. Call actor.getAllOrders() in queryFn. Use queryKey ['allOrders']. Enable query only when actor is available and user is authenticated. Return loading, error, and data states. Handle authentication-required errors gracefully. Follow the same pattern as useOrders.ts for consistency."
+        }
+      ]
+    },
+    {
+      "id": "REQ-76",
+      "summary": "Add statistics summary section to AdminDashboard",
+      "acceptanceCriteria": [
+        "Dashboard header shows total number of orders",
+        "Displays total revenue calculated from all orders",
+        "Shows BOGO promotion usage count",
+        "Displays remaining BOGO slots out of 25"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
           "operation": "modify",
-          "description": "Update the base URL configuration and any hardcoded domain references to support custom domain routing. Ensure all relative paths and asset references remain functional with the new domain."
+          "description": "Add statistics summary section at the top of the admin dashboard displaying: total orders count (length of orders array), total revenue (sum of all order.totalCostIncludingShipping), number of BOGO orders used (count of orders where isPromotion is true), and remaining BOGO slots (fetched using useBOGOStatus hook). Display these stats in a grid of cards with decorative styling matching the Kesh Amrit theme. Calculate statistics from the orders data returned by useGetAllOrders."
+        }
+      ]
+    },
+    {
+      "id": "REQ-77",
+      "summary": "Style AdminDashboard to match Kesh Amrit website aesthetic",
+      "acceptanceCriteria": [
+        "Dashboard uses consistent color palette with rest of site",
+        "Includes subtle decorative elements without cluttering interface",
+        "Table design is clean and readable",
+        "Responsive design works on mobile and desktop"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "Apply Kesh Amrit brand styling using existing Tailwind color variables from index.css (cream, gold, brown, green palette). Add decorative lotus icons from frontend/public/assets/generated/lotus-icon.dim_150x150.png and corner ornaments from frontend/public/assets/generated/corner-ornament.dim_200x200.png for subtle embellishment. Use ornate-border and gradient utilities from index.css. Ensure responsive layout with proper spacing and mobile-friendly table design. Maintain clean professional interface layout while incorporating brand elements."
         },
         {
-          "path": "frontend/src/App.tsx",
+          "path": "frontend/src/components/OrdersTable.tsx",
           "operation": "modify",
-          "description": "Verify and update any absolute URL references or domain-specific routing configurations to work correctly with the custom domain. Ensure TanStack Router base path configuration supports the custom domain."
-        },
+          "description": "Style table using shadcn/ui Table components with Kesh Amrit color palette. Apply consistent borders, spacing, and hover states. Ensure table is responsive with horizontal scroll on mobile. Use clean typography and adequate padding for readability. Add subtle decorative elements that don't interfere with data presentation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-78",
+      "summary": "Add CSV export functionality to OrdersTable",
+      "acceptanceCriteria": [
+        "Export button generates CSV with all order fields",
+        "CSV includes headers for all columns",
+        "File downloads with timestamp in filename",
+        "All cart items properly formatted in CSV"
+      ],
+      "file_operations": [
         {
-          "path": "dfx.json",
+          "path": "frontend/src/components/OrdersTable.tsx",
           "operation": "modify",
-          "description": "Add custom domain configuration to the dfx.json file under the frontend canister settings. Include the domain name and necessary DNS configuration parameters to enable custom domain routing for the deployed application."
+          "description": "Add export to CSV functionality that generates a CSV file containing all order data. Include CSV headers: Order ID, Customer Name, Email, Phone, Items, Total Amount, Shipping Cost, BOGO Status, Order Date, Address. Format items column as 'size:quantity' pairs separated by semicolons. Format dates and currencies appropriately. Generate CSV string and trigger browser download using blob URL and anchor element. Include timestamp in filename format: 'kesh-amrit-orders-YYYY-MM-DD-HHmmss.csv'. Add export button to table header styled with brand colors."
+        }
+      ]
+    },
+    {
+      "id": "REQ-79",
+      "summary": "Display admin login instructions with required principal ID",
+      "acceptanceCriteria": [
+        "Login page shows required admin principal ID clearly",
+        "Instructions explain how to use Internet Identity",
+        "Shows helpful message if logged in with wrong principal",
+        "Displays current logged-in principal for debugging"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "Add clear login instructions section that displays when user is not authenticated. Show the required admin principal ID 'gvvca-zqaaa-aaaag-akk4q-cai' prominently. Explain how to login with Internet Identity. When user is authenticated but not authorized, display their current principal ID for debugging and show a message indicating they need to use the admin principal. Use decorative styling consistent with the Kesh Amrit brand. Include step-by-step instructions for using Internet Identity authentication."
         }
       ]
     }

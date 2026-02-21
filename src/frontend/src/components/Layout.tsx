@@ -2,6 +2,7 @@ import { ReactNode, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, Outlet } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
+import { SiInstagram } from 'react-icons/si';
 
 interface LayoutProps {
   children?: ReactNode;
@@ -159,9 +160,20 @@ export function Layout({ children }: LayoutProps) {
                   <p className="text-sm text-brown font-serif">केश अमृत</p>
                 </div>
               </div>
-              <p className="text-sm text-brown-dark/80">
+              <p className="text-sm text-brown-dark/80 mb-4">
                 Authentic Ayurvedic hair oil crafted with nature's finest ingredients for healthy, beautiful hair.
               </p>
+              <div className="flex items-center gap-4">
+                <a 
+                  href="https://www.instagram.com/keshamrit26?utm_source=qr&igsh=MTl1ODM4MW44cTZsbA=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold/20 hover:bg-gold/40 text-brown-dark hover:text-gold-dark transition-all duration-300 border border-gold-dark/30 hover:border-gold-dark"
+                  aria-label="Visit our Instagram page"
+                >
+                  <SiInstagram className="w-5 h-5" />
+                </a>
+              </div>
             </div>
             <div>
               <h3 className="font-semibold text-brown-dark mb-4">Quick Links</h3>

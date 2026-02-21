@@ -13,21 +13,32 @@ import type { Principal } from '@icp-sdk/core/principal';
 export interface Order {
   'customerName' : string,
   'discountAmount' : bigint,
-  'productSize' : ProductSize,
   'totalCostIncludingShipping' : bigint,
   'orderId' : bigint,
   'isPromotion' : boolean,
   'customerAddress' : string,
   'shippingCost' : bigint,
   'timestamp' : Time,
-  'quantity' : bigint,
   'contactNumber' : string,
+  'orderedProducts' : Array<OrderedProduct>,
   'totalPrice' : bigint,
+}
+export interface OrderedProduct {
+  'productSize' : ProductSize,
+  'quantity' : bigint,
 }
 export type ProductSize = { 'large' : null } |
   { 'small' : null } |
   { 'medium' : null };
 export type Time = bigint;
+export interface UserProfile {
+  'name' : string,
+  'email' : string,
+  'phone' : string,
+}
+export type UserRole = { 'admin' : null } |
+  { 'user' : null } |
+  { 'guest' : null };
 export interface _CaffeineStorageCreateCertificateResult {
   'method' : string,
   'blob_hash' : string,
@@ -55,11 +66,15 @@ export interface _SERVICE {
     _CaffeineStorageRefillResult
   >,
   '_caffeineStorageUpdateGatewayPrincipals' : ActorMethod<[], undefined>,
+  '_initializeAccessControlWithSecret' : ActorMethod<[string], undefined>,
   'addOrder' : ActorMethod<
-    [string, string, string, ProductSize, bigint],
+    [string, string, string, Array<OrderedProduct>],
     bigint
   >,
+  'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
   'getAllOrders' : ActorMethod<[], Array<Order>>,
+  'getCallerUserProfile' : ActorMethod<[], [] | [UserProfile]>,
+  'getCallerUserRole' : ActorMethod<[], UserRole>,
   'getOrder' : ActorMethod<[bigint], [] | [Order]>,
   'getProductPrices' : ActorMethod<
     [],
@@ -74,6 +89,8 @@ export interface _SERVICE {
     [],
     { 'promotionLimit' : bigint, 'remaining' : bigint }
   >,
+  'isCallerAdmin' : ActorMethod<[], boolean>,
+  'saveCallerUserProfile' : ActorMethod<[UserProfile], undefined>,
 }
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];

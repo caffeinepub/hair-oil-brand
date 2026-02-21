@@ -24,20 +24,33 @@ export const ProductSize = IDL.Variant({
   'small' : IDL.Null,
   'medium' : IDL.Null,
 });
+export const OrderedProduct = IDL.Record({
+  'productSize' : ProductSize,
+  'quantity' : IDL.Nat,
+});
+export const UserRole = IDL.Variant({
+  'admin' : IDL.Null,
+  'user' : IDL.Null,
+  'guest' : IDL.Null,
+});
 export const Time = IDL.Int;
 export const Order = IDL.Record({
   'customerName' : IDL.Text,
   'discountAmount' : IDL.Nat,
-  'productSize' : ProductSize,
   'totalCostIncludingShipping' : IDL.Nat,
   'orderId' : IDL.Nat,
   'isPromotion' : IDL.Bool,
   'customerAddress' : IDL.Text,
   'shippingCost' : IDL.Nat,
   'timestamp' : Time,
-  'quantity' : IDL.Nat,
   'contactNumber' : IDL.Text,
+  'orderedProducts' : IDL.Vec(OrderedProduct),
   'totalPrice' : IDL.Nat,
+});
+export const UserProfile = IDL.Record({
+  'name' : IDL.Text,
+  'email' : IDL.Text,
+  'phone' : IDL.Text,
 });
 
 export const idlService = IDL.Service({
@@ -67,12 +80,16 @@ export const idlService = IDL.Service({
       [],
     ),
   '_caffeineStorageUpdateGatewayPrincipals' : IDL.Func([], [], []),
+  '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
   'addOrder' : IDL.Func(
-      [IDL.Text, IDL.Text, IDL.Text, ProductSize, IDL.Nat],
+      [IDL.Text, IDL.Text, IDL.Text, IDL.Vec(OrderedProduct)],
       [IDL.Nat],
       [],
     ),
+  'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
   'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
+  'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
+  'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
   'getOrder' : IDL.Func([IDL.Nat], [IDL.Opt(Order)], ['query']),
   'getProductPrices' : IDL.Func(
       [],
@@ -91,6 +108,8 @@ export const idlService = IDL.Service({
       [IDL.Record({ 'promotionLimit' : IDL.Nat, 'remaining' : IDL.Nat })],
       ['query'],
     ),
+  'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+  'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
 });
 
 export const idlInitArgs = [];
@@ -112,20 +131,33 @@ export const idlFactory = ({ IDL }) => {
     'small' : IDL.Null,
     'medium' : IDL.Null,
   });
+  const OrderedProduct = IDL.Record({
+    'productSize' : ProductSize,
+    'quantity' : IDL.Nat,
+  });
+  const UserRole = IDL.Variant({
+    'admin' : IDL.Null,
+    'user' : IDL.Null,
+    'guest' : IDL.Null,
+  });
   const Time = IDL.Int;
   const Order = IDL.Record({
     'customerName' : IDL.Text,
     'discountAmount' : IDL.Nat,
-    'productSize' : ProductSize,
     'totalCostIncludingShipping' : IDL.Nat,
     'orderId' : IDL.Nat,
     'isPromotion' : IDL.Bool,
     'customerAddress' : IDL.Text,
     'shippingCost' : IDL.Nat,
     'timestamp' : Time,
-    'quantity' : IDL.Nat,
     'contactNumber' : IDL.Text,
+    'orderedProducts' : IDL.Vec(OrderedProduct),
     'totalPrice' : IDL.Nat,
+  });
+  const UserProfile = IDL.Record({
+    'name' : IDL.Text,
+    'email' : IDL.Text,
+    'phone' : IDL.Text,
   });
   
   return IDL.Service({
@@ -155,12 +187,16 @@ export const idlFactory = ({ IDL }) => {
         [],
       ),
     '_caffeineStorageUpdateGatewayPrincipals' : IDL.Func([], [], []),
+    '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
     'addOrder' : IDL.Func(
-        [IDL.Text, IDL.Text, IDL.Text, ProductSize, IDL.Nat],
+        [IDL.Text, IDL.Text, IDL.Text, IDL.Vec(OrderedProduct)],
         [IDL.Nat],
         [],
       ),
+    'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
     'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
+    'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
+    'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
     'getOrder' : IDL.Func([IDL.Nat], [IDL.Opt(Order)], ['query']),
     'getProductPrices' : IDL.Func(
         [],
@@ -179,6 +215,8 @@ export const idlFactory = ({ IDL }) => {
         [IDL.Record({ 'promotionLimit' : IDL.Nat, 'remaining' : IDL.Nat })],
         ['query'],
       ),
+    'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+    'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
   });
 };
 

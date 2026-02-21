@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Mail, MapPin, Phone, Loader2, CheckCircle2 } from 'lucide-react';
+import { Mail, MapPin, Loader2, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAddContact } from '../hooks/useContacts';
 
@@ -51,12 +51,8 @@ export function ContactSection() {
     {
       icon: Mail,
       title: 'Email',
-      content: 'hello@keshamrit.com'
-    },
-    {
-      icon: Phone,
-      title: 'Phone',
-      content: '+91 (555) 123-4567'
+      content: 'Keshamrit26@gmail.com',
+      link: 'mailto:Keshamrit26@gmail.com'
     },
     {
       icon: MapPin,
@@ -202,7 +198,16 @@ export function ContactSection() {
                           </div>
                           <div>
                             <h4 className="font-semibold text-brown-dark mb-1">{info.title}</h4>
-                            <p className="text-brown-dark/80">{info.content}</p>
+                            {info.link ? (
+                              <a 
+                                href={info.link}
+                                className="text-brown-dark/80 hover:text-gold-dark transition-colors"
+                              >
+                                {info.content}
+                              </a>
+                            ) : (
+                              <p className="text-brown-dark/80">{info.content}</p>
+                            )}
                           </div>
                         </div>
                       </CardContent>

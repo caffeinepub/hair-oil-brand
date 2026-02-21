@@ -1,13 +1,12 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useActor } from './useActor';
-import { ProductSize } from '../backend';
+import { OrderedProduct, Order } from '../backend';
 
 interface AddOrderParams {
   customerName: string;
   customerAddress: string;
   contactNumber: string;
-  productSize: ProductSize;
-  quantity: bigint;
+  orderedProducts: OrderedProduct[];
 }
 
 export function useAddOrder() {
@@ -24,8 +23,7 @@ export function useAddOrder() {
         params.customerName,
         params.customerAddress,
         params.contactNumber,
-        params.productSize,
-        params.quantity
+        params.orderedProducts
       );
 
       return orderId;
@@ -34,5 +32,18 @@ export function useAddOrder() {
       queryClient.invalidateQueries({ queryKey: ['bogoStatus'] });
       queryClient.invalidateQueries({ queryKey: ['orders'] });
     },
+  });
+}
+
+export function useGetOrder(orderId: bigint) {
+  const { actor, isFetching } = useActor();
+
+  return useQuery<Order | null>({
+    queryKey: ['order', orderId.toString()],
+    queryFn: async () => {
+      if (!actor) return null;
+      return actor.getOrder(orderId);
+    },
+    enabled: !!actor && !isFetching,
   });
 }

@@ -1,56 +1,206 @@
 {
   "kind": "build_request",
-  "title": "Remove Caffeine.ai branding and add custom domain",
+  "title": "Create secure admin dashboard with order management",
   "projectName": "Kesh Amrit",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-57",
-      "text": "Remove the 'Made with Caffeine.ai' text and any Caffeine.ai branding from the website footer in the Layout component",
-      "target": "frontend",
+      "id": "REQ-70",
+      "text": "Create a new backend query function getAllOrders in backend/main.mo that returns all stored orders with complete details including order ID, customer information, product items, sizes, quantities, prices, BOGO status, shipping cost, delivery address, and timestamp",
+      "target": "backend",
       "source": {
         "messageIds": [
-          "msg-final"
+          "msg-5"
         ],
         "quotes": [
-          "I don't want made with caffeine.ai in the website"
+          "Yes make a admin dashboard"
         ]
       },
       "acceptanceCriteria": [
-        "The Layout component footer no longer displays 'Made with Caffeine.ai' or similar branding",
-        "The footer maintains its visual design and structure without the Caffeine.ai reference",
-        "All Caffeine.ai links and attribution are removed from the footer"
+        "Query function getAllOrders() returns all orders from the orders Map",
+        "Each order includes all fields: orderId, customerName, email, address, phone, items with sizes and quantities, total amount, shipping cost, timestamp",
+        "Function is callable from frontend admin interface"
       ]
     },
     {
-      "id": "REQ-58",
-      "text": "Configure the project to use a custom free domain with .net, .com, or .in extension instead of the default platform domain",
-      "target": "both",
+      "id": "REQ-71",
+      "text": "Add admin authentication system in backend/main.mo with a hardcoded admin principal ID that grants access to order management functions, storing the admin principal as 'gvvca-zqaaa-aaaag-akk4q-cai' and implementing an isAdmin query function",
+      "target": "backend",
       "source": {
         "messageIds": [
-          "msg-final"
+          "msg-5"
         ],
         "quotes": [
-          "can you add a free domain please",
-          "Changing the url with .net or .com or .in anything works"
+          "secure it"
         ]
       },
       "acceptanceCriteria": [
-        "The website is accessible via a custom domain with .net, .com, or .in extension",
-        "Domain configuration is set up correctly to route to the deployed application",
-        "All internal links and routing continue to function correctly with the custom domain"
+        "Admin principal ID stored in backend state",
+        "isAdmin() query function checks if caller matches admin principal",
+        "getAllOrders query restricted to admin principal only"
+      ]
+    },
+    {
+      "id": "REQ-72",
+      "text": "Create a new frontend route /admin in frontend/src/App.tsx for the admin dashboard page",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "make a admin dashboard"
+        ]
+      },
+      "acceptanceCriteria": [
+        "New route configured at /admin path",
+        "Route renders AdminDashboard component",
+        "Route integrated with existing TanStack Router configuration"
+      ]
+    },
+    {
+      "id": "REQ-73",
+      "text": "Create frontend/src/pages/AdminDashboard.tsx component that displays a login interface requiring Internet Identity authentication before showing the admin panel",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "secure it",
+          "give me the details to log in"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Component shows login button when user not authenticated",
+        "Uses useInternetIdentity hook for authentication",
+        "Displays 'Login with Internet Identity' button with clear instructions",
+        "After login, checks admin status via backend isAdmin query",
+        "Shows access denied message if user is not admin principal"
+      ]
+    },
+    {
+      "id": "REQ-74",
+      "text": "Create frontend/src/components/OrdersTable.tsx component that fetches all orders via useGetAllOrders hook and displays them in a sortable table with columns for order ID, customer name, email, phone, items/sizes/quantities, total amount, order date, and delivery address",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "make a admin dashboard"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Table displays all order fields in organized columns",
+        "Orders sortable by date (newest first by default)",
+        "Each order shows all cart items with sizes and quantities",
+        "Displays BOGO status if applicable",
+        "Shows loading state while fetching orders",
+        "Shows empty state message when no orders exist"
+      ]
+    },
+    {
+      "id": "REQ-75",
+      "text": "Create frontend/src/hooks/useGetAllOrders.ts hook that calls the backend getAllOrders query function and returns order data with proper error handling and loading states",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hook uses useQuery from React Query",
+        "Calls backend getAllOrders function via actor",
+        "Returns loading, error, and data states",
+        "Properly handles authentication requirements"
+      ]
+    },
+    {
+      "id": "REQ-76",
+      "text": "Add statistics summary section to AdminDashboard.tsx displaying total orders count, total revenue, number of BOGO orders used, and remaining BOGO slots",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard header shows total number of orders",
+        "Displays total revenue calculated from all orders",
+        "Shows BOGO promotion usage count",
+        "Displays remaining BOGO slots out of 25"
+      ]
+    },
+    {
+      "id": "REQ-77",
+      "text": "Style the AdminDashboard component to match the existing Kesh Amrit website aesthetic with decorative borders, lotus elements, warm gold and brown tones, while maintaining a clean professional admin interface layout",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard uses consistent color palette with rest of site",
+        "Includes subtle decorative elements without cluttering interface",
+        "Table design is clean and readable",
+        "Responsive design works on mobile and desktop"
+      ]
+    },
+    {
+      "id": "REQ-78",
+      "text": "Add export to CSV functionality in OrdersTable component allowing admin to download all order data as a CSV file",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Export button generates CSV with all order fields",
+        "CSV includes headers for all columns",
+        "File downloads with timestamp in filename",
+        "All cart items properly formatted in CSV"
+      ]
+    },
+    {
+      "id": "REQ-79",
+      "text": "Display admin login instructions in the AdminDashboard component explaining that the admin must log in with Internet Identity using the principal ID 'gvvca-zqaaa-aaaag-akk4q-cai' and provide a clear message showing the required principal for access",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "give me the details to log in"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Login page shows required admin principal ID clearly",
+        "Instructions explain how to use Internet Identity",
+        "Shows helpful message if logged in with wrong principal",
+        "Displays current logged-in principal for debugging"
       ]
     }
   ],
   "constraints": [
-    "Maintain all existing functionality and visual design while removing Caffeine.ai branding",
-    "Do not modify the frontend/src/components/ui directory or other immutable paths",
-    "Preserve the single-actor backend architecture"
+    "Do not modify frontend/src/hooks/useInternetIdentity.ts or useInternetIdentity.tsx",
+    "Do not modify frontend/src/hooks/useActor.ts",
+    "Do not modify frontend/src/main.tsx",
+    "Do not modify frontend/src/components/ui directory",
+    "Use single-actor architecture with all logic in backend/main.mo",
+    "Admin authentication must use Internet Identity via the existing useInternetIdentity hook",
+    "Admin principal ID must be 'gvvca-zqaaa-aaaag-akk4q-cai'"
   ],
   "nonGoals": [
-    "Changing the overall footer design or layout beyond removing Caffeine.ai branding",
-    "Adding new footer content to replace the removed branding",
-    "Modifying domain configuration for email or other services"
+    "User management system with multiple admin accounts",
+    "Order status workflow (pending, shipped, delivered)",
+    "Email notifications to customers or admin",
+    "Advanced filtering or search functionality beyond basic sorting",
+    "Order editing or deletion capabilities",
+    "Customer management features",
+    "Inventory tracking system"
   ],
   "imageRequirements": {
     "required": [],

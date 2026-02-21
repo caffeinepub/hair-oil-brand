@@ -1,46 +1,140 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-21T06:27:22.029Z",
+  "generatedAt": "2026-02-21T11:12:57.328Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 2,
-    "implemented": 1,
+    "total": 10,
+    "implemented": 8,
     "items": [
       {
-        "id": "REQ-57",
-        "summary": "Remove the 'Made with Caffeine.ai' text and any Caffeine.ai branding from the website footer in the Layout component",
+        "id": "REQ-70",
+        "summary": "Create a new backend query function getAllOrders in backend/main.mo that returns all stored orders with complete details including order ID, customer information, product items, sizes, quantities, prices, BOGO status, shipping cost, delivery address, and timestamp",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-71",
+        "summary": "Add admin authentication system in backend/main.mo with a hardcoded admin principal ID that grants access to order management functions, storing the admin principal as 'gvvca-zqaaa-aaaag-akk4q-cai' and implementing an isAdmin query function",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-72",
+        "summary": "Create a new frontend route /admin in frontend/src/App.tsx for the admin dashboard page",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/components/Layout.tsx"
+          "frontend/src/App.tsx"
         ],
         "matchedFiles": [
-          "frontend/src/components/Layout.tsx"
+          "frontend/src/App.tsx"
         ]
       },
       {
-        "id": "REQ-58",
-        "summary": "Configure the project to use a custom free domain with .net, .com, or .in extension instead of the default platform domain",
-        "status": "missing",
+        "id": "REQ-73",
+        "summary": "Create frontend/src/pages/AdminDashboard.tsx component that displays a login interface requiring Internet Identity authentication before showing the admin panel",
+        "status": "implemented",
         "plannedFiles": [
-          "frontend/index.html",
-          "frontend/src/App.tsx",
-          "dfx.json"
+          "frontend/src/pages/AdminDashboard.tsx"
         ],
-        "matchedFiles": []
+        "matchedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-74",
+        "summary": "Create frontend/src/components/OrdersTable.tsx component that fetches all orders via useGetAllOrders hook and displays them in a sortable table with columns for order ID, customer name, email, phone, items/sizes/quantities, total amount, order date, and delivery address",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/OrdersTable.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/OrdersTable.tsx"
+        ]
+      },
+      {
+        "id": "REQ-75",
+        "summary": "Create frontend/src/hooks/useGetAllOrders.ts hook that calls the backend getAllOrders query function and returns order data with proper error handling and loading states",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useGetAllOrders.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useGetAllOrders.ts"
+        ]
+      },
+      {
+        "id": "REQ-76",
+        "summary": "Add statistics summary section to AdminDashboard.tsx displaying total orders count, total revenue, number of BOGO orders used, and remaining BOGO slots",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-77",
+        "summary": "Style the AdminDashboard component to match the existing Kesh Amrit website aesthetic with decorative borders, lotus elements, warm gold and brown tones, while maintaining a clean professional admin interface layout",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/components/OrdersTable.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/components/OrdersTable.tsx"
+        ]
+      },
+      {
+        "id": "REQ-78",
+        "summary": "Add export to CSV functionality in OrdersTable component allowing admin to download all order data as a CSV file",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/OrdersTable.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/OrdersTable.tsx"
+        ]
+      },
+      {
+        "id": "REQ-79",
+        "summary": "Display admin login instructions in the AdminDashboard component explaining that the admin must log in with Internet Identity using the principal ID 'gvvca-zqaaa-aaaag-akk4q-cai' and provide a clear message showing the required principal for access",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx"
+        ]
       }
     ]
   },
   "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
     "backend/main.mo",
     "build-request.json",
+    "caffeine.lock.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/src/components/Layout.tsx",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/OrdersTable.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useGetAllOrders.ts",
+    "frontend/src/pages/AdminDashboard.tsx",
+    "frontend/src/utils/urlParams.ts",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

@@ -2,10 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-remove-the-made-with-caffeine-ai-text-and-any-caffeine-ai-branding-from-the-website-footer-in-the-layout-component",
-      "featureTitle": "Remove the 'Made with Caffeine.ai' text and any Caffeine.ai branding from the website footer in the Layout component",
+      "featureId": "feature-create-a-new-frontend-route-admin-in-frontend-src-app-tsx-for-the-admin-dashboard-page",
+      "featureTitle": "Create a new frontend route /admin in frontend/src/App.tsx for the admin dashboard page",
       "files": [
-        "frontend/src/components/Layout.tsx"
+        "frontend/src/App.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -13,10 +13,152 @@
         "build-template-react@1.0.0",
         "initial-app@1.0.0",
         "github-export-icp-cli@1.0.0",
-        "blob-storage@4.0.0"
+        "blob-storage@4.0.0",
+        "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-57"
+        "REQ-72"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-frontend-src-pages-admindashboard-tsx-component-that-displays-a-login-interface-requiring-internet-identity-authentication-before-showing-the-admin-panel",
+      "featureTitle": "Create frontend/src/pages/AdminDashboard.tsx component that displays a login interface requiring Internet Identity authentication before showing the admin panel",
+      "files": [
+        "frontend/src/pages/AdminDashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-73"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-frontend-src-components-orderstable-tsx-component-that-fetches-all-orders-via-usegetallorders-hook-and-displays-them-in-a-sortable-table-with-columns-for-order-id-customer-name-email-phone-items-sizes-quantities-total-amount-order-date-and-delivery-address",
+      "featureTitle": "Create frontend/src/components/OrdersTable.tsx component that fetches all orders via useGetAllOrders hook and displays them in a sortable table with columns for order ID, customer name, email, phone, items/sizes/quantities, total amount, order date, and delivery address",
+      "files": [
+        "frontend/src/components/OrdersTable.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-74"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-frontend-src-hooks-usegetallorders-ts-hook-that-calls-the-backend-getallorders-query-function-and-returns-order-data-with-proper-error-handling-and-loading-states",
+      "featureTitle": "Create frontend/src/hooks/useGetAllOrders.ts hook that calls the backend getAllOrders query function and returns order data with proper error handling and loading states",
+      "files": [
+        "frontend/src/hooks/useGetAllOrders.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-75"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-statistics-summary-section-to-admindashboard-tsx-displaying-total-orders-count-total-revenue-number-of-bogo-orders-used-and-remaining-bogo-slots",
+      "featureTitle": "Add statistics summary section to AdminDashboard.tsx displaying total orders count, total revenue, number of BOGO orders used, and remaining BOGO slots",
+      "files": [
+        "frontend/src/pages/AdminDashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-76"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-style-the-admindashboard-component-to-match-the-existing-kesh-amrit-website-aesthetic-with-decorative-borders-lotus-elements-warm-gold-and-brown-tones-while-maintaining-a-clean-professional-admin-interface-layout",
+      "featureTitle": "Style the AdminDashboard component to match the existing Kesh Amrit website aesthetic with decorative borders, lotus elements, warm gold and brown tones, while maintaining a clean professional admin interface layout",
+      "files": [
+        "frontend/src/components/OrdersTable.tsx",
+        "frontend/src/pages/AdminDashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-77"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-export-to-csv-functionality-in-orderstable-component-allowing-admin-to-download-all-order-data-as-a-csv-file",
+      "featureTitle": "Add export to CSV functionality in OrdersTable component allowing admin to download all order data as a CSV file",
+      "files": [
+        "frontend/src/components/OrdersTable.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-78"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-admin-login-instructions-in-the-admindashboard-component-explaining-that-the-admin-must-log-in-with-internet-identity-using-the-principal-id-gvvca-zqaaa-aaaag-akk4q-cai-and-provide-a-clear-message-showing-the-required-principal-for-access",
+      "featureTitle": "Display admin login instructions in the AdminDashboard component explaining that the admin must log in with Internet Identity using the principal ID 'gvvca-zqaaa-aaaag-akk4q-cai' and provide a clear message showing the required principal for access",
+      "files": [
+        "frontend/src/pages/AdminDashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-79"
       ],
       "confidence": "high"
     }
