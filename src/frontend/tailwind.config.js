@@ -60,7 +60,23 @@ export default {
                     3: 'oklch(var(--chart-3))',
                     4: 'oklch(var(--chart-4))',
                     5: 'oklch(var(--chart-5))'
-                }
+                },
+                // Custom Kesh Amrit brand colors
+                cream: {
+                    DEFAULT: 'oklch(var(--cream))',
+                    dark: 'oklch(var(--cream-dark))'
+                },
+                gold: {
+                    DEFAULT: 'oklch(var(--gold))',
+                    dark: 'oklch(var(--gold-dark))'
+                },
+                brown: {
+                    DEFAULT: 'oklch(var(--brown))',
+                    dark: 'oklch(var(--brown-dark))',
+                    light: 'oklch(var(--brown-light))'
+                },
+                'green-light': 'oklch(var(--green-light))',
+                'green-dark': 'oklch(var(--green-dark))'
             },
             borderRadius: {
                 lg: 'var(--radius)',
@@ -70,7 +86,9 @@ export default {
             boxShadow: {
                 xs: '0 1px 2px 0 rgba(0,0,0,0.05)',
                 soft: '0 4px 20px -2px rgba(0,0,0,0.08)',
-                glow: '0 0 30px -5px oklch(var(--accent) / 0.3)'
+                glow: '0 0 30px -5px oklch(var(--accent) / 0.3)',
+                'glow-gold': '0 0 30px -5px oklch(var(--gold-dark) / 0.4)',
+                vintage: '0 4px 16px -4px oklch(var(--brown-dark) / 0.2), inset 0 1px 0 0 oklch(var(--gold) / 0.3)'
             },
             keyframes: {
                 'accordion-down': {
@@ -95,4 +113,3 @@ export default {
     },
     plugins: [typography, containerQueries, animate]
 };
-

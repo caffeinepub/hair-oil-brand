@@ -1,11 +1,21 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
+  "projectStateVersion": 21,
   "summary": "Website for a hair oil brand",
-  "architectural_notes": [],
+  "architectural_notes": [
+    "E-commerce ordering system with promotional tracking (first 25 orders BOGO)",
+    "Product variants: 100ml, 350ml, 500ml with tax-inclusive pricing",
+    "Prepaid ordering system with UPI payment integration",
+    "Order confirmation flow with details display and thank you message",
+    "Delivery timeframe: 1-3 days",
+    "Mobile-first navigation with hamburger menu",
+    "UPI payment ID: keshamir@ptaxis",
+    "Free shipping threshold: orders above ₹1000",
+    "Payment flow: redirect to Paytm/Google Pay UPI apps, await user confirmation of payment completion before order confirmation"
+  ],
   "known_issues": [],
   "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Elegant hero banner image showing natural hair oil bottles with botanical ingredients like coconut, argan, and herbs on a clean spa-like background with soft natural lighting (hero-banner.dim_1920x800.png)\n- Premium hair oil product bottle mockup with gold accents and natural label design against white background (product-main.dim_800x800.png)\n- Close-up lifestyle photo of healthy, shiny hair being treated with oil, warm natural lighting (lifestyle-hair.dim_1200x800.png)\n- Flat lay composition of natural hair oil ingredients including coconut, argan nuts, herbs, and essential oil bottles on marble surface (ingredients.dim_1000x667.png)\n- Minimalist brand logo featuring elegant typography with botanical leaf elements in gold and green tones (logo.dim_400x400.png)",
+  "imageRequirements": "## Edit Images\n- Remove the pricing text '200ml - ₹350' from the product label while preserving all other elements (IMG-20260221-WA0003(2)-1.jpg > IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg)",
   "existing_features": [
     {
       "id": "feature-create-a-homepage-with-a-hero-section-showcasing-the-hair-oil-product-with-an-engaging-tagline-and-call-to-action-button",
@@ -62,12 +72,396 @@
         "REQ-7"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-replace-all-brand-references-throughout-the-website-with-kesh-amrit-as-the-primary-brand-name",
+      "title": "Replace all brand references throughout the website with 'Kesh Amrit' (केश अमृत) as the primary brand name",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-hero-section-tagline-to-nectar-for-healthy-hair-to-match-the-official-brand-tagline",
+      "title": "Update hero section tagline to 'Nectar for Healthy Hair' to match the official brand tagline",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-about-section-to-describe-kesh-amrit-as-an-authentic-ayurvedic-hair-oil-made-with-100-virgin-coconut-oil-castor-oil-vitamin-e-essential-ayurvedic-herbs-emphasizing-it-is-free-from-mineral-oil-parabens-artificial-colours",
+      "title": "Update About section to describe Kesh Amrit as an authentic Ayurvedic hair oil made with 100% Virgin Coconut Oil, Castor Oil, Vitamin E & Essential Ayurvedic Herbs, emphasizing it is free from Mineral Oil, Parabens & Artificial Colours",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-benefits-section-to-list-the-five-core-benefits-strengthens-roots-nourishes-scalp-prevents-early-greying-of-hair-promotes-hair-growth-controls-dryness-enhances-shine-suitable-for-regular-use-by-men-women",
+      "title": "Update benefits section to list the five core benefits: Strengthens roots, nourishes scalp; Prevents early greying of hair; Promotes hair growth; Controls dryness & enhances shine; Suitable for regular use by men & women",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-usage-directions-section-displaying-gently-massage-into-scalp-and-hair-leave-for-30-60-mins-or-overnight-wash-with-mild-shampoo-use-2-3-times-a-week",
+      "title": "Add a usage directions section displaying: 'Gently massage into scalp and hair. Leave for 30-60 mins or overnight. Wash with mild shampoo. Use 2-3 times a week.'",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-storage-instruction-section-displaying-store-in-a-cool-dry-place-away-from-sunlight",
+      "title": "Add a storage instruction section displaying: 'Store in a cool, dry place away from sunlight'",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-the-kesh-amrit-logo-featuring-the-ornate-oil-bottle-design-with-lotus-base-and-decorative-border-frame-throughout-the-website-as-the-primary-brand-logo",
+      "title": "Integrate the Kesh Amrit logo featuring the ornate oil bottle design with lotus base and decorative border frame throughout the website as the primary brand logo",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-visual-design-to-match-the-authentic-branding-aesthetic-with-ornate-decorative-borders-vintage-style-frames-warm-gold-and-brown-tones-green-lotus-elements-and-traditional-ayurvedic-styling",
+      "title": "Update visual design to match the authentic branding aesthetic with ornate decorative borders, vintage-style frames, warm gold and brown tones, green lotus elements, and traditional Ayurvedic styling",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-generated-branding-images-including-the-kesh-amrit-logo-decorative-elements-and-product-imagery-as-static-assets-in-frontend-public-assets-generated",
+      "title": "Render generated branding images including the Kesh Amrit logo, decorative elements, and product imagery as static assets in frontend/public/assets/generated",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-logo-throughout-the-website-with-the-authentic-kesh-amrit-product-label-design-from-the-uploaded-image-featuring-the-ornate-oil-bottle-with-flowing-hair-design-inside-a-lotus-flower-base-decorative-corner-flourishes-and-the-complete-product-information-layout-including-brand-name-tagline-benefits-directions-key-ingredients-and-free-from-badges",
+      "title": "Replace the current logo throughout the website with the authentic Kesh Amrit product label design from the uploaded image, featuring the ornate oil bottle with flowing hair design inside a lotus flower base, decorative corner flourishes, and the complete product information layout including brand name, tagline, benefits, directions, key ingredients, and free-from badges",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-product-bottle-imagery-in-the-products-section-and-about-section-with-the-authentic-kesh-amrit-product-bottle-from-the-uploaded-images-showing-the-amber-glass-bottle-with-golden-cap-complete-product-label-and-natural-background-elements-coconut-herbs",
+      "title": "Replace the product bottle imagery in the Products section and About section with the authentic Kesh Amrit product bottle from the uploaded images, showing the amber glass bottle with golden cap, complete product label, and natural background elements (coconut, herbs)",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-product-label-display-in-the-about-section-to-use-the-complete-authentic-product-label-from-the-uploaded-images-including-all-text-sections-benefits-directions-key-ingredients-free-from-badges-with-exact-formatting-and-ornate-border-frame",
+      "title": "Update the product label display in the About section to use the complete authentic product label from the uploaded images, including all text sections (Benefits, Directions, Key Ingredients, Free From badges) with exact formatting and ornate border frame",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-logo-throughout-the-website-with-the-kesh-amrit-logo-from-img-20260221-wa0003-1-jpg-featuring-the-golden-oil-droplet-with-flowing-hair-silhouette-inside-lotus-petal-base-radiant-crown-top-and-kesh-amrit-text-below",
+      "title": "Replace the logo throughout the website with the Kesh Amrit logo from IMG-20260221-WA0003(1).jpg, featuring the golden oil droplet with flowing hair silhouette inside, lotus petal base, radiant crown top, and 'Kesh Amrit केश अमृत' text below",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-product-imagery-in-the-products-section-and-about-section-with-the-product-bottle-from-img-20260221-wa0003-2-jpg-showing-the-amber-glass-bottle-with-golden-cap-complete-kesh-amrit-label-displaying-benefits-pricing-200ml-350-and-natural-background-elements",
+      "title": "Replace product imagery in the Products section and About section with the product bottle from IMG-20260221-WA0003(2).jpg, showing the amber glass bottle with golden cap, complete Kesh Amrit label displaying benefits, pricing (200ml - ₹350), and natural background elements",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-ordering-page-displaying-three-product-sizes-with-pricing-100ml-for-450-plus-tax-and-delivery-350ml-for-800-plus-tax-and-delivery-500ml-for-1400-plus-tax-and-delivery-with-all-bottle-sizes-available-for-purchase",
+      "title": "Create an ordering page displaying three product sizes with pricing: 100ml for ₹450 plus tax and delivery, 350ml for ₹800 plus tax and delivery, 500ml for ₹1400 plus tax and delivery, with all bottle sizes available for purchase",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-buy-one-get-one-free-promotion-for-the-first-25-orders-placed-through-the-website-displaying-the-promotional-offer-clearly-on-the-ordering-page",
+      "title": "Implement a buy-one-get-one-free promotion for the first 25 orders placed through the website, displaying the promotional offer clearly on the ordering page",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-navigation-link-to-the-ordering-page-from-the-hero-section-call-to-action-buttons-and-the-main-navigation-menu",
+      "title": "Add navigation link to the ordering page from the Hero section call-to-action buttons and the main navigation menu",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-the-logo-image-from-img-20260221-wa0003-1-jpg-and-product-bottle-image-from-img-20260221-wa0003-2-jpg-as-static-assets-in-frontend-public-assets-generated",
+      "title": "Render the logo image from IMG-20260221-WA0003(1).jpg and product bottle image from IMG-20260221-WA0003(2).jpg as static assets in frontend/public/assets/generated",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-all-logo-references-throughout-the-website-layout-component-header-herosection-and-any-other-locations-to-use-the-exact-extracted-logo-image-from-img-20260221-wa0003-1-1-jpg",
+      "title": "Replace all logo references throughout the website (Layout component header, HeroSection, and any other locations) to use the exact extracted logo image from IMG-20260221-WA0003(1)-1.jpg",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-the-exact-logo-from-the-uploaded-image-img-20260221-wa0003-1-1-jpg-throughout-the-website-without-any-modifications-featuring-the-golden-oil-droplet-with-flowing-hair-silhouette-inside-lotus-petal-base-with-green-leaves-radiant-crown-top-with-rays-and-kesh-amrit-text-in-english-and-text-in-hindi-below",
+      "title": "Use the exact logo from the uploaded image IMG-20260221-WA0003(1)-1.jpg throughout the website without any modifications, featuring the golden oil droplet with flowing hair silhouette inside, lotus petal base with green leaves, radiant crown top with rays, and 'Kesh Amrit' text in English and 'केश अमृत' text in Hindi below",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-all-product-bottle-imagery-throughout-the-website-with-the-exact-product-photo-from-img-20260221-wa0003-2-1-jpg-showing-the-amber-glass-bottle-with-golden-cap-complete-kesh-amrit-label-with-logo-benefits-list-and-pricing-200ml-350-with-natural-background-elements-including-coconut-and-herbs",
+      "title": "Replace all product bottle imagery throughout the website with the exact product photo from IMG-20260221-WA0003(2)-1.jpg showing the amber glass bottle with golden cap, complete Kesh Amrit label with logo, benefits list, and pricing (200ml - ₹350), with natural background elements including coconut and herbs",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-product-size-selection-dropdown-to-the-orderpage-component-allowing-users-to-choose-between-100ml-350ml-or-500ml-bottle-sizes-before-placing-their-order",
+      "title": "Add a product size selection dropdown to the OrderPage component allowing users to choose between 100ml, 350ml, or 500ml bottle sizes before placing their order",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-number-field-to-the-orderpage-form-requiring-users-to-provide-their-phone-number-for-order-coordination",
+      "title": "Add a contact number field to the OrderPage form requiring users to provide their phone number for order coordination",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-upi-payment-option-on-the-orderpage-with-prepaid-only-ordering-displaying-upi-payment-instructions-and-requiring-payment-confirmation-before-order-completion",
+      "title": "Implement UPI payment option on the OrderPage with prepaid-only ordering, displaying UPI payment instructions and requiring payment confirmation before order completion",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-delivery-time-information-1-3-days-prominently-on-the-orderpage",
+      "title": "Display delivery time information '1-3 days' prominently on the OrderPage",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-order-confirmation-display-that-appears-after-successful-payment-showing-complete-order-details-including-order-number-selected-size-quantity-bogo-status-total-amount-delivery-address-contact-number-and-a-thank-you-message",
+      "title": "Create an order confirmation display that appears after successful payment showing complete order details including order number, selected size, quantity, BOGO status, total amount, delivery address, contact number, and a thank you message",
+      "reqIds": [
+        "REQ-38"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-existing-navigation-menu-in-the-layout-component-with-a-hamburger-menu-three-line-icon-that-expands-to-show-navigation-links",
+      "title": "Replace the existing navigation menu in the Layout component with a hamburger menu (three-line icon) that expands to show navigation links",
+      "reqIds": [
+        "REQ-39"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-separate-dedicated-ordering-page-route-order-and-move-the-orderpage-component-to-be-accessible-via-navigation-instead-of-embedded-in-the-home-page",
+      "title": "Create a separate dedicated ordering page route (/order) and move the OrderPage component to be accessible via navigation instead of embedded in the home page",
+      "reqIds": [
+        "REQ-40"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-separate-dedicated-contact-page-route-contact-and-move-the-contactsection-component-to-be-accessible-via-navigation-instead-of-embedded-in-the-home-page",
+      "title": "Create a separate dedicated contact page route (/contact) and move the ContactSection component to be accessible via navigation instead of embedded in the home page",
+      "reqIds": [
+        "REQ-41"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-all-product-imagery-throughout-the-website-productssection-aboutsection-herosection-orderpage-with-the-exact-uploaded-product-photos-from-img-20260221-wa0003-2-1-jpg-without-using-any-ai-generated-product-images",
+      "title": "Replace all product imagery throughout the website (ProductsSection, AboutSection, HeroSection, OrderPage) with the exact uploaded product photos from IMG-20260221-WA0003(2)-1.jpg without using any AI-generated product images",
+      "reqIds": [
+        "REQ-42"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-free-shipping-policy-from-unconditional-free-shipping-to-free-shipping-only-for-orders-above-1000-displaying-this-threshold-clearly-on-the-orderpage",
+      "title": "Update the free shipping policy from unconditional free shipping to free shipping only for orders above ₹1000, displaying this threshold clearly on the OrderPage",
+      "reqIds": [
+        "REQ-43"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-set-the-upi-payment-id-to-keshamir-ptaxis-and-improve-the-payment-and-ordering-user-experience-with-clearer-instructions-visual-payment-flow-indicators-and-simplified-form-layout",
+      "title": "Set the UPI payment ID to 'keshamir@ptaxis' and improve the payment and ordering user experience with clearer instructions, visual payment flow indicators, and simplified form layout",
+      "reqIds": [
+        "REQ-44"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-pricing-text-200ml-350-from-all-product-photos-throughout-the-website-aboutsection-productssection-herosection-orderpage-by-editing-the-existing-product-photo-img-20260221-wa0003-2-1-jpg-to-remove-the-pricing-label-while-preserving-all-other-visual-elements-including-the-amber-glass-bottle-golden-cap-kesh-amrit-logo-benefits-list-and-natural-background-elements-coconut-herbs",
+      "title": "Remove the pricing text '200ml - ₹350' from all product photos throughout the website (AboutSection, ProductsSection, HeroSection, OrderPage) by editing the existing product photo IMG-20260221-WA0003(2)-1.jpg to remove the pricing label while preserving all other visual elements including the amber glass bottle, golden cap, Kesh Amrit logo, benefits list, and natural background elements (coconut, herbs)",
+      "reqIds": [
+        "REQ-45"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-orderpage-payment-flow-to-redirect-customers-to-paytm-or-google-pay-using-upi-deep-links-with-the-payment-id-keshamir-ptaxis-display-clear-instructions-for-completing-payment-in-the-payment-app-and-only-confirm-the-order-after-the-user-indicates-they-have-completed-the-payment",
+      "title": "Update the OrderPage payment flow to redirect customers to Paytm or Google Pay using UPI deep links with the payment ID 'keshamir@ptaxis', display clear instructions for completing payment in the payment app, and only confirm the order after the user indicates they have completed the payment",
+      "reqIds": [
+        "REQ-46"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
     {
       "id": "AR-1",
       "summary": "Create website for hair oil brand",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Update website branding, content, descriptions, logo, and naming style based on provided branding materials",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Replace the current logo throughout the website with the authentic Kesh Amrit logo from the uploaded images, featuring the ornate oil droplet design with flowing golden hair silhouette inside, lotus petal base, radiant crown top, and decorative corner flourishes in the traditional Ayurvedic style",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Render the extracted logo, product bottle, and product label images as static assets in frontend/public/assets/generated for use throughout the website",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add e-commerce ordering page with three product sizes: 100ml (₹450), 350ml (₹800), 500ml (₹1400), all including tax and delivery, with buy-one-get-one-free promotion for first 25 orders",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Create backend data model for orders including fields for product size, quantity, customer information, order number, timestamp, and BOGO eligibility tracking",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Extract the exact logo from IMG-20260221-WA0003(1)-1.jpg and render it as a static asset in frontend/public/assets/generated without any modifications or regeneration",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Add product size selection dropdown to ordering page (100ml, 350ml, 500ml)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Add contact number field to order form and implement UPI payment option for prepaid orders",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Display delivery time information (1-3 days) on ordering page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Create order confirmation page with order details and thank you message after payment",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Implement hamburger menu (3-line) navigation with separate ordering page and contact us page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Update backend order data model to include contact number field in order records",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Replace all product imagery with exact uploaded product photos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Change free shipping policy to apply only for orders above ₹1000",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Set UPI ID to keshamir@ptaxis and improve payment and ordering user experience",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Remove pricing text (200ml - ₹350) from product photos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Redirect customers to Paytm or Google Pay for UPI payment, confirm payment completion, then confirm order",
       "reqIds": [],
       "status": "pending"
     }

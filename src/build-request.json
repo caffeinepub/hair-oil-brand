@@ -1,131 +1,60 @@
 {
   "kind": "build_request",
-  "title": "Create website for hair oil brand",
-  "projectName": "Hair Oil Brand",
+  "title": "Remove pricing from product photos and implement payment app redirect flow",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-1",
-      "text": "Create a homepage with a hero section showcasing the hair oil product with an engaging tagline and call-to-action button",
+      "id": "REQ-45",
+      "text": "Remove the pricing text '200ml - ₹350' from all product photos throughout the website (AboutSection, ProductsSection, HeroSection, OrderPage) by editing the existing product photo IMG-20260221-WA0003(2)-1.jpg to remove the pricing label while preserving all other visual elements including the amber glass bottle, golden cap, Kesh Amrit logo, benefits list, and natural background elements (coconut, herbs)",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "please remove 200ml - 350rs from product photos"
         ]
       },
       "acceptanceCriteria": [
-        "Hero section displays prominently on homepage",
-        "Includes compelling tagline about the hair oil brand",
-        "Contains clear call-to-action button (e.g., 'Shop Now' or 'Learn More')"
+        "The edited product photo no longer displays '200ml - ₹350' pricing text",
+        "All other visual elements of the product photo remain intact (bottle, cap, logo, benefits, background)",
+        "The edited photo is used consistently across all components that display product imagery"
       ]
     },
     {
-      "id": "REQ-2",
-      "text": "Create an 'About' section describing the hair oil brand story, ingredients, and benefits",
+      "id": "REQ-46",
+      "text": "Update the OrderPage payment flow to redirect customers to Paytm or Google Pay using UPI deep links with the payment ID 'keshamir@ptaxis', display clear instructions for completing payment in the payment app, and only confirm the order after the user indicates they have completed the payment",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-user-latest"
+        ],
+        "quotes": [
+          "in order please redirect customer to paytm or Google pay for payment confirm they made the payment and then confirm the order"
         ]
       },
       "acceptanceCriteria": [
-        "Section includes brand story and mission",
-        "Lists key natural ingredients used in the hair oil",
-        "Highlights main benefits for hair health"
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "Create a products showcase section displaying available hair oil products with images, descriptions, and prices",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Products are displayed in an organized grid or list layout",
-        "Each product shows image, name, description, and price",
-        "Backend stores product data including name, description, price, and image reference"
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "text": "Create a contact section with a form for customer inquiries including name, email, and message fields",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Contact form includes name, email, and message input fields",
-        "Form validates required fields before submission",
-        "Backend stores submitted contact inquiries with timestamp"
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "text": "Create a testimonials section displaying customer reviews and feedback about the hair oil products",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Displays multiple customer testimonials with name and review text",
-        "Backend stores testimonial data including customer name, review text, and optional rating",
-        "Testimonials are presented in an attractive, readable format"
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "text": "Implement a cohesive visual design with an elegant, natural aesthetic using warm earth tones (greens, golds, creams) that reflects organic hair care, with sophisticated typography and a clean, spa-like layout that conveys wellness and luxury",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Color palette uses warm, natural tones appropriate for organic hair care brand",
-        "Typography is elegant and readable throughout the site",
-        "Layout feels clean, spacious, and premium",
-        "Design consistently applied across all sections"
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "text": "Render generated product and brand images as static assets in frontend/public/assets/generated",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ]
-      },
-      "acceptanceCriteria": [
-        "All generated images are stored in frontend/public/assets/generated directory",
-        "Images are properly referenced in frontend components",
-        "Images display correctly across all sections"
+        "OrderPage provides buttons or links to open Paytm and Google Pay with pre-filled UPI payment details (keshamir@ptaxis and calculated amount)",
+        "Clear instructions are displayed guiding the user to complete payment in their chosen payment app",
+        "After returning from the payment app, the user must confirm they completed the payment before the order is submitted to the backend",
+        "Order is only confirmed and submitted after user confirms payment completion"
       ]
     }
   ],
-  "constraints": [],
+  "constraints": [
+    "Preserve the UPI payment ID 'keshamir@ptaxis' throughout the payment flow",
+    "Maintain existing order data model and backend order submission logic",
+    "Keep existing BOGO promotion and shipping calculation logic intact"
+  ],
   "nonGoals": [
-    "E-commerce checkout and payment processing",
-    "User account creation and authentication",
-    "Inventory management system",
-    "Shipping and fulfillment integration"
+    "Implementing automated payment verification or payment gateway integration",
+    "Changing product pricing or size options",
+    "Modifying the order confirmation page display"
   ],
   "imageRequirements": {
-    "required": [
-      "Elegant hero banner image showing natural hair oil bottles with botanical ingredients like coconut, argan, and herbs on a clean spa-like background with soft natural lighting (hero-banner.dim_1920x800.png)",
-      "Premium hair oil product bottle mockup with gold accents and natural label design against white background (product-main.dim_800x800.png)",
-      "Close-up lifestyle photo of healthy, shiny hair being treated with oil, warm natural lighting (lifestyle-hair.dim_1200x800.png)",
-      "Flat lay composition of natural hair oil ingredients including coconut, argan nuts, herbs, and essential oil bottles on marble surface (ingredients.dim_1000x667.png)",
-      "Minimalist brand logo featuring elegant typography with botanical leaf elements in gold and green tones (logo.dim_400x400.png)"
-    ],
-    "edits": []
+    "required": [],
+    "edits": [
+      "Remove the pricing text '200ml - ₹350' from the product label while preserving all other elements (IMG-20260221-WA0003(2)-1.jpg > IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg)"
+    ]
   }
 }

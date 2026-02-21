@@ -1,57 +1,126 @@
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 
 export function HeroSection() {
-  const scrollToProducts = () => {
-    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <section className="relative w-full overflow-hidden">
-      {/* Hero Image with Overlay */}
-      <div className="relative h-[600px] md:h-[700px] lg:h-[800px]">
+    <section className="relative min-h-[90vh] flex items-center justify-center bg-gradient-to-b from-cream via-cream-dark/30 to-cream overflow-hidden">
+      {/* Decorative corner ornaments */}
+      <div className="absolute top-8 left-8 w-24 h-24 opacity-30">
         <img 
-          src="/assets/generated/hero-banner.dim_1920x800.png" 
-          alt="Natural hair oil with botanical ingredients" 
-          className="absolute inset-0 w-full h-full object-cover"
+          src="/assets/generated/corner-ornament.dim_200x200.png" 
+          alt="" 
+          className="w-full h-full object-contain"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-background/30" />
-        
-        {/* Content */}
-        <div className="relative container h-full flex items-center">
-          <div className="max-w-2xl space-y-8 animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 border border-accent/30 backdrop-blur-sm">
-              <Sparkles className="h-4 w-4 text-accent-foreground" />
-              <span className="text-sm font-medium text-accent-foreground">100% Natural & Organic</span>
+      </div>
+      <div className="absolute top-8 right-8 w-24 h-24 opacity-30 transform scale-x-[-1]">
+        <img 
+          src="/assets/generated/corner-ornament.dim_200x200.png" 
+          alt="" 
+          className="w-full h-full object-contain"
+        />
+      </div>
+      <div className="absolute bottom-8 left-8 w-24 h-24 opacity-30 transform scale-y-[-1]">
+        <img 
+          src="/assets/generated/corner-ornament.dim_200x200.png" 
+          alt="" 
+          className="w-full h-full object-contain"
+        />
+      </div>
+      <div className="absolute bottom-8 right-8 w-24 h-24 opacity-30 transform scale-x-[-1] scale-y-[-1]">
+        <img 
+          src="/assets/generated/corner-ornament.dim_200x200.png" 
+          alt="" 
+          className="w-full h-full object-contain"
+        />
+      </div>
+
+      {/* Floating lotus decorations */}
+      <div className="absolute top-1/4 left-1/4 w-16 h-16 opacity-10 animate-pulse">
+        <img 
+          src="/assets/generated/lotus-icon.dim_150x150.png" 
+          alt="" 
+          className="w-full h-full object-contain"
+        />
+      </div>
+      <div className="absolute bottom-1/3 right-1/4 w-20 h-20 opacity-10 animate-pulse" style={{ animationDelay: '1s' }}>
+        <img 
+          src="/assets/generated/lotus-icon.dim_150x150.png" 
+          alt="" 
+          className="w-full h-full object-contain"
+        />
+      </div>
+
+      <div className="container relative z-10">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          {/* Logo Badge */}
+          <div className="flex justify-center mb-8">
+            <div className="relative p-4 rounded-full bg-gold/20 border-2 border-gold-dark shadow-vintage">
+              <img 
+                src="/assets/IMG-20260221-WA0003(1)-1.jpg" 
+                alt="Kesh Amrit Logo - Golden oil droplet with hair silhouette, lotus base, radiant crown, and bilingual text" 
+                className="h-24 w-24 object-contain"
+              />
             </div>
-            
-            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground leading-tight">
-              Nourish Your Hair,
-              <span className="block text-primary mt-2">Naturally</span>
+          </div>
+
+          {/* Main Heading */}
+          <div className="space-y-4">
+            <h1 className="font-display text-5xl md:text-7xl font-bold tracking-tight text-brown-dark">
+              Kesh Amrit
             </h1>
-            
-            <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed">
-              Experience the transformative power of nature with our premium hair oils, 
-              crafted from the finest botanical ingredients for healthy, lustrous hair.
+            <p className="font-serif text-2xl md:text-3xl text-brown">
+              केश अमृत
             </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+            <p className="text-xl md:text-2xl text-gold-dark font-medium">
+              Nectar for Healthy Hair
+            </p>
+          </div>
+
+          {/* Description */}
+          <p className="text-lg md:text-xl text-brown-dark/80 max-w-2xl mx-auto leading-relaxed">
+            Experience the ancient wisdom of Ayurveda with our premium hair oil, 
+            crafted from 100% natural ingredients to nourish, strengthen, and revitalize your hair.
+          </p>
+
+          {/* CTA Button */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
+            <Link to="/order">
               <Button 
                 size="lg" 
-                className="text-base font-semibold shadow-soft hover:shadow-glow transition-all"
-                onClick={scrollToProducts}
+                className="bg-gold-dark hover:bg-gold text-brown-dark border-2 border-brown-dark/20 shadow-vintage text-lg px-8 py-6 group"
               >
-                Explore Our Collection
-                <ArrowRight className="ml-2 h-5 w-5" />
+                Order Now
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="text-base font-semibold"
-                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                Learn More
-              </Button>
+            </Link>
+          </div>
+
+          {/* Trust Badges */}
+          <div className="flex flex-wrap justify-center gap-6 pt-12">
+            <div className="flex items-center gap-2 px-4 py-2 bg-green-light/20 rounded-full border border-green-dark/30">
+              <img 
+                src="/assets/generated/lotus-icon.dim_150x150.png" 
+                alt="" 
+                className="h-5 w-5 object-contain"
+              />
+              <span className="text-sm font-medium text-green-dark">100% Natural</span>
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2 bg-green-light/20 rounded-full border border-green-dark/30">
+              <img 
+                src="/assets/generated/lotus-icon.dim_150x150.png" 
+                alt="" 
+                className="h-5 w-5 object-contain"
+              />
+              <span className="text-sm font-medium text-green-dark">Ayurvedic Formula</span>
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2 bg-green-light/20 rounded-full border border-green-dark/30">
+              <img 
+                src="/assets/generated/lotus-icon.dim_150x150.png" 
+                alt="" 
+                className="h-5 w-5 object-contain"
+              />
+              <span className="text-sm font-medium text-green-dark">No Chemicals</span>
             </div>
           </div>
         </div>
@@ -59,4 +128,3 @@ export function HeroSection() {
     </section>
   );
 }
-

@@ -1,17 +1,22 @@
 import { useQuery } from '@tanstack/react-query';
-import { useActor } from './useActor';
-import type { Product } from '../backend';
+
+// Mock Product type since backend no longer has products
+interface Product {
+  id: bigint;
+  name: string;
+  description: string;
+  price: bigint;
+  imageUrl: string;
+}
 
 export function useProducts() {
-  const { actor, isFetching } = useActor();
-
   return useQuery<Product[]>({
     queryKey: ['products'],
     queryFn: async () => {
-      if (!actor) return [];
-      return actor.getProducts();
+      // Return empty array since backend no longer has product management
+      // The UI will show the static product showcase instead
+      return [];
     },
-    enabled: !!actor && !isFetching,
+    enabled: true,
   });
 }
-

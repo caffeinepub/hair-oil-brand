@@ -1,40 +1,55 @@
 import { Card, CardContent } from '@/components/ui/card';
-import { Leaf, Droplets, Sparkles, Heart } from 'lucide-react';
 
 export function AboutSection() {
   const benefits = [
     {
-      icon: Leaf,
-      title: 'Natural Ingredients',
-      description: 'Pure botanical extracts from coconut, argan, and precious herbs'
+      title: 'Strengthens Roots, Nourishes Scalp',
+      description: 'Deep nourishment from root to tip for stronger, healthier hair'
     },
     {
-      icon: Droplets,
-      title: 'Deep Nourishment',
-      description: 'Penetrates deeply to restore moisture and vitality from root to tip'
+      title: 'Prevents Early Greying of Hair',
+      description: 'Natural herbs help maintain your hair\'s natural color'
     },
     {
-      icon: Sparkles,
-      title: 'Visible Results',
-      description: 'Stronger, shinier, and healthier hair in just weeks'
+      title: 'Promotes Hair Growth',
+      description: 'Stimulates follicles for thicker, fuller hair'
     },
     {
-      icon: Heart,
-      title: 'Made with Love',
-      description: 'Handcrafted in small batches with care and dedication'
+      title: 'Controls Dryness & Enhances Shine',
+      description: 'Locks in moisture for lustrous, silky hair'
+    },
+    {
+      title: 'Suitable for Regular Use',
+      description: 'Safe and effective for both men & women'
     }
   ];
 
   return (
-    <section id="about" className="py-24 md:py-32 bg-muted/30">
-      <div className="container">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Image */}
+    <section id="about" className="py-24 md:py-32 bg-cream relative">
+      {/* Decorative Elements */}
+      <div className="absolute top-12 left-12 w-20 h-20 opacity-15">
+        <img 
+          src="/assets/generated/lotus-icon.dim_150x150.png" 
+          alt="" 
+          className="w-full h-full object-contain"
+        />
+      </div>
+      <div className="absolute bottom-12 right-12 w-20 h-20 opacity-15">
+        <img 
+          src="/assets/generated/lotus-icon.dim_150x150.png" 
+          alt="" 
+          className="w-full h-full object-contain"
+        />
+      </div>
+
+      <div className="container relative">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Product Image */}
           <div className="order-2 lg:order-1">
-            <div className="relative rounded-2xl overflow-hidden shadow-soft">
+            <div className="relative rounded-2xl overflow-hidden shadow-vintage vintage-frame-thick">
               <img 
-                src="/assets/generated/ingredients.dim_1000x667.png" 
-                alt="Natural hair oil ingredients including coconut, argan, and herbs" 
+                src="/assets/generated/IMG-20260221-WA0003(2)-1-no-price.dim_800x800.jpg" 
+                alt="Kesh Amrit authentic product bottle" 
                 className="w-full h-auto object-cover"
               />
             </div>
@@ -43,36 +58,100 @@ export function AboutSection() {
           {/* Content */}
           <div className="order-1 lg:order-2 space-y-8">
             <div className="space-y-4">
-              <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                Nature's Gift for Your Hair
+              <div className="flex justify-start lg:justify-center mb-6">
+                <img 
+                  src="/assets/generated/lotus-icon.dim_150x150.png" 
+                  alt="" 
+                  className="h-16 w-16 object-contain"
+                />
+              </div>
+              <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-brown-dark">
+                Ancient Wisdom, Modern Care
               </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                At Pure Essence, we believe in the power of nature. Our hair oils are 
-                carefully formulated using time-honored recipes and the finest organic 
-                ingredients sourced from around the world.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Each bottle is a blend of precious oils like coconut, argan, and jojoba, 
-                enriched with botanical extracts that have nourished hair for centuries. 
-                We never compromise on quality or purity.
+              <p className="text-lg text-brown-dark/80 leading-relaxed">
+                Kesh Amrit is a premium Ayurvedic hair oil crafted with 100% Virgin Coconut Oil, 
+                Castor Oil, Vitamin E, and a blend of essential Ayurvedic herbs. Our authentic 
+                formula is free from mineral oil, parabens, and artificial colors.
               </p>
             </div>
 
+            {/* Key Ingredients */}
+            <div className="space-y-4">
+              <h3 className="font-display text-2xl font-semibold text-brown-dark">Key Ingredients</h3>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="flex items-center gap-2">
+                  <img 
+                    src="/assets/generated/lotus-icon.dim_150x150.png" 
+                    alt="" 
+                    className="h-5 w-5 object-contain"
+                  />
+                  <span className="text-brown-dark/90">Virgin Coconut Oil</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <img 
+                    src="/assets/generated/lotus-icon.dim_150x150.png" 
+                    alt="" 
+                    className="h-5 w-5 object-contain"
+                  />
+                  <span className="text-brown-dark/90">Castor Oil</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <img 
+                    src="/assets/generated/lotus-icon.dim_150x150.png" 
+                    alt="" 
+                    className="h-5 w-5 object-contain"
+                  />
+                  <span className="text-brown-dark/90">Vitamin E</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <img 
+                    src="/assets/generated/lotus-icon.dim_150x150.png" 
+                    alt="" 
+                    className="h-5 w-5 object-contain"
+                  />
+                  <span className="text-brown-dark/90">Ayurvedic Herbs</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Free From */}
+            <div className="space-y-4">
+              <h3 className="font-display text-2xl font-semibold text-brown-dark">Free From</h3>
+              <div className="flex flex-wrap gap-3">
+                <span className="px-4 py-2 rounded-full bg-green-light/20 border border-green-dark/30 text-sm font-medium text-green-dark">
+                  No Mineral Oil
+                </span>
+                <span className="px-4 py-2 rounded-full bg-green-light/20 border border-green-dark/30 text-sm font-medium text-green-dark">
+                  No Parabens
+                </span>
+                <span className="px-4 py-2 rounded-full bg-green-light/20 border border-green-dark/30 text-sm font-medium text-green-dark">
+                  No Artificial Colors
+                </span>
+              </div>
+            </div>
+
             {/* Benefits Grid */}
-            <div className="grid sm:grid-cols-2 gap-6 pt-4">
-              {benefits.map((benefit, index) => (
-                <Card key={index} className="border-border/50 bg-card/50 backdrop-blur-sm">
-                  <CardContent className="p-6 space-y-3">
-                    <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <benefit.icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <h3 className="font-semibold text-lg">{benefit.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {benefit.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
+            <div className="space-y-4">
+              <h3 className="font-display text-2xl font-semibold text-brown-dark">Benefits</h3>
+              <div className="grid gap-4">
+                {benefits.map((benefit, index) => (
+                  <Card key={index} className="border-2 border-gold-dark/30 bg-cream-dark/50 vintage-frame">
+                    <CardContent className="p-4">
+                      <div className="flex items-start gap-3">
+                        <img 
+                          src="/assets/generated/lotus-icon.dim_150x150.png" 
+                          alt="" 
+                          className="h-6 w-6 object-contain mt-1 flex-shrink-0"
+                        />
+                        <div>
+                          <h4 className="font-semibold text-brown-dark mb-1">{benefit.title}</h4>
+                          <p className="text-sm text-brown-dark/80">{benefit.description}</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -80,4 +159,3 @@ export function AboutSection() {
     </section>
   );
 }
-

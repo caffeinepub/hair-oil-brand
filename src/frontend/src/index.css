@@ -4,66 +4,85 @@
 
 @layer base {
     :root {
-        --radius: 0.75rem;
-        /* Warm cream background */
-        --background: 0.97 0.015 75;
-        --foreground: 0.25 0.02 60;
-        /* Soft white cards */
-        --card: 0.99 0.01 75;
-        --card-foreground: 0.25 0.02 60;
-        --popover: 0.99 0.01 75;
-        --popover-foreground: 0.25 0.02 60;
-        /* Deep forest green primary */
-        --primary: 0.42 0.08 155;
-        --primary-foreground: 0.98 0.01 75;
-        /* Warm gold secondary */
-        --secondary: 0.88 0.12 85;
-        --secondary-foreground: 0.30 0.03 65;
-        /* Soft sage muted */
-        --muted: 0.92 0.02 140;
-        --muted-foreground: 0.50 0.03 150;
-        /* Light gold accent */
-        --accent: 0.90 0.10 80;
-        --accent-foreground: 0.30 0.03 65;
+        --radius: 0.5rem;
+        /* Warm cream backgrounds - authentic Ayurvedic palette */
+        --background: 0.96 0.02 65;
+        --foreground: 0.25 0.04 45;
+        /* Cream card backgrounds */
+        --card: 0.98 0.015 70;
+        --card-foreground: 0.25 0.04 45;
+        --popover: 0.98 0.015 70;
+        --popover-foreground: 0.25 0.04 45;
+        /* Rich gold primary - traditional ornate gold */
+        --primary: 0.75 0.15 75;
+        --primary-foreground: 0.20 0.04 45;
+        /* Warm brown secondary */
+        --secondary: 0.55 0.08 55;
+        --secondary-foreground: 0.98 0.015 70;
+        /* Light cream muted */
+        --muted: 0.93 0.02 65;
+        --muted-foreground: 0.45 0.04 50;
+        /* Warm gold accent */
+        --accent: 0.82 0.12 70;
+        --accent-foreground: 0.25 0.04 45;
         /* Soft terracotta destructive */
         --destructive: 0.60 0.18 35;
-        --destructive-foreground: 0.98 0.01 75;
-        /* Subtle borders */
-        --border: 0.88 0.02 75;
-        --input: 0.88 0.02 75;
-        --ring: 0.42 0.08 155;
-        --chart-1: 0.42 0.08 155;
-        --chart-2: 0.88 0.12 85;
-        --chart-3: 0.65 0.10 120;
-        --chart-4: 0.75 0.08 95;
-        --chart-5: 0.55 0.06 170;
+        --destructive-foreground: 0.98 0.015 70;
+        /* Gold borders */
+        --border: 0.80 0.10 70;
+        --input: 0.80 0.10 70;
+        --ring: 0.75 0.15 75;
+        /* Custom colors for Kesh Amrit branding */
+        --cream: 0.96 0.02 65;
+        --cream-dark: 0.92 0.025 65;
+        --gold: 0.82 0.12 70;
+        --gold-dark: 0.75 0.15 75;
+        --brown: 0.45 0.06 50;
+        --brown-dark: 0.30 0.06 45;
+        --brown-light: 0.65 0.05 55;
+        --green-light: 0.70 0.10 140;
+        --green-dark: 0.40 0.12 145;
+        --chart-1: 0.75 0.15 75;
+        --chart-2: 0.55 0.08 55;
+        --chart-3: 0.70 0.10 140;
+        --chart-4: 0.82 0.12 70;
+        --chart-5: 0.45 0.06 50;
     }
 
     .dark {
-        --background: 0.18 0.02 155;
-        --foreground: 0.95 0.01 75;
-        --card: 0.22 0.02 155;
-        --card-foreground: 0.95 0.01 75;
-        --popover: 0.22 0.02 155;
-        --popover-foreground: 0.95 0.01 75;
-        --primary: 0.75 0.10 140;
-        --primary-foreground: 0.20 0.02 155;
-        --secondary: 0.30 0.03 155;
-        --secondary-foreground: 0.95 0.01 75;
-        --muted: 0.28 0.02 155;
-        --muted-foreground: 0.70 0.02 140;
-        --accent: 0.88 0.12 85;
-        --accent-foreground: 0.20 0.02 155;
+        --background: 0.20 0.03 45;
+        --foreground: 0.95 0.015 70;
+        --card: 0.25 0.03 45;
+        --card-foreground: 0.95 0.015 70;
+        --popover: 0.25 0.03 45;
+        --popover-foreground: 0.95 0.015 70;
+        --primary: 0.82 0.12 70;
+        --primary-foreground: 0.20 0.03 45;
+        --secondary: 0.35 0.04 50;
+        --secondary-foreground: 0.95 0.015 70;
+        --muted: 0.30 0.03 45;
+        --muted-foreground: 0.70 0.04 60;
+        --accent: 0.75 0.15 75;
+        --accent-foreground: 0.20 0.03 45;
         --destructive: 0.65 0.18 35;
-        --destructive-foreground: 0.95 0.01 75;
-        --border: 0.30 0.02 155;
-        --input: 0.30 0.02 155;
-        --ring: 0.75 0.10 140;
-        --chart-1: 0.75 0.10 140;
-        --chart-2: 0.88 0.12 85;
-        --chart-3: 0.65 0.10 120;
-        --chart-4: 0.75 0.08 95;
-        --chart-5: 0.55 0.06 170;
+        --destructive-foreground: 0.95 0.015 70;
+        --border: 0.35 0.04 50;
+        --input: 0.35 0.04 50;
+        --ring: 0.82 0.12 70;
+        --cream: 0.25 0.03 45;
+        --cream-dark: 0.20 0.03 45;
+        --gold: 0.82 0.12 70;
+        --gold-dark: 0.75 0.15 75;
+        --brown: 0.70 0.04 60;
+        --brown-dark: 0.85 0.02 65;
+        --brown-light: 0.50 0.04 55;
+        --green-light: 0.70 0.10 140;
+        --green-dark: 0.60 0.12 145;
+        --chart-1: 0.82 0.12 70;
+        --chart-2: 0.55 0.08 55;
+        --chart-3: 0.70 0.10 140;
+        --chart-4: 0.75 0.15 75;
+        --chart-5: 0.45 0.06 50;
     }
 
     * {
@@ -79,5 +98,57 @@
     .text-balance {
         text-wrap: balance;
     }
+    
+    /* Ornate border decorations */
+    .ornate-border-top {
+        position: relative;
+    }
+    
+    .ornate-border-top::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, 
+            transparent 0%, 
+            oklch(var(--gold-dark)) 20%, 
+            oklch(var(--gold-dark)) 80%, 
+            transparent 100%);
+    }
+    
+    .ornate-border-bottom {
+        position: relative;
+    }
+    
+    .ornate-border-bottom::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, 
+            transparent 0%, 
+            oklch(var(--gold-dark)) 20%, 
+            oklch(var(--gold-dark)) 80%, 
+            transparent 100%);
+    }
+    
+    /* Vintage frame effect */
+    .vintage-frame {
+        position: relative;
+        box-shadow: 
+            inset 0 1px 0 0 oklch(var(--gold) / 0.3),
+            0 2px 8px -2px oklch(var(--brown-dark) / 0.15);
+    }
+    
+    .vintage-frame-thick {
+        position: relative;
+        box-shadow: 
+            inset 0 2px 0 0 oklch(var(--gold) / 0.4),
+            inset 0 -2px 0 0 oklch(var(--brown-dark) / 0.2),
+            0 4px 16px -4px oklch(var(--brown-dark) / 0.2);
+    }
 }
-

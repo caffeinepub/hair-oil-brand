@@ -1,108 +1,108 @@
+import Time "mo:core/Time";
 import Map "mo:core/Map";
-import Array "mo:core/Array";
-import Text "mo:core/Text";
-import Runtime "mo:core/Runtime";
-import Iter "mo:core/Iter";
 import Nat "mo:core/Nat";
-import Order "mo:core/Order";
+import Array "mo:core/Array";
+
+import MixinStorage "blob-storage/Mixin";
+
 
 actor {
-  // Product type
-  type Product = {
-    id : Nat;
-    name : Text;
-    description : Text;
-    price : Nat;
-    imageUrl : Text;
+  public type ProductSize = {
+    #small;
+    #medium;
+    #large;
   };
 
-  // Product module for comparison
-  module Product {
-    public func compare(p1 : Product, p2 : Product) : Order.Order {
-      Nat.compare(p1.id, p2.id);
-    };
-  };
-
-  // Testimonial type
-  type Testimonial = {
-    id : Nat;
+  public type Order = {
+    orderId : Nat;
     customerName : Text;
-    review : Text;
+    customerAddress : Text;
+    contactNumber : Text;
+    productSize : ProductSize;
+    quantity : Nat;
+    totalPrice : Nat;
+    timestamp : Time.Time;
+    isBOGO : Bool;
   };
 
-  // Testimonial module for comparison
-  module Testimonial {
-    public func compare(t1 : Testimonial, t2 : Testimonial) : Order.Order {
-      Nat.compare(t1.id, t2.id);
+  let priceSmall = 450;
+  let priceMedium = 800;
+  let priceLarge = 1400;
+
+  let bogoLimit = 25;
+  var bogoCount = 0;
+
+  let orders = Map.empty<Nat, Order>();
+  var orderCounter = 0;
+
+  include MixinStorage();
+
+  public shared ({ caller }) func addOrder(
+    customerName : Text,
+    customerAddress : Text,
+    contactNumber : Text,
+    productSize : ProductSize,
+    quantity : Nat,
+  ) : async Nat {
+    let price = switch (productSize) {
+      case (#small) { priceSmall };
+      case (#medium) { priceMedium };
+      case (#large) { priceLarge };
     };
-  };
 
-  // Contact type
-  type Contact = {
-    id : Nat;
-    name : Text;
-    email : Text;
-    message : Text;
-  };
+    let isBOGO = bogoCount < bogoLimit;
+    let finalQuantity = if (isBOGO) { quantity * 2 } else { quantity };
+    let totalPrice = price * quantity;
 
-  // Initialize empty Maps
-  let products = Map.empty<Nat, Product>();
-  let testimonials = Map.empty<Nat, Testimonial>();
-  let contacts = Map.empty<Nat, Contact>();
-
-  // Counters for unique IDs
-  var productCounter = 0;
-  var testimonialCounter = 0;
-  var contactCounter = 0;
-
-  // Add new product
-  public shared ({ caller }) func addProduct(name : Text, description : Text, price : Nat, imageUrl : Text) : async () {
-    let product = {
-      id = productCounter;
-      name;
-      description;
-      price;
-      imageUrl;
-    };
-    products.add(productCounter, product);
-    productCounter += 1;
-  };
-
-  // Get all products
-  public query ({ caller }) func getProducts() : async [Product] {
-    products.values().toArray().sort();
-  };
-
-  // Add new testimonial
-  public shared ({ caller }) func addTestimonial(customerName : Text, review : Text) : async () {
-    let testimonial = {
-      id = testimonialCounter;
+    let order : Order = {
+      orderId = orderCounter;
       customerName;
-      review;
+      customerAddress;
+      contactNumber;
+      productSize;
+      quantity = finalQuantity;
+      totalPrice;
+      timestamp = Time.now();
+      isBOGO;
     };
-    testimonials.add(testimonialCounter, testimonial);
-    testimonialCounter += 1;
-  };
 
-  // Get all testimonials
-  public query ({ caller }) func getTestimonials() : async [Testimonial] {
-    testimonials.values().toArray().sort();
-  };
+    orders.add(orderCounter, order);
+    orderCounter += 1;
 
-  // Add new contact
-  public shared ({ caller }) func addContact(name : Text, email : Text, message : Text) : async () {
-    let contact = {
-      id = contactCounter;
-      name;
-      email;
-      message;
+    if (isBOGO) {
+      bogoCount += 1;
     };
-    contacts.add(contactCounter, contact);
-    contactCounter += 1;
+
+    order.orderId;
   };
 
-  // Get all contacts
-  public query ({ caller }) func getContacts() : async [Contact] {
-    contacts.values().toArray();
+  public query ({ caller }) func getOrder(orderId : Nat) : async ?Order {
+    orders.get(orderId);
+  };
+
+  public query ({ caller }) func getAllOrders() : async [Order] {
+    orders.values().toArray();
+  };
+
+  public query ({ caller }) func getBOGOStatus() : async {
+    remaining : Nat;
+    bogoLimit : Nat;
+  } {
+    {
+      remaining = bogoLimit - bogoCount;
+      bogoLimit;
+    };
+  };
+
+  public query ({ caller }) func getProductPrices() : async {
+    small : Nat;
+    medium : Nat;
+    large : Nat;
+  } {
+    {
+      small = priceSmall;
+      medium = priceMedium;
+      large = priceLarge;
+    };
   };
 };

@@ -8,63 +8,169 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
-export const Contact = IDL.Record({
-  'id' : IDL.Nat,
-  'name' : IDL.Text,
-  'email' : IDL.Text,
-  'message' : IDL.Text,
+export const _CaffeineStorageCreateCertificateResult = IDL.Record({
+  'method' : IDL.Text,
+  'blob_hash' : IDL.Text,
 });
-export const Product = IDL.Record({
-  'id' : IDL.Nat,
-  'name' : IDL.Text,
-  'description' : IDL.Text,
-  'imageUrl' : IDL.Text,
-  'price' : IDL.Nat,
+export const _CaffeineStorageRefillInformation = IDL.Record({
+  'proposed_top_up_amount' : IDL.Opt(IDL.Nat),
 });
-export const Testimonial = IDL.Record({
-  'id' : IDL.Nat,
+export const _CaffeineStorageRefillResult = IDL.Record({
+  'success' : IDL.Opt(IDL.Bool),
+  'topped_up_amount' : IDL.Opt(IDL.Nat),
+});
+export const ProductSize = IDL.Variant({
+  'large' : IDL.Null,
+  'small' : IDL.Null,
+  'medium' : IDL.Null,
+});
+export const Time = IDL.Int;
+export const Order = IDL.Record({
   'customerName' : IDL.Text,
-  'review' : IDL.Text,
+  'isBOGO' : IDL.Bool,
+  'productSize' : ProductSize,
+  'orderId' : IDL.Nat,
+  'customerAddress' : IDL.Text,
+  'timestamp' : Time,
+  'quantity' : IDL.Nat,
+  'contactNumber' : IDL.Text,
+  'totalPrice' : IDL.Nat,
 });
 
 export const idlService = IDL.Service({
-  'addContact' : IDL.Func([IDL.Text, IDL.Text, IDL.Text], [], []),
-  'addProduct' : IDL.Func([IDL.Text, IDL.Text, IDL.Nat, IDL.Text], [], []),
-  'addTestimonial' : IDL.Func([IDL.Text, IDL.Text], [], []),
-  'getContacts' : IDL.Func([], [IDL.Vec(Contact)], ['query']),
-  'getProducts' : IDL.Func([], [IDL.Vec(Product)], ['query']),
-  'getTestimonials' : IDL.Func([], [IDL.Vec(Testimonial)], ['query']),
+  '_caffeineStorageBlobIsLive' : IDL.Func(
+      [IDL.Vec(IDL.Nat8)],
+      [IDL.Bool],
+      ['query'],
+    ),
+  '_caffeineStorageBlobsToDelete' : IDL.Func(
+      [],
+      [IDL.Vec(IDL.Vec(IDL.Nat8))],
+      ['query'],
+    ),
+  '_caffeineStorageConfirmBlobDeletion' : IDL.Func(
+      [IDL.Vec(IDL.Vec(IDL.Nat8))],
+      [],
+      [],
+    ),
+  '_caffeineStorageCreateCertificate' : IDL.Func(
+      [IDL.Text],
+      [_CaffeineStorageCreateCertificateResult],
+      [],
+    ),
+  '_caffeineStorageRefillCashier' : IDL.Func(
+      [IDL.Opt(_CaffeineStorageRefillInformation)],
+      [_CaffeineStorageRefillResult],
+      [],
+    ),
+  '_caffeineStorageUpdateGatewayPrincipals' : IDL.Func([], [], []),
+  'addOrder' : IDL.Func(
+      [IDL.Text, IDL.Text, IDL.Text, ProductSize, IDL.Nat],
+      [IDL.Nat],
+      [],
+    ),
+  'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
+  'getBOGOStatus' : IDL.Func(
+      [],
+      [IDL.Record({ 'bogoLimit' : IDL.Nat, 'remaining' : IDL.Nat })],
+      ['query'],
+    ),
+  'getOrder' : IDL.Func([IDL.Nat], [IDL.Opt(Order)], ['query']),
+  'getProductPrices' : IDL.Func(
+      [],
+      [
+        IDL.Record({
+          'large' : IDL.Nat,
+          'small' : IDL.Nat,
+          'medium' : IDL.Nat,
+        }),
+      ],
+      ['query'],
+    ),
 });
 
 export const idlInitArgs = [];
 
 export const idlFactory = ({ IDL }) => {
-  const Contact = IDL.Record({
-    'id' : IDL.Nat,
-    'name' : IDL.Text,
-    'email' : IDL.Text,
-    'message' : IDL.Text,
+  const _CaffeineStorageCreateCertificateResult = IDL.Record({
+    'method' : IDL.Text,
+    'blob_hash' : IDL.Text,
   });
-  const Product = IDL.Record({
-    'id' : IDL.Nat,
-    'name' : IDL.Text,
-    'description' : IDL.Text,
-    'imageUrl' : IDL.Text,
-    'price' : IDL.Nat,
+  const _CaffeineStorageRefillInformation = IDL.Record({
+    'proposed_top_up_amount' : IDL.Opt(IDL.Nat),
   });
-  const Testimonial = IDL.Record({
-    'id' : IDL.Nat,
+  const _CaffeineStorageRefillResult = IDL.Record({
+    'success' : IDL.Opt(IDL.Bool),
+    'topped_up_amount' : IDL.Opt(IDL.Nat),
+  });
+  const ProductSize = IDL.Variant({
+    'large' : IDL.Null,
+    'small' : IDL.Null,
+    'medium' : IDL.Null,
+  });
+  const Time = IDL.Int;
+  const Order = IDL.Record({
     'customerName' : IDL.Text,
-    'review' : IDL.Text,
+    'isBOGO' : IDL.Bool,
+    'productSize' : ProductSize,
+    'orderId' : IDL.Nat,
+    'customerAddress' : IDL.Text,
+    'timestamp' : Time,
+    'quantity' : IDL.Nat,
+    'contactNumber' : IDL.Text,
+    'totalPrice' : IDL.Nat,
   });
   
   return IDL.Service({
-    'addContact' : IDL.Func([IDL.Text, IDL.Text, IDL.Text], [], []),
-    'addProduct' : IDL.Func([IDL.Text, IDL.Text, IDL.Nat, IDL.Text], [], []),
-    'addTestimonial' : IDL.Func([IDL.Text, IDL.Text], [], []),
-    'getContacts' : IDL.Func([], [IDL.Vec(Contact)], ['query']),
-    'getProducts' : IDL.Func([], [IDL.Vec(Product)], ['query']),
-    'getTestimonials' : IDL.Func([], [IDL.Vec(Testimonial)], ['query']),
+    '_caffeineStorageBlobIsLive' : IDL.Func(
+        [IDL.Vec(IDL.Nat8)],
+        [IDL.Bool],
+        ['query'],
+      ),
+    '_caffeineStorageBlobsToDelete' : IDL.Func(
+        [],
+        [IDL.Vec(IDL.Vec(IDL.Nat8))],
+        ['query'],
+      ),
+    '_caffeineStorageConfirmBlobDeletion' : IDL.Func(
+        [IDL.Vec(IDL.Vec(IDL.Nat8))],
+        [],
+        [],
+      ),
+    '_caffeineStorageCreateCertificate' : IDL.Func(
+        [IDL.Text],
+        [_CaffeineStorageCreateCertificateResult],
+        [],
+      ),
+    '_caffeineStorageRefillCashier' : IDL.Func(
+        [IDL.Opt(_CaffeineStorageRefillInformation)],
+        [_CaffeineStorageRefillResult],
+        [],
+      ),
+    '_caffeineStorageUpdateGatewayPrincipals' : IDL.Func([], [], []),
+    'addOrder' : IDL.Func(
+        [IDL.Text, IDL.Text, IDL.Text, ProductSize, IDL.Nat],
+        [IDL.Nat],
+        [],
+      ),
+    'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
+    'getBOGOStatus' : IDL.Func(
+        [],
+        [IDL.Record({ 'bogoLimit' : IDL.Nat, 'remaining' : IDL.Nat })],
+        ['query'],
+      ),
+    'getOrder' : IDL.Func([IDL.Nat], [IDL.Opt(Order)], ['query']),
+    'getProductPrices' : IDL.Func(
+        [],
+        [
+          IDL.Record({
+            'large' : IDL.Nat,
+            'small' : IDL.Nat,
+            'medium' : IDL.Nat,
+          }),
+        ],
+        ['query'],
+      ),
   });
 };
 

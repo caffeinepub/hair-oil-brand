@@ -1,17 +1,20 @@
 import { useQuery } from '@tanstack/react-query';
-import { useActor } from './useActor';
-import type { Testimonial } from '../backend';
+
+// Mock Testimonial type since backend no longer has testimonials
+interface Testimonial {
+  id: bigint;
+  customerName: string;
+  review: string;
+}
 
 export function useTestimonials() {
-  const { actor, isFetching } = useActor();
-
   return useQuery<Testimonial[]>({
     queryKey: ['testimonials'],
     queryFn: async () => {
-      if (!actor) return [];
-      return actor.getTestimonials();
+      // Return empty array since backend no longer has testimonial management
+      // The UI will show a placeholder message
+      return [];
     },
-    enabled: !!actor && !isFetching,
+    enabled: true,
   });
 }
-

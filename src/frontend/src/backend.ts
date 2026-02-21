@@ -89,118 +89,326 @@ export class ExternalBlob {
         return this;
     }
 }
-export interface Contact {
-    id: bigint;
-    name: string;
-    email: string;
-    message: string;
+export interface _CaffeineStorageCreateCertificateResult {
+    method: string;
+    blob_hash: string;
 }
-export interface Product {
-    id: bigint;
-    name: string;
-    description: string;
-    imageUrl: string;
-    price: bigint;
-}
-export interface Testimonial {
-    id: bigint;
+export type Time = bigint;
+export interface Order {
     customerName: string;
-    review: string;
+    isBOGO: boolean;
+    productSize: ProductSize;
+    orderId: bigint;
+    customerAddress: string;
+    timestamp: Time;
+    quantity: bigint;
+    contactNumber: string;
+    totalPrice: bigint;
+}
+export interface _CaffeineStorageRefillResult {
+    success?: boolean;
+    topped_up_amount?: bigint;
+}
+export interface _CaffeineStorageRefillInformation {
+    proposed_top_up_amount?: bigint;
+}
+export enum ProductSize {
+    large = "large",
+    small = "small",
+    medium = "medium"
 }
 export interface backendInterface {
-    addContact(name: string, email: string, message: string): Promise<void>;
-    addProduct(name: string, description: string, price: bigint, imageUrl: string): Promise<void>;
-    addTestimonial(customerName: string, review: string): Promise<void>;
-    getContacts(): Promise<Array<Contact>>;
-    getProducts(): Promise<Array<Product>>;
-    getTestimonials(): Promise<Array<Testimonial>>;
+    _caffeineStorageBlobIsLive(hash: Uint8Array): Promise<boolean>;
+    _caffeineStorageBlobsToDelete(): Promise<Array<Uint8Array>>;
+    _caffeineStorageConfirmBlobDeletion(blobs: Array<Uint8Array>): Promise<void>;
+    _caffeineStorageCreateCertificate(blobHash: string): Promise<_CaffeineStorageCreateCertificateResult>;
+    _caffeineStorageRefillCashier(refillInformation: _CaffeineStorageRefillInformation | null): Promise<_CaffeineStorageRefillResult>;
+    _caffeineStorageUpdateGatewayPrincipals(): Promise<void>;
+    addOrder(customerName: string, customerAddress: string, contactNumber: string, productSize: ProductSize, quantity: bigint): Promise<bigint>;
+    getAllOrders(): Promise<Array<Order>>;
+    getBOGOStatus(): Promise<{
+        bogoLimit: bigint;
+        remaining: bigint;
+    }>;
+    getOrder(orderId: bigint): Promise<Order | null>;
+    getProductPrices(): Promise<{
+        large: bigint;
+        small: bigint;
+        medium: bigint;
+    }>;
 }
+import type { Order as _Order, ProductSize as _ProductSize, Time as _Time, _CaffeineStorageRefillInformation as __CaffeineStorageRefillInformation, _CaffeineStorageRefillResult as __CaffeineStorageRefillResult } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
-    async addContact(arg0: string, arg1: string, arg2: string): Promise<void> {
+    async _caffeineStorageBlobIsLive(arg0: Uint8Array): Promise<boolean> {
         if (this.processError) {
             try {
-                const result = await this.actor.addContact(arg0, arg1, arg2);
+                const result = await this.actor._caffeineStorageBlobIsLive(arg0);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.addContact(arg0, arg1, arg2);
+            const result = await this.actor._caffeineStorageBlobIsLive(arg0);
             return result;
         }
     }
-    async addProduct(arg0: string, arg1: string, arg2: bigint, arg3: string): Promise<void> {
+    async _caffeineStorageBlobsToDelete(): Promise<Array<Uint8Array>> {
         if (this.processError) {
             try {
-                const result = await this.actor.addProduct(arg0, arg1, arg2, arg3);
+                const result = await this.actor._caffeineStorageBlobsToDelete();
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.addProduct(arg0, arg1, arg2, arg3);
+            const result = await this.actor._caffeineStorageBlobsToDelete();
             return result;
         }
     }
-    async addTestimonial(arg0: string, arg1: string): Promise<void> {
+    async _caffeineStorageConfirmBlobDeletion(arg0: Array<Uint8Array>): Promise<void> {
         if (this.processError) {
             try {
-                const result = await this.actor.addTestimonial(arg0, arg1);
+                const result = await this.actor._caffeineStorageConfirmBlobDeletion(arg0);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.addTestimonial(arg0, arg1);
+            const result = await this.actor._caffeineStorageConfirmBlobDeletion(arg0);
             return result;
         }
     }
-    async getContacts(): Promise<Array<Contact>> {
+    async _caffeineStorageCreateCertificate(arg0: string): Promise<_CaffeineStorageCreateCertificateResult> {
         if (this.processError) {
             try {
-                const result = await this.actor.getContacts();
+                const result = await this.actor._caffeineStorageCreateCertificate(arg0);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.getContacts();
+            const result = await this.actor._caffeineStorageCreateCertificate(arg0);
             return result;
         }
     }
-    async getProducts(): Promise<Array<Product>> {
+    async _caffeineStorageRefillCashier(arg0: _CaffeineStorageRefillInformation | null): Promise<_CaffeineStorageRefillResult> {
         if (this.processError) {
             try {
-                const result = await this.actor.getProducts();
+                const result = await this.actor._caffeineStorageRefillCashier(to_candid_opt_n1(this._uploadFile, this._downloadFile, arg0));
+                return from_candid__CaffeineStorageRefillResult_n4(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor._caffeineStorageRefillCashier(to_candid_opt_n1(this._uploadFile, this._downloadFile, arg0));
+            return from_candid__CaffeineStorageRefillResult_n4(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async _caffeineStorageUpdateGatewayPrincipals(): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor._caffeineStorageUpdateGatewayPrincipals();
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.getProducts();
+            const result = await this.actor._caffeineStorageUpdateGatewayPrincipals();
             return result;
         }
     }
-    async getTestimonials(): Promise<Array<Testimonial>> {
+    async addOrder(arg0: string, arg1: string, arg2: string, arg3: ProductSize, arg4: bigint): Promise<bigint> {
         if (this.processError) {
             try {
-                const result = await this.actor.getTestimonials();
+                const result = await this.actor.addOrder(arg0, arg1, arg2, to_candid_ProductSize_n8(this._uploadFile, this._downloadFile, arg3), arg4);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.getTestimonials();
+            const result = await this.actor.addOrder(arg0, arg1, arg2, to_candid_ProductSize_n8(this._uploadFile, this._downloadFile, arg3), arg4);
             return result;
         }
     }
+    async getAllOrders(): Promise<Array<Order>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getAllOrders();
+                return from_candid_vec_n10(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getAllOrders();
+            return from_candid_vec_n10(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async getBOGOStatus(): Promise<{
+        bogoLimit: bigint;
+        remaining: bigint;
+    }> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getBOGOStatus();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getBOGOStatus();
+            return result;
+        }
+    }
+    async getOrder(arg0: bigint): Promise<Order | null> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getOrder(arg0);
+                return from_candid_opt_n15(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getOrder(arg0);
+            return from_candid_opt_n15(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async getProductPrices(): Promise<{
+        large: bigint;
+        small: bigint;
+        medium: bigint;
+    }> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getProductPrices();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getProductPrices();
+            return result;
+        }
+    }
+}
+function from_candid_Order_n11(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Order): Order {
+    return from_candid_record_n12(_uploadFile, _downloadFile, value);
+}
+function from_candid_ProductSize_n13(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ProductSize): ProductSize {
+    return from_candid_variant_n14(_uploadFile, _downloadFile, value);
+}
+function from_candid__CaffeineStorageRefillResult_n4(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: __CaffeineStorageRefillResult): _CaffeineStorageRefillResult {
+    return from_candid_record_n5(_uploadFile, _downloadFile, value);
+}
+function from_candid_opt_n15(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Order]): Order | null {
+    return value.length === 0 ? null : from_candid_Order_n11(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n6(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [boolean]): boolean | null {
+    return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n7(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [bigint]): bigint | null {
+    return value.length === 0 ? null : value[0];
+}
+function from_candid_record_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    customerName: string;
+    isBOGO: boolean;
+    productSize: _ProductSize;
+    orderId: bigint;
+    customerAddress: string;
+    timestamp: _Time;
+    quantity: bigint;
+    contactNumber: string;
+    totalPrice: bigint;
+}): {
+    customerName: string;
+    isBOGO: boolean;
+    productSize: ProductSize;
+    orderId: bigint;
+    customerAddress: string;
+    timestamp: Time;
+    quantity: bigint;
+    contactNumber: string;
+    totalPrice: bigint;
+} {
+    return {
+        customerName: value.customerName,
+        isBOGO: value.isBOGO,
+        productSize: from_candid_ProductSize_n13(_uploadFile, _downloadFile, value.productSize),
+        orderId: value.orderId,
+        customerAddress: value.customerAddress,
+        timestamp: value.timestamp,
+        quantity: value.quantity,
+        contactNumber: value.contactNumber,
+        totalPrice: value.totalPrice
+    };
+}
+function from_candid_record_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    success: [] | [boolean];
+    topped_up_amount: [] | [bigint];
+}): {
+    success?: boolean;
+    topped_up_amount?: bigint;
+} {
+    return {
+        success: record_opt_to_undefined(from_candid_opt_n6(_uploadFile, _downloadFile, value.success)),
+        topped_up_amount: record_opt_to_undefined(from_candid_opt_n7(_uploadFile, _downloadFile, value.topped_up_amount))
+    };
+}
+function from_candid_variant_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    large: null;
+} | {
+    small: null;
+} | {
+    medium: null;
+}): ProductSize {
+    return "large" in value ? ProductSize.large : "small" in value ? ProductSize.small : "medium" in value ? ProductSize.medium : value;
+}
+function from_candid_vec_n10(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Order>): Array<Order> {
+    return value.map((x)=>from_candid_Order_n11(_uploadFile, _downloadFile, x));
+}
+function to_candid_ProductSize_n8(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ProductSize): _ProductSize {
+    return to_candid_variant_n9(_uploadFile, _downloadFile, value);
+}
+function to_candid__CaffeineStorageRefillInformation_n2(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CaffeineStorageRefillInformation): __CaffeineStorageRefillInformation {
+    return to_candid_record_n3(_uploadFile, _downloadFile, value);
+}
+function to_candid_opt_n1(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _CaffeineStorageRefillInformation | null): [] | [__CaffeineStorageRefillInformation] {
+    return value === null ? candid_none() : candid_some(to_candid__CaffeineStorageRefillInformation_n2(_uploadFile, _downloadFile, value));
+}
+function to_candid_record_n3(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    proposed_top_up_amount?: bigint;
+}): {
+    proposed_top_up_amount: [] | [bigint];
+} {
+    return {
+        proposed_top_up_amount: value.proposed_top_up_amount ? candid_some(value.proposed_top_up_amount) : candid_none()
+    };
+}
+function to_candid_variant_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ProductSize): {
+    large: null;
+} | {
+    small: null;
+} | {
+    medium: null;
+} {
+    return value == ProductSize.large ? {
+        large: null
+    } : value == ProductSize.small ? {
+        small: null
+    } : value == ProductSize.medium ? {
+        medium: null
+    } : value;
 }
 export interface CreateActorOptions {
     agent?: Agent;

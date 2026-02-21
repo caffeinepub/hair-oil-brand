@@ -7,29 +7,34 @@ export interface None {
     __kind__: "None";
 }
 export type Option<T> = Some<T> | None;
-export interface Contact {
-    id: bigint;
-    name: string;
-    email: string;
-    message: string;
-}
-export interface Product {
-    id: bigint;
-    name: string;
-    description: string;
-    imageUrl: string;
-    price: bigint;
-}
-export interface Testimonial {
-    id: bigint;
+export type Time = bigint;
+export interface Order {
     customerName: string;
-    review: string;
+    isBOGO: boolean;
+    productSize: ProductSize;
+    orderId: bigint;
+    customerAddress: string;
+    timestamp: Time;
+    quantity: bigint;
+    contactNumber: string;
+    totalPrice: bigint;
+}
+export enum ProductSize {
+    large = "large",
+    small = "small",
+    medium = "medium"
 }
 export interface backendInterface {
-    addContact(name: string, email: string, message: string): Promise<void>;
-    addProduct(name: string, description: string, price: bigint, imageUrl: string): Promise<void>;
-    addTestimonial(customerName: string, review: string): Promise<void>;
-    getContacts(): Promise<Array<Contact>>;
-    getProducts(): Promise<Array<Product>>;
-    getTestimonials(): Promise<Array<Testimonial>>;
+    addOrder(customerName: string, customerAddress: string, contactNumber: string, productSize: ProductSize, quantity: bigint): Promise<bigint>;
+    getAllOrders(): Promise<Array<Order>>;
+    getBOGOStatus(): Promise<{
+        bogoLimit: bigint;
+        remaining: bigint;
+    }>;
+    getOrder(orderId: bigint): Promise<Order | null>;
+    getProductPrices(): Promise<{
+        large: bigint;
+        small: bigint;
+        medium: bigint;
+    }>;
 }

@@ -10,31 +10,62 @@ import type { ActorMethod } from '@icp-sdk/core/agent';
 import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
-export interface Contact {
-  'id' : bigint,
-  'name' : string,
-  'email' : string,
-  'message' : string,
-}
-export interface Product {
-  'id' : bigint,
-  'name' : string,
-  'description' : string,
-  'imageUrl' : string,
-  'price' : bigint,
-}
-export interface Testimonial {
-  'id' : bigint,
+export interface Order {
   'customerName' : string,
-  'review' : string,
+  'isBOGO' : boolean,
+  'productSize' : ProductSize,
+  'orderId' : bigint,
+  'customerAddress' : string,
+  'timestamp' : Time,
+  'quantity' : bigint,
+  'contactNumber' : string,
+  'totalPrice' : bigint,
+}
+export type ProductSize = { 'large' : null } |
+  { 'small' : null } |
+  { 'medium' : null };
+export type Time = bigint;
+export interface _CaffeineStorageCreateCertificateResult {
+  'method' : string,
+  'blob_hash' : string,
+}
+export interface _CaffeineStorageRefillInformation {
+  'proposed_top_up_amount' : [] | [bigint],
+}
+export interface _CaffeineStorageRefillResult {
+  'success' : [] | [boolean],
+  'topped_up_amount' : [] | [bigint],
 }
 export interface _SERVICE {
-  'addContact' : ActorMethod<[string, string, string], undefined>,
-  'addProduct' : ActorMethod<[string, string, bigint, string], undefined>,
-  'addTestimonial' : ActorMethod<[string, string], undefined>,
-  'getContacts' : ActorMethod<[], Array<Contact>>,
-  'getProducts' : ActorMethod<[], Array<Product>>,
-  'getTestimonials' : ActorMethod<[], Array<Testimonial>>,
+  '_caffeineStorageBlobIsLive' : ActorMethod<[Uint8Array], boolean>,
+  '_caffeineStorageBlobsToDelete' : ActorMethod<[], Array<Uint8Array>>,
+  '_caffeineStorageConfirmBlobDeletion' : ActorMethod<
+    [Array<Uint8Array>],
+    undefined
+  >,
+  '_caffeineStorageCreateCertificate' : ActorMethod<
+    [string],
+    _CaffeineStorageCreateCertificateResult
+  >,
+  '_caffeineStorageRefillCashier' : ActorMethod<
+    [[] | [_CaffeineStorageRefillInformation]],
+    _CaffeineStorageRefillResult
+  >,
+  '_caffeineStorageUpdateGatewayPrincipals' : ActorMethod<[], undefined>,
+  'addOrder' : ActorMethod<
+    [string, string, string, ProductSize, bigint],
+    bigint
+  >,
+  'getAllOrders' : ActorMethod<[], Array<Order>>,
+  'getBOGOStatus' : ActorMethod<
+    [],
+    { 'bogoLimit' : bigint, 'remaining' : bigint }
+  >,
+  'getOrder' : ActorMethod<[bigint], [] | [Order]>,
+  'getProductPrices' : ActorMethod<
+    [],
+    { 'large' : bigint, 'small' : bigint, 'medium' : bigint }
+  >,
 }
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];

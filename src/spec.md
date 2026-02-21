@@ -1,16 +1,14 @@
 # Specification
 
 ## Summary
-**Goal:** Create a professional website for a hair oil brand showcasing products, brand story, and customer testimonials with an elegant, natural aesthetic.
+**Goal:** Remove pricing from product photos and implement payment app redirect flow for order completion.
 
 **Planned changes:**
-- Build homepage with hero section featuring hair oil product, tagline, and call-to-action button
-- Add About section describing brand story, natural ingredients, and hair health benefits
-- Create products showcase displaying hair oil products with images, descriptions, and prices
-- Implement contact form for customer inquiries (name, email, message fields)
-- Add testimonials section displaying customer reviews and feedback
-- Design with warm earth tones (greens, golds, creams), elegant typography, and clean spa-like layout
-- Store product data and contact inquiries in backend
-- Store testimonial data in backend
+- Edit the product photo to remove the '200ml - ₹350' pricing text while preserving all other visual elements
+- Update all components (AboutSection, ProductsSection, HeroSection, OrderPage) to use the edited product photo without pricing
+- Add Paytm and Google Pay redirect buttons on OrderPage that open payment apps with pre-filled UPI details (keshamir@ptaxis)
+- Display clear payment instructions guiding users to complete payment in their chosen app
+- Add a confirmation step where users must indicate they completed the payment before order submission
+- Submit order to backend only after user confirms payment completion
 
-**User-visible outcome:** Users can browse hair oil products, learn about the brand and ingredients, read customer testimonials, and submit contact inquiries through an elegant, spa-inspired website.
+**User-visible outcome:** Customers will see product photos without pricing displayed, and when placing an order, they'll be redirected to Paytm or Google Pay to complete payment, then confirm they've paid before the order is finalized.
