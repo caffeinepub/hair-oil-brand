@@ -1,0 +1,131 @@
+{
+  "kind": "build_request",
+  "title": "Create website for hair oil brand",
+  "projectName": "Hair Oil Brand",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a homepage with a hero section showcasing the hair oil product with an engaging tagline and call-to-action button",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section displays prominently on homepage",
+        "Includes compelling tagline about the hair oil brand",
+        "Contains clear call-to-action button (e.g., 'Shop Now' or 'Learn More')"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create an 'About' section describing the hair oil brand story, ingredients, and benefits",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Section includes brand story and mission",
+        "Lists key natural ingredients used in the hair oil",
+        "Highlights main benefits for hair health"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a products showcase section displaying available hair oil products with images, descriptions, and prices",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Products are displayed in an organized grid or list layout",
+        "Each product shows image, name, description, and price",
+        "Backend stores product data including name, description, price, and image reference"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a contact section with a form for customer inquiries including name, email, and message fields",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact form includes name, email, and message input fields",
+        "Form validates required fields before submission",
+        "Backend stores submitted contact inquiries with timestamp"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a testimonials section displaying customer reviews and feedback about the hair oil products",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Displays multiple customer testimonials with name and review text",
+        "Backend stores testimonial data including customer name, review text, and optional rating",
+        "Testimonials are presented in an attractive, readable format"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a cohesive visual design with an elegant, natural aesthetic using warm earth tones (greens, golds, creams) that reflects organic hair care, with sophisticated typography and a clean, spa-like layout that conveys wellness and luxury",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette uses warm, natural tones appropriate for organic hair care brand",
+        "Typography is elegant and readable throughout the site",
+        "Layout feels clean, spacious, and premium",
+        "Design consistently applied across all sections"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Render generated product and brand images as static assets in frontend/public/assets/generated",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All generated images are stored in frontend/public/assets/generated directory",
+        "Images are properly referenced in frontend components",
+        "Images display correctly across all sections"
+      ]
+    }
+  ],
+  "constraints": [],
+  "nonGoals": [
+    "E-commerce checkout and payment processing",
+    "User account creation and authentication",
+    "Inventory management system",
+    "Shipping and fulfillment integration"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Elegant hero banner image showing natural hair oil bottles with botanical ingredients like coconut, argan, and herbs on a clean spa-like background with soft natural lighting (hero-banner.dim_1920x800.png)",
+      "Premium hair oil product bottle mockup with gold accents and natural label design against white background (product-main.dim_800x800.png)",
+      "Close-up lifestyle photo of healthy, shiny hair being treated with oil, warm natural lighting (lifestyle-hair.dim_1200x800.png)",
+      "Flat lay composition of natural hair oil ingredients including coconut, argan nuts, herbs, and essential oil bottles on marble surface (ingredients.dim_1000x667.png)",
+      "Minimalist brand logo featuring elegant typography with botanical leaf elements in gold and green tones (logo.dim_400x400.png)"
+    ],
+    "edits": []
+  }
+}

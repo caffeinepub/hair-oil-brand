@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko actor defining Product, Testimonial, and Contact types with CRUD operations using Map storage and auto-incrementing IDs.",
+  "feature_evidence.json": "Feature evidence report mapping five main features (hero, about, products, contact, testimonials) to their implementation files and test IDs.",
+  "frontend-file-summaries.txt": "JSON object containing one-line summaries of all frontend files including components, hooks, and configuration.",
+  "frontend/index.css": "Tailwind CSS configuration with OKLCH color system defining light and dark theme variables for a natural, spa-like aesthetic.",
+  "frontend/index.html": "HTML entry point with root div and module script reference to main.tsx.",
+  "frontend/src/App.tsx": "Root React component composing Layout with all page sections (Hero, About, Products, Testimonials, Contact) and toast notifications.",
+  "frontend/src/components/AboutSection.tsx": "About section displaying brand story text, ingredients image, and four benefit cards with icons in a responsive grid layout.",
+  "frontend/src/components/ContactSection.tsx": "Contact form component with validation, submission to backend via useAddContact hook, success state, and contact info cards.",
+  "frontend/src/components/HeroSection.tsx": "Hero section with full-width banner image, gradient overlay, headline, tagline, and CTA buttons for scrolling to products and about sections.",
+  "frontend/src/components/Layout.tsx": "Defines the main layout component with a sticky header containing logo and navigation, a main content area, and a footer with company info, quick links, and social media icons.",
+  "frontend/src/components/ProductsSection.tsx": "Renders the products section with loading states, error handling, and a grid of product cards fetched via useProducts hook; displays placeholder images when no products are available.",
+  "frontend/src/components/TestimonialsSection.tsx": "Displays customer testimonials in a card grid with 5-star ratings, fetched via useTestimonials hook, including loading and error states.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and manages an authenticated or anonymous backend actor based on Internet Identity, invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useContacts.ts": "Provides a mutation hook for submitting contact form data to the backend actor and invalidating the contacts query cache on success.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements Internet Identity authentication context and provider, managing login state, identity persistence, and AuthClient lifecycle with configurable options.",
+  "frontend/src/hooks/useProducts.ts": "Query hook that fetches the list of products from the backend actor, enabled only when the actor is ready.",
+  "frontend/src/hooks/useTestimonials.ts": "Query hook that fetches testimonials from the backend actor, enabled only when the actor is initialized.",
+  "frontend/src/index.css": "Tailwind CSS configuration with custom color variables for light and dark themes using a warm, natural color palette (cream, forest green, gold, sage).",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query and Internet Identity providers, then renders the App component into the root DOM element.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration file defining custom theme extensions including fonts (Inter, Playfair Display, Cormorant Garamond), OKLCH-based color system with CSS variables, custom shadows, border radii, and animations for accordions and fade-in effects.",
+  "project_state.json": "Project state file for a hair oil brand website tracking 7 completed features (hero section, about, products, contact form, testimonials, visual design, and image assets) with detailed image requirements and design specifications for an elegant, natural aesthetic."
+}

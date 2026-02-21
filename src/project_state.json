@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Website for a hair oil brand",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Elegant hero banner image showing natural hair oil bottles with botanical ingredients like coconut, argan, and herbs on a clean spa-like background with soft natural lighting (hero-banner.dim_1920x800.png)\n- Premium hair oil product bottle mockup with gold accents and natural label design against white background (product-main.dim_800x800.png)\n- Close-up lifestyle photo of healthy, shiny hair being treated with oil, warm natural lighting (lifestyle-hair.dim_1200x800.png)\n- Flat lay composition of natural hair oil ingredients including coconut, argan nuts, herbs, and essential oil bottles on marble surface (ingredients.dim_1000x667.png)\n- Minimalist brand logo featuring elegant typography with botanical leaf elements in gold and green tones (logo.dim_400x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-homepage-with-a-hero-section-showcasing-the-hair-oil-product-with-an-engaging-tagline-and-call-to-action-button",
+      "title": "Create a homepage with a hero section showcasing the hair oil product with an engaging tagline and call-to-action button",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-about-section-describing-the-hair-oil-brand-story-ingredients-and-benefits",
+      "title": "Create an 'About' section describing the hair oil brand story, ingredients, and benefits",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-products-showcase-section-displaying-available-hair-oil-products-with-images-descriptions-and-prices",
+      "title": "Create a products showcase section displaying available hair oil products with images, descriptions, and prices",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-contact-section-with-a-form-for-customer-inquiries-including-name-email-and-message-fields",
+      "title": "Create a contact section with a form for customer inquiries including name, email, and message fields",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-testimonials-section-displaying-customer-reviews-and-feedback-about-the-hair-oil-products",
+      "title": "Create a testimonials section displaying customer reviews and feedback about the hair oil products",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-cohesive-visual-design-with-an-elegant-natural-aesthetic-using-warm-earth-tones-greens-golds-creams-that-reflects-organic-hair-care-with-sophisticated-typography-and-a-clean-spa-like-layout-that-conveys-wellness-and-luxury",
+      "title": "Implement a cohesive visual design with an elegant, natural aesthetic using warm earth tones (greens, golds, creams) that reflects organic hair care, with sophisticated typography and a clean, spa-like layout that conveys wellness and luxury",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-generated-product-and-brand-images-as-static-assets-in-frontend-public-assets-generated",
+      "title": "Render generated product and brand images as static assets in frontend/public/assets/generated",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create website for hair oil brand",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Hair Oil Brand",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

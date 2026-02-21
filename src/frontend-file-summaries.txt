@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component that renders the complete hair oil brand website with all sections wrapped in a layout component and includes toast notifications.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component providing the site header with logo and navigation, main content area, and footer with branding, links, and attribution.",
+  "frontend/src/components/HeroSection.tsx": "Hero section component featuring the hero banner image, compelling headline about natural hair care, and call-to-action buttons.",
+  "frontend/src/components/AboutSection.tsx": "About section showcasing the brand story, natural ingredients image, and key benefits in an elegant grid layout.",
+  "frontend/src/components/ProductsSection.tsx": "Products showcase component that fetches and displays hair oil products from the backend in a responsive card grid, with fallback for empty state showing featured product images.",
+  "frontend/src/components/TestimonialsSection.tsx": "Testimonials section that fetches and displays customer reviews from the backend in an elegant card layout with star ratings.",
+  "frontend/src/components/ContactSection.tsx": "Contact section with a validated form for customer inquiries, contact information cards, and success state handling.",
+  "frontend/src/hooks/useProducts.ts": "React Query hook for fetching product data from the backend canister.",
+  "frontend/src/hooks/useTestimonials.ts": "React Query hook for fetching testimonial data from the backend canister.",
+  "frontend/src/hooks/useContacts.ts": "React Query mutation hook for submitting contact form data to the backend canister.",
+  "frontend/src/index.css": "Global styles with OKLCH color system featuring warm earth tones (greens, golds, creams) for a natural, spa-like aesthetic.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom fonts (Playfair Display, Cormorant Garamond), extended color palette, and custom animations for the organic hair care brand theme."
+}
